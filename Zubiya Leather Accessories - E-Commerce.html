@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZUBIYA | Leather Accessories</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk / Inter for sharp monolithic display & UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0A0A',
+                        concrete: '#F4F4F4',
+                        borderline: '#E2E2E2',
+                        cognac: '#8B5A2B',
+                        espresso: '#3D2314',
+                        saddle: '#A46434',
+                    },
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #0A0A0A;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Sharp monolithic hero visual */
+        .hero-surface {
+            background:
+                linear-gradient(90deg, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.58) 55%, rgba(10,10,10,0.28) 100%),
+                radial-gradient(circle at 75% 45%, rgba(139, 90, 43, 0.35) 0%, transparent 55%),
+                #111111;
+        }
+        /* Subtle architectural grid overlay */
+        .mono-grid {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.04);
+        }
+        .category-tile:hover .cat-img {
+            transform: scale(1.06);
+        }
+        #cart-drawer {
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #cart-overlay {
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-obsidian selection:text-white">
+
+    <!-- 1) Announcement Bar -->
+    <div class="bg-obsidian text-white text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-center py-2.5 px-4 border-b border-white/10">
+        Complimentary Express Shipping Across India on Orders Above ₹4,999 — Lifetime Stitch Guarantee
+    </div>
+
+    <!-- Sticky Monolithic Header -->
+    <header class="sticky top-0 z-40 bg-white border-b border-obsidian/15">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+            <div class="flex items-center justify-between h-[72px]">
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Open menu" class="lg:hidden p-2 -ml-2 text-obsidian hover:text-cognac transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Brand Wordmark -->
+                <a href="#" class="flex flex-col items-center lg:items-start leading-none">
+                    <span class="font-display text-2xl sm:text-[26px] font-bold tracking-[0.2em] text-obsidian">
+                        ZUBIYA
+                    </span>
+                    <span class="text-[8px] sm:text-[9px] tracking-[0.36em] uppercase text-cognac font-semibold mt-1">
+                        Leather Accessories
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8 text-[11px] font-semibold tracking-[0.18em] uppercase text-obsidian">
+                    <a href="#featured" class="hover:text-cognac transition-colors py-2">Shop</a>
+                    <a href="#categories" class="hover:text-cognac transition-colors py-2">Collections</a>
+                    <a href="#featured" data-filter-link="BAGS" class="hover:text-cognac transition-colors py-2">Bags</a>
+                    <a href="#featured" data-filter-link="WALLETS" class="hover:text-cognac transition-colors py-2">Wallets</a>
+                    <a href="#featured" data-filter-link="BELTS" class="hover:text-cognac transition-colors py-2">Belts</a>
+                    <a href="#heritage" class="hover:text-cognac transition-colors py-2">Heritage</a>
+                </nav>
+
+                <!-- Utility Actions -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <button id="search-toggle-btn" aria-label="Search" class="p-2 text-obsidian hover:text-cognac transition-colors">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <button id="cart-open-btn" aria-label="Open Cart" class="flex items-center gap-2 border border-obsidian px-3 sm:px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase hover:bg-obsidian hover:text-white transition-colors">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Bag</span>
+                        <span id="cart-badge" class="bg-cognac text-white text-[10px] font-bold px-1.5 py-0.5 leading-none min-w-[20px] text-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expandable Search Overlay -->
+        <div id="search-bar" class="hidden border-t border-obsidian/15 bg-concrete px-4 sm:px-8 py-4">
+            <div class="max-w-[1440px] mx-auto flex items-center gap-4">
+                <i data-lucide="search" class="w-4 h-4 text-obsidian/60 flex-shrink-0"></i>
+                <input id="search-input" type="text" placeholder="SEARCH WALLETS, BAGS, BELTS, TRAVEL GOODS..."
+                       class="w-full bg-transparent text-xs tracking-[0.14em] uppercase text-obsidian placeholder-obsidian/45 focus:outline-none">
+                <button id="search-close-btn" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-obsidian hover:text-cognac whitespace-nowrap">
+                    Close [X]
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-obsidian/15 px-6 py-6 space-y-4">
+            <a href="#featured" class="block text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac border-b border-borderline pb-3">Shop All</a>
+            <a href="#categories" class="block text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac border-b border-borderline pb-3">Collections</a>
+            <a href="#featured" data-filter-link="BAGS" class="block text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac border-b border-borderline pb-3">Bags</a>
+            <a href="#featured" data-filter-link="WALLETS" class="block text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac border-b border-borderline pb-3">Wallets</a>
+            <a href="#featured" data-filter-link="BELTS" class="block text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac border-b border-borderline pb-3">Belts</a>
+            <a href="#heritage" class="block text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac">Heritage</a>
+        </div>
+    </header>
+
+    <!-- 2) Full-Bleed Monolithic Hero Section -->
+    <section class="relative hero-surface mono-grid text-white overflow-hidden border-b border-obsidian">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[78vh] items-center gap-10 py-16 lg:py-0">
+                <!-- Left Typography Block -->
+                <div class="lg:col-span-7 space-y-7 z-10">
+                    <div class="inline-flex items-center gap-3 border border-white/25 px-3.5 py-1.5">
+                        <span class="w-2 h-2 bg-cognac"></span>
+                        <span class="text-[10px] tracking-[0.28em] uppercase font-medium text-white/90">Series 04 / Autumn-Winter</span>
+                    </div>
+
+                    <h1 class="font-display text-5xl sm:text-7xl xl:text-[84px] font-bold uppercase tracking-[-0.03em] leading-[0.95]">
+                        Crafted<br>
+                        <span class="text-white/90">To</span> <span class="text-cognac">Endure</span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-white/75 max-w-lg leading-relaxed font-light border-l-2 border-cognac pl-4">
+                        Architectural leather essentials engineered from vegetable-tanned full-grain hides. Uncompromising geometry, hand-finished edges, and lifetime durability.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#featured" class="inline-flex items-center gap-3 bg-white text-obsidian px-8 py-4 text-xs font-bold tracking-[0.22em] uppercase hover:bg-cognac hover:text-white transition-colors duration-200">
+                            Explore Collection
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#heritage" class="inline-flex items-center gap-2 border border-white/40 text-white px-7 py-4 text-xs font-semibold tracking-[0.22em] uppercase hover:bg-white hover:text-obsidian transition-colors duration-200">
+                            Material Spec
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Showcase Block -->
+                <div class="lg:col-span-5 relative hidden lg:block h-full py-12">
+                    <div class="relative border border-white/20 bg-obsidian/60 p-3">
+                        <img src="https://placehold.co/680x820/2A1810/FFFFFF?text=ZUBIYA%0AOBSIDIAN+%26+COGNAC%0ASERIES+04"
+                             alt="Zubiya Leather Series 04"
+                             class="w-full h-[500px] object-cover grayscale-[15%] contrast-110">
+                        <div class="absolute bottom-3 left-3 right-3 bg-obsidian/90 border-t border-white/15 p-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] tracking-[0.22em] uppercase text-cognac font-semibold">Featured Release</p>
+                                <p class="font-display text-lg font-semibold uppercase tracking-wide">Monolith Weekender 45L</p>
+                            </div>
+                            <span class="font-display text-base font-bold text-white">₹14,900</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monolithic Marquee / Specification Bar -->
+    <div class="bg-concrete border-b border-obsidian/15">
+        <div class="max-w-[1440px] mx-auto grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-obsidian/15 text-center">
+            <div class="py-5 px-4">
+                <p class="font-display text-sm font-bold uppercase tracking-[0.14em]">100% Full-Grain</p>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-obsidian/60 mt-0.5">Vegetable-Tanned Hide</p>
+            </div>
+            <div class="py-5 px-4">
+                <p class="font-display text-sm font-bold uppercase tracking-[0.14em]">Hand Saddle-Stitched</p>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-obsidian/60 mt-0.5">Waxed Linen Cord</p>
+            </div>
+            <div class="py-5 px-4">
+                <p class="font-display text-sm font-bold uppercase tracking-[0.14em]">Solid Brass Hardware</p>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-obsidian/60 mt-0.5">Zero Plated Alloys</p>
+            </div>
+            <div class="py-5 px-4">
+                <p class="font-display text-sm font-bold uppercase tracking-[0.14em]">Small Batch Run</p>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-obsidian/60 mt-0.5">Individually Numbered</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3) Structured Category Grid (Sharp Modular Tiles) -->
+    <section id="categories" class="border-b border-obsidian/15 bg-white">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-16 sm:py-20">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <p class="text-[10px] font-bold tracking-[0.28em] uppercase text-cognac mb-2">01 / Index</p>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-[-0.02em]">Shop by Category</h2>
+                </div>
+                <p class="text-xs uppercase tracking-[0.15em] text-obsidian/60 max-w-xs sm:text-right">
+                    Modular silhouettes built for structured daily carry.
+                </p>
+            </div>
+
+            <!-- Tight-gutter 4-column modular grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-obsidian/20 border border-obsidian/20">
+                <!-- Wallets -->
+                <button onclick="applyCategoryFilter('WALLETS')" class="category-tile group relative h-[340px] overflow-hidden bg-obsidian text-left">
+                    <img src="https://placehold.co/560x680/1A1A1A/FFFFFF?text=WALLETS" alt="Wallets"
+                         class="cat-img w-full h-full object-cover opacity-80 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between">
+                        <div>
+                            <span class="text-[10px] tracking-[0.24em] uppercase text-cognac font-semibold block mb-1">12 Models</span>
+                            <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-white">Wallets</h3>
+                        </div>
+                        <span class="w-10 h-10 bg-white text-obsidian flex items-center justify-center group-hover:bg-cognac group-hover:text-white transition-colors">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Tote Bags -->
+                <button onclick="applyCategoryFilter('BAGS')" class="category-tile group relative h-[340px] overflow-hidden bg-obsidian text-left">
+                    <img src="https://placehold.co/560x680/3D2314/FFFFFF?text=TOTE+BAGS" alt="Tote Bags"
+                         class="cat-img w-full h-full object-cover opacity-80 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between">
+                        <div>
+                            <span class="text-[10px] tracking-[0.24em] uppercase text-cognac font-semibold block mb-1">08 Models</span>
+                            <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-white">Tote Bags</h3>
+                        </div>
+                        <span class="w-10 h-10 bg-white text-obsidian flex items-center justify-center group-hover:bg-cognac group-hover:text-white transition-colors">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Belts -->
+                <button onclick="applyCategoryFilter('BELTS')" class="category-tile group relative h-[340px] overflow-hidden bg-obsidian text-left">
+                    <img src="https://placehold.co/560x680/24160F/FFFFFF?text=BELTS" alt="Belts"
+                         class="cat-img w-full h-full object-cover opacity-80 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between">
+                        <div>
+                            <span class="text-[10px] tracking-[0.24em] uppercase text-cognac font-semibold block mb-1">09 Models</span>
+                            <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-white">Belts</h3>
+                        </div>
+                        <span class="w-10 h-10 bg-white text-obsidian flex items-center justify-center group-hover:bg-cognac group-hover:text-white transition-colors">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Travel Goods -->
+                <button onclick="applyCategoryFilter('ACCESSORIES')" class="category-tile group relative h-[340px] overflow-hidden bg-obsidian text-left">
+                    <img src="https://placehold.co/560x680/5C381E/FFFFFF?text=TRAVEL+GOODS" alt="Travel Goods"
+                         class="cat-img w-full h-full object-cover opacity-80 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between">
+                        <div>
+                            <span class="text-[10px] tracking-[0.24em] uppercase text-cognac font-semibold block mb-1">15 Models</span>
+                            <h3 class="font-display text-2xl font-bold uppercase tracking-wide text-white">Travel Goods</h3>
+                        </div>
+                        <span class="w-10 h-10 bg-white text-obsidian flex items-center justify-center group-hover:bg-cognac group-hover:text-white transition-colors">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4) Filterable Studio Product Showcase -->
+    <section id="featured" class="bg-concrete py-16 sm:py-24 border-b border-obsidian/15">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+            <!-- Header + Sharp Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 border-b border-obsidian/15 pb-8">
+                <div>
+                    <p class="text-[10px] font-bold tracking-[0.28em] uppercase text-cognac mb-2">02 / Catalogue</p>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-[-0.02em]">Featured Objects</h2>
+                </div>
+
+                <div id="filter-tabs" class="flex flex-wrap gap-2">
+                    <button data-category="ALL" class="filter-btn active px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] border border-obsidian bg-obsidian text-white transition-colors">ALL</button>
+                    <button data-category="WALLETS" class="filter-btn px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] border border-obsidian/25 bg-white text-obsidian hover:border-obsidian transition-colors">WALLETS</button>
+                    <button data-category="BAGS" class="filter-btn px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] border border-obsidian/25 bg-white text-obsidian hover:border-obsidian transition-colors">BAGS</button>
+                    <button data-category="BELTS" class="filter-btn px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] border border-obsidian/25 bg-white text-obsidian hover:border-obsidian transition-colors">BELTS</button>
+                    <button data-category="ACCESSORIES" class="filter-btn px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] border border-obsidian/25 bg-white text-obsidian hover:border-obsidian transition-colors">ACCESSORIES</button>
+                </div>
+            </div>
+
+            <!-- Studio Product Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5) Monolithic Brand Statement / Craftsmanship Block -->
+    <section id="heritage" class="bg-obsidian text-white border-b border-white/10">
+        <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Dark Editorial Block -->
+            <div class="lg:col-span-6 p-8 sm:p-14 lg:p-20 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/15 space-y-12">
+                <div class="space-y-6">
+                    <p class="text-[10px] font-bold tracking-[0.28em] uppercase text-cognac">03 / Craftsmanship</p>
+                    <h2 class="font-display text-4xl sm:text-6xl font-bold uppercase leading-[0.98] tracking-[-0.02em]">
+                        Raw Hide.<br>
+                        Sharp Form.<br>
+                        <span class="text-cognac">Zero Compromise.</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-white/70 leading-relaxed max-w-lg font-light">
+                        Every Zubiya piece is cut from the densest bend of full-grain vegetable-tanned leather. No synthetic fillers, no painted edges—only burnished beeswax finishes and two-needle saddle stitching designed to age with authority.
+                    </p>
+                </div>
+
+                <!-- Bold Stat Callouts -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/15">
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white">100%</p>
+                        <p class="text-[10px] uppercase tracking-[0.18em] text-white/60 mt-1">Full-Grain</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-cognac">100%</p>
+                        <p class="text-[10px] uppercase tracking-[0.18em] text-white/60 mt-1">Hand-Cut</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-3xl sm:text-4xl font-bold text-white">50</p>
+                        <p class="text-[10px] uppercase tracking-[0.18em] text-white/60 mt-1">Small Batch</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right High-Contrast Visual Block -->
+            <div class="lg:col-span-6 grid grid-rows-2 min-h-[520px]">
+                <div class="relative overflow-hidden border-b border-white/15">
+                    <img src="https://placehold.co/900x420/1D1D1D/FFFFFF?text=VEGETABLE-TANNED+FULL-GRAIN+HIDE"
+                         alt="Full-Grain Leather" class="w-full h-full object-cover opacity-85">
+                    <div class="absolute bottom-4 left-4 bg-obsidian/90 border border-white/20 px-4 py-2 text-[10px] uppercase tracking-[0.22em]">
+                        Spec 01 — Thickness 2.2mm Bridle Hide
+                    </div>
+                </div>
+                <div class="relative overflow-hidden">
+                    <img src="https://placehold.co/900x420/3D2314/FFFFFF?text=HAND+SADDLE-STITCHED+CONSTRUCTION"
+                         alt="Hand Saddle Stitching" class="w-full h-full object-cover opacity-85">
+                    <div class="absolute bottom-4 left-4 bg-obsidian/90 border border-white/20 px-4 py-2 text-[10px] uppercase tracking-[0.22em]">
+                        Spec 02 — Waxed Irish Linen Thread
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7) Monolithic Footer -->
+    <footer class="bg-white text-obsidian pt-16 pb-8">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-obsidian/15">
+                <!-- Newsletter -->
+                <div class="lg:col-span-5 space-y-4">
+                    <p class="text-[10px] font-bold tracking-[0.28em] uppercase text-cognac">Dispatch</p>
+                    <h3 class="font-display text-2xl font-bold uppercase tracking-tight">Join the Small-Batch List</h3>
+                    <p class="text-xs text-obsidian/70 max-w-sm leading-relaxed">
+                        Priority access to limited numbered leather drops, atelier notes, and complimentary monogramming windows.
+                    </p>
+                    <form id="newsletter-form" class="flex flex-col sm:flex-row gap-0 pt-2 max-w-md border border-obsidian">
+                        <input id="newsletter-email" type="email" required placeholder="ENTER EMAIL ADDRESS"
+                               class="flex-1 px-4 py-3 text-[11px] tracking-[0.14em] uppercase bg-white text-obsidian placeholder-obsidian/40 focus:outline-none">
+                        <button type="submit" class="bg-obsidian text-white px-6 py-3 text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-cognac transition-colors">
+                            Subscribe
+                        </button>
+                    </form>
+                    <p id="newsletter-msg" class="hidden text-[11px] font-semibold uppercase tracking-[0.15em] text-cognac">Subscribed to Zubiya Dispatch.</p>
+                </div>
+
+                <!-- Navigation Columns -->
+                <div class="lg:col-span-2 lg:col-start-7 space-y-3">
+                    <h4 class="text-[10px] font-bold uppercase tracking-[0.24em] text-obsidian/50 mb-4">Collection</h4>
+                    <ul class="space-y-2.5 text-xs font-medium uppercase tracking-[0.12em]">
+                        <li><a href="#featured" onclick="applyCategoryFilter('WALLETS')" class="hover:text-cognac transition-colors">Wallets</a></li>
+                        <li><a href="#featured" onclick="applyCategoryFilter('BAGS')" class="hover:text-cognac transition-colors">Tote Bags</a></li>
+                        <li><a href="#featured" onclick="applyCategoryFilter('BELTS')" class="hover:text-cognac transition-colors">Belts</a></li>
+                        <li><a href="#featured" onclick="applyCategoryFilter('ACCESSORIES')" class="hover:text-cognac transition-colors">Travel Goods</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-[10px] font-bold uppercase tracking-[0.24em] text-obsidian/50 mb-4">Atelier</h4>
+                    <ul class="space-y-2.5 text-xs font-medium uppercase tracking-[0.12em]">
+                        <li><a href="#heritage" class="hover:text-cognac transition-colors">Heritage</a></li>
+                        <li><a href="#" class="hover:text-cognac transition-colors">Leather Care</a></li>
+                        <li><a href="#" class="hover:text-cognac transition-colors">Warranty</a></li>
+                        <li><a href="#" class="hover:text-cognac transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-[10px] font-bold uppercase tracking-[0.24em] text-obsidian/50 mb-4">Policies</h4>
+                    <ul class="space-y-2.5 text-xs font-medium uppercase tracking-[0.12em]">
+                        <li><a href="#" class="hover:text-cognac transition-colors">Shipping</a></li>
+                        <li><a href="#" class="hover:text-cognac transition-colors">Returns</a></li>
+                        <li><a href="#" class="hover:text-cognac transition-colors">Privacy</a></li>
+                        <li><a href="#" class="hover:text-cognac transition-colors">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Oversized Monolithic Wordmark -->
+            <div class="py-10 border-b border-obsidian/15 overflow-hidden select-none">
+                <p class="font-display font-bold uppercase tracking-[0.14em] text-obsidian text-center leading-none text-[18vw] lg:text-[160px] xl:text-[190px]">
+                    ZUBIYA
+                </p>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-[10px] font-medium uppercase tracking-[0.2em] text-obsidian/60 gap-3">
+                <p>&copy; 2026 Zubiya Leather Accessories. All Rights Reserved.</p>
+                <p>Bengaluru, India — Built to Endure</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 6) Slide-Over Shopping Cart Drawer -->
+    <div id="cart-overlay" class="fixed inset-0 bg-obsidian/60 z-50 hidden opacity-0 pointer-events-none"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 border-l border-obsidian transform translate-x-full flex flex-col">
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between px-6 py-5 border-b border-obsidian bg-concrete">
+            <div>
+                <h3 class="font-display text-xl font-bold uppercase tracking-wider text-obsidian">Shopping Bag</h3>
+                <p id="cart-drawer-count" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-cognac mt-0.5">0 Items</p>
+            </div>
+            <button id="cart-close-btn" aria-label="Close Cart" class="p-2 border border-obsidian/20 hover:bg-obsidian hover:text-white transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+            <!-- Rendered by JS -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="border-t border-obsidian bg-concrete px-6 py-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-[0.18em]">Subtotal</span>
+                <span id="cart-subtotal" class="font-display text-2xl font-bold text-obsidian">₹0</span>
+            </div>
+            <p class="text-[10px] uppercase tracking-[0.14em] text-obsidian/60">Shipping & monogramming calculated at checkout.</p>
+            <button id="checkout-btn" class="w-full bg-obsidian text-white py-4 text-xs font-bold uppercase tracking-[0.22em] hover:bg-cognac transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                Checkout Now
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sharp Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-obsidian text-white border border-white/20 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.18em] flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-200 shadow-2xl">
+        <span class="w-2 h-2 bg-cognac"></span>
+        <span id="toast-message">Added to bag</span>
+    </div>
+
+    <script>
+        // --- Product Catalogue Data ---
+        const products = [
+            {
+                id: 'zub-01',
+                name: 'Monolith Weekender 45L',
+                category: 'BAGS',
+                price: 14900,
+                sku: 'ZB-BG-01',
+                swatches: [
+                    { name: 'Obsidian', hex: '#0A0A0A', img: 'https://placehold.co/600x700/121212/FFFFFF?text=MONOLITH+WEEKENDER' },
+                    { name: 'Cognac', hex: '#8B5A2B', img: 'https://placehold.co/600x700/8B5A2B/FFFFFF?text=MONOLITH+WEEKENDER' },
+                    { name: 'Espresso', hex: '#3D2314', img: 'https://placehold.co/600x700/3D2314/FFFFFF?text=MONOLITH+WEEKENDER' }
+                ]
+            },
+            {
+                id: 'zub-02',
+                name: 'Apex Bifold Wallet',
+                category: 'WALLETS',
+                price: 2950,
+                sku: 'ZB-WL-02',
+                swatches: [
+                    { name: 'Cognac', hex: '#8B5A2B', img: 'https://placehold.co/600x700/8B5A2B/FFFFFF?text=APEX+BIFOLD' },
+                    { name: 'Obsidian', hex: '#0A0A0A', img: 'https://placehold.co/600x700/121212/FFFFFF?text=APEX+BIFOLD' },
+                    { name: 'Saddle', hex: '#A46434', img: 'https://placehold.co/600x700/A46434/FFFFFF?text=APEX+BIFOLD' }
+                ]
+            },
+            {
+                id: 'zub-03',
+                name: 'Architectural Bridle Belt',
+                category: 'BELTS',
+                price: 3600,
+                sku: 'ZB-BT-03',
+                swatches: [
+                    { name: 'Obsidian', hex: '#0A0A0A', img: 'https://placehold.co/600x700/121212/FFFFFF?text=BRIDLE+BELT' },
+                    { name: 'Espresso', hex: '#3D2314', img: 'https://placehold.co/600x700/3D2314/FFFFFF?text=BRIDLE+BELT' }
+                ]
+            },
+            {
+                id: 'zub-04',
+                name: 'Structured Tote 02',
+                category: 'BAGS',
+                price: 11500,
+                sku: 'ZB-BG-04',
+                swatches: [
+                    { name: 'Espresso', hex: '#3D2314', img: 'https://placehold.co/600x700/3D2314/FFFFFF?text=STRUCTURED+TOTE' },
+                    { name: 'Cognac', hex: '#8B5A2B', img: 'https://placehold.co/600x700/8B5A2B/FFFFFF?text=STRUCTURED+TOTE' }
+                ]
+            },
+            {
+                id: 'zub-05',
+                name: 'Minimalist Card Sleeve',
+                category: 'WALLETS',
+                price: 1850,
+                sku: 'ZB-WL-05',
+                swatches: [
+                    { name: 'Saddle', hex: '#A46434', img: 'https://placehold.co/600x700/A46434/FFFFFF?text=CARD+SLEEVE' },
+                    { name: 'Obsidian', hex: '#0A0A0A', img: 'https://placehold.co/600x700/121212/FFFFFF?text=CARD+SLEEVE' }
+                ]
+            },
+            {
+                id: 'zub-06',
+                name: 'Reversible Dress Belt',
+                category: 'BELTS',
+                price: 4100,
+                sku: 'ZB-BT-06',
+                swatches: [
+                    { name: 'Obsidian / Espresso', hex: '#1C1410', img: 'https://placehold.co/600x700/1C1410/FFFFFF?text=DRESS+BELT' }
+                ]
+            },
+            {
+                id: 'zub-07',
+                name: 'Nomad Passport Folio',
+                category: 'ACCESSORIES',
+                price: 2650,
+                sku: 'ZB-AC-07',
+                swatches: [
+                    { name: 'Cognac', hex: '#8B5A2B', img: 'https://placehold.co/600x700/8B5A2B/FFFFFF?text=PASSPORT+FOLIO' },
+                    { name: 'Obsidian', hex: '#0A0A0A', img: 'https://placehold.co/600x700/121212/FFFFFF?text=PASSPORT+FOLIO' }
+                ]
+            },
+            {
+                id: 'zub-08',
+                name: 'Brass Key Fob',
+                category: 'ACCESSORIES',
+                price: 1250,
+                sku: 'ZB-AC-08',
+                swatches: [
+                    { name: 'Espresso', hex: '#3D2314', img: 'https://placehold.co/600x700/3D2314/FFFFFF?text=BRASS+KEY+FOB' },
+                    { name: 'Saddle', hex: '#A46434', img: 'https://placehold.co/600x700/A46434/FFFFFF?text=BRASS+KEY+FOB' }
+                ]
+            }
+        ];
+
+        // --- State ---
+        let activeCategory = 'ALL';
+        let searchQuery = '';
+        let selectedSwatches = {};
+        let cart = [];
+
+        products.forEach(p => { selectedSwatches[p.id] = 0; });
+        const formatPrice = (num) => '₹' + num.toLocaleString('en-IN');
+
+        // --- Render Products ---
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'ALL' || p.category === activeCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    p.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white border border-obsidian/15 py-16 text-center">
+                        <p class="font-display text-2xl font-bold uppercase mb-2">No Products Found</p>
+                        <p class="text-xs uppercase tracking-[0.15em] text-obsidian/60">Adjust your filter or search query.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => {
+                const activeIdx = selectedSwatches[product.id] || 0;
+                const activeSwatch = product.swatches[activeIdx];
+
+                const swatchesHtml = product.swatches.map((s, idx) => `
+                    <button
+                        onclick="selectSwatch('${product.id}', ${idx})"
+                        title="${s.name}"
+                        aria-label="Color ${s.name}"
+                        class="w-4 h-4 border transition-all ${idx === activeIdx ? 'border-obsidian ring-1 ring-offset-2 ring-obsidian' : 'border-obsidian/25 hover:border-obsidian'}"
+                        style="background-color: ${s.hex};">
+                    </button>
+                `).join('');
+
+                return `
+                    <article class="product-card bg-white border border-obsidian/15 flex flex-col group hover:border-obsidian transition-colors duration-200">
+                        <div class="relative overflow-hidden bg-concrete border-b border-obsidian/10 h-[330px]">
+                            <img src="${activeSwatch.img}" alt="${product.name}"
+                                 class="product-img w-full h-full object-cover transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-white border border-obsidian/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.2em]">
+                                ${product.category}
+                            </span>
+                            <span class="absolute top-3 right-3 text-[9px] font-semibold tracking-[0.15em] text-white/90 bg-obsidian/80 px-2 py-1">
+                                ${product.sku}
+                            </span>
+                            <!-- Hover Quick Add Bar -->
+                            <button onclick="addToCart('${product.id}')"
+                                    class="absolute bottom-0 inset-x-0 bg-obsidian text-white py-3 text-[10px] font-bold uppercase tracking-[0.22em] translate-y-full group-hover:translate-y-0 transition-transform duration-200 hover:bg-cognac">
+                                + Quick Add
+                            </button>
+                        </div>
+
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="font-display text-base font-bold uppercase tracking-tight leading-snug">${product.name}</h3>
+                                    <span class="font-display text-sm font-bold text-obsidian whitespace-nowrap">${formatPrice(product.price)}</span>
+                                </div>
+                                <p class="text-[10px] uppercase tracking-[0.16em] text-obsidian/55 mt-1">${activeSwatch.name}</p>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-3 border-t border-obsidian/10">
+                                <div class="flex items-center gap-2">
+                                    ${swatchesHtml}
+                                </div>
+                                <button onclick="addToCart('${product.id}')"
+                                        class="text-[10px] font-bold uppercase tracking-[0.18em] text-obsidian border-b border-obsidian hover:text-cognac hover:border-cognac transition-colors">
+                                    Add to Bag
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- Swatch & Filter Handlers ---
+        window.selectSwatch = (productId, index) => {
+            selectedSwatches[productId] = index;
+            renderProducts();
+        };
+
+        window.applyCategoryFilter = (category) => {
+            activeCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const match = btn.dataset.category === category;
+                btn.classList.toggle('bg-obsidian', match);
+                btn.classList.toggle('text-white', match);
+                btn.classList.toggle('border-obsidian', match);
+                btn.classList.toggle('bg-white', !match);
+                btn.classList.toggle('text-obsidian', !match);
+                btn.classList.toggle('border-obsidian/25', !match);
+            });
+            renderProducts();
+            document.getElementById('featured').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        // --- Cart Logic ---
+        window.addToCart = (productId) => {
+            const product = products.find(p => p.id === productId);
+            const swatch = product.swatches[selectedSwatches[productId] || 0];
+            const key = `${productId}-${swatch.name}`;
+
+            const existing = cart.find(item => item.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key,
+                    name: product.name,
+                    price: product.price,
+                    color: swatch.name,
+                    img: swatch.img,
+                    qty: 1
+                });
+            }
+            updateCartUI();
+            showToast(`${product.name} added`);
+        };
+
+        window.updateQty = (key, delta) => {
+            const item = cart.find(i => i.key === key);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+            updateCartUI();
+        };
+
+        window.removeFromCart = (key) => {
+            cart = cart.filter(i => i.key !== key);
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-drawer-count').textContent = `${totalQty} ${totalQty === 1 ? 'Item' : 'Items'}`;
+            document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('checkout-btn').disabled = cart.length === 0;
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16 space-y-3">
+                        <div class="w-14 h-14 border border-obsidian/20 flex items-center justify-center text-obsidian/40">
+                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-display text-lg font-bold uppercase">Your Bag is Empty</p>
+                        <p class="text-[11px] uppercase tracking-[0.14em] text-obsidian/55 max-w-[220px]">Select leather goods to begin your order.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 pb-5 border-b border-obsidian/15">
+                        <img src="${item.img}" alt="${item.name}" class="w-20 h-24 object-cover bg-concrete border border-obsidian/10 flex-shrink-0">
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h4 class="font-display text-sm font-bold uppercase">${item.name}</h4>
+                                    <button onclick="removeFromCart('${item.key}')" aria-label="Remove" class="text-obsidian/40 hover:text-cognac transition-colors">
+                                        <i data-lucide="x" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                <p class="text-[10px] uppercase tracking-[0.16em] text-obsidian/55 mt-0.5">${item.color}</p>
+                            </div>
+                            <div class="flex items-center justify-between mt-3">
+                                <div class="inline-flex items-center border border-obsidian">
+                                    <button onclick="updateQty('${item.key}', -1)" class="px-2.5 py-1 text-xs font-bold hover:bg-obsidian hover:text-white transition-colors">-</button>
+                                    <span class="px-3 py-1 text-xs font-semibold">${item.qty}</span>
+                                    <button onclick="updateQty('${item.key}', 1)" class="px-2.5 py-1 text-xs font-bold hover:bg-obsidian hover:text-white transition-colors">+</button>
+                                </div>
+                                <span class="font-display text-sm font-bold">${formatPrice(item.price * item.qty)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // --- Drawer Controls ---
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartOverlay = document.getElementById('cart-overlay');
+
+        function openCart() {
+            cartOverlay.classList.remove('hidden', 'pointer-events-none');
+            setTimeout(() => {
+                cartOverlay.classList.add('opacity-100');
+                cartDrawer.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeCart() {
+            cartDrawer.classList.add('translate-x-full');
+            cartOverlay.classList.remove('opacity-100');
+            setTimeout(() => {
+                cartOverlay.classList.add('hidden', 'pointer-events-none');
+            }, 300);
+        }
+
+        // --- Toast Notification ---
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+
+        // --- Init Events ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderProducts();
+            updateCartUI();
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => applyCategoryFilter(btn.dataset.category));
+            });
+
+            document.querySelectorAll('[data-filter-link]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    applyCategoryFilter(link.dataset.filterLink);
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                });
+            });
+
+            document.getElementById('cart-open-btn').addEventListener('click', openCart);
+            document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+            cartOverlay.addEventListener('click', closeCart);
+
+            document.getElementById('checkout-btn').addEventListener('click', () => {
+                showToast('Order confirmed — thank you for choosing Zubiya');
+                cart = [];
+                updateCartUI();
+                closeCart();
+            });
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+
+            const searchBar = document.getElementById('search-bar');
+            const searchInput = document.getElementById('search-input');
+            document.getElementById('search-toggle-btn').addEventListener('click', () => {
+                searchBar.classList.toggle('hidden');
+                if (!searchBar.classList.contains('hidden')) searchInput.focus();
+            });
+            document.getElementById('search-close-btn').addEventListener('click', () => {
+                searchBar.classList.add('hidden');
+                searchInput.value = '';
+                searchQuery = '';
+                renderProducts();
+            });
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderProducts();
+            });
+
+            document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                document.getElementById('newsletter-msg').classList.remove('hidden');
+                document.getElementById('newsletter-email').value = '';
+                showToast('Subscribed to Zubiya Dispatch');
+            });
+        });
+    </script>
+</body>
+</html>
