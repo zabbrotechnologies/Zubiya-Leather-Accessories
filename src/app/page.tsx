@@ -1,13 +1,17 @@
-import { products } from "@/data/products";
+import { listProducts } from "@/lib/db";
 import Hero from "@/components/Hero";
 import CategoryGrid from "@/components/CategoryGrid";
 import ProductShowcase from "@/components/ProductShowcase";
 import HeritageSection from "@/components/HeritageSection";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const products = await listProducts();
+
   return (
     <>
-      <Hero featuredProduct={products[0]} />
+      {products[0] && <Hero featuredProduct={products[0]} />}
       <CategoryGrid />
       <ProductShowcase products={products} />
       <HeritageSection />

@@ -1,12 +1,8 @@
 import { notFound } from "next/navigation";
-import { products } from "@/data/products";
+import { getProductById, listProducts } from "@/lib/db";
 import ProductDetailClient from "@/components/ProductDetailClient";
 
-export function generateStaticParams() {
-  return products.map((product) => ({
-    id: product.id,
-  }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -14,7 +10,7 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const product = products.find((p) => p.id === id);
+  const product = await getProductById(id);
   if (!product) {
     return { title: "Object Not Found | ZUBIYA" };
   }
@@ -30,12 +26,13 @@ export default async function ProductDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const product = products.find((p) => p.id === id);
+  const product = await getProductById(id);
   if (!product) {
     notFound();
   }
 
-  const relatedProducts = products
+  const allProducts = await listProducts();
+  const relatedProducts = allProducts
     .filter((p) => p.id !== product.id)
     .slice(0, 4);
 

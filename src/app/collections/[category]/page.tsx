@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { products } from "@/data/products";
+import { listProducts } from "@/lib/db";
 import { FilterCategory } from "@/types/store";
 import ProductCard from "@/components/ProductCard";
+
+export const dynamic = "force-dynamic";
 
 const VALID_CATEGORIES = ["all", "wallets", "bags", "belts", "accessories"] as const;
 
@@ -37,10 +39,6 @@ const CATEGORY_COPY: Record<
   },
 };
 
-export function generateStaticParams() {
-  return VALID_CATEGORIES.map((category) => ({ category }));
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -67,10 +65,11 @@ export default async function CollectionPage({
     notFound();
   }
 
+  const allProducts = await listProducts();
   const items =
     info.filter === "ALL"
-      ? products
-      : products.filter((p) => p.category === info.filter);
+      ? allProducts
+      : allProducts.filter((p) => p.category === info.filter);
 
   return (
     <div className="bg-concrete min-h-[70vh] border-b border-obsidian/15">

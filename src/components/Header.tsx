@@ -3,11 +3,22 @@
 import { useState, useRef, useEffect, FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { Menu, Search, ShoppingBag, X } from "lucide-react";
+import { Menu, Search, ShoppingBag, X, User, Shield, LogOut } from "lucide-react";
+
+export interface HeaderUser {
+  id: string;
+  email: string;
+  name: string;
+  role: "admin" | "customer";
+  provider: "google" | "credentials";
+  avatar?: string;
+}
 
 interface HeaderProps {
   cartCount: number;
+  user: HeaderUser | null;
   onOpenCart: () => void;
+  onLogout: () => void;
 }
 
 const NAV_LINKS = [
@@ -19,7 +30,12 @@ const NAV_LINKS = [
   { label: "Heritage", href: "/heritage" },
 ];
 
-export default function Header({ cartCount, onOpenCart }: HeaderProps) {
+export default function Header({
+  cartCount,
+  user,
+  onOpenCart,
+  onLogout,
+}: HeaderProps) {
   const router = useRouter();
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -94,7 +110,7 @@ export default function Header({ cartCount, onOpenCart }: HeaderProps) {
             </nav>
 
             {/* Utility Actions */}
-            <div className="flex items-center space-x-2 sm:space-x-4">
+            <div className="flex items-center space-x-2 sm:space-x-3">
               <button
                 onClick={() => setSearchOpen((prev) => !prev)}
                 aria-label="Search"
@@ -102,6 +118,37 @@ export default function Header({ cartCount, onOpenCart }: HeaderProps) {
               >
                 <Search className="w-5 h-5" />
               </button>
+
+              {user ? (
+                <div className="hidden sm:flex items-center gap-2">
+                  {user.role === "admin" && (
+                    <Link
+                      href="/admin"
+                      className="inline-flex items-center gap-1.5 border border-cognac text-cognac px-3 py-2 text-[10px] font-bold uppercase tracking-[0.16em] hover:bg-cognac hover:text-white transition-colors"
+                    >
+                      <Shield className="w-3.5 h-3.5" />
+                      Admin
+                    </Link>
+                  )}
+                  <button
+                    onClick={onLogout}
+                    title={`Signed in as ${user.email}`}
+                    className="inline-flex items-center gap-1.5 border border-obsidian/25 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-obsidian hover:border-obsidian transition-colors"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span className="max-w-[90px] truncate">{user.name}</span>
+                  </button>
+                </div>
+              ) : (
+                <Link
+                  href="/signin"
+                  className="hidden sm:inline-flex items-center gap-1.5 border border-obsidian/25 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-obsidian hover:border-obsidian hover:text-cognac transition-colors"
+                >
+                  <User className="w-3.5 h-3.5" />
+                  Sign In
+                </Link>
+              )}
+
               <button
                 onClick={onOpenCart}
                 aria-label="Open Cart"
@@ -156,18 +203,46 @@ export default function Header({ cartCount, onOpenCart }: HeaderProps) {
         {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white border-t border-obsidian/15 px-6 py-6 space-y-4">
-            {NAV_LINKS.map((item, idx) => (
+            {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac ${
-                  idx < NAV_LINKS.length - 1 ? "border-b border-borderline pb-3" : ""
-                }`}
+                className="block text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac border-b border-borderline pb-3"
               >
                 {item.label}
               </Link>
             ))}
+            {user ? (
+              <div className="space-y-3 pt-1">
+                {user.role === "admin" && (
+                  <Link
+                    href="/admin"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block text-xs font-bold tracking-[0.2em] uppercase text-cognac"
+                  >
+                    Admin Dashboard
+                  </Link>
+                )}
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onLogout();
+                  }}
+                  className="block text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac"
+                >
+                  Sign Out ({user.name})
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/signin"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-xs font-bold tracking-[0.2em] uppercase text-cognac"
+              >
+                Sign In
+              </Link>
+            )}
           </div>
         )}
       </header>

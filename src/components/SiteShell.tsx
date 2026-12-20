@@ -1,9 +1,9 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { CartProvider, useCart } from "@/context/CartContext";
-import Header from "@/components/Header";
+import Header, { HeaderUser } from "@/components/Header";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 
@@ -17,13 +17,41 @@ function ShellInner({ children }: { children: ReactNode }) {
     updateQty,
     removeItem,
     toastMessage,
+    showToast,
   } = useCart();
+  const [user, setUser] = useState<HeaderUser | null>(null);
+
+  const refreshSession = useCallback(async () => {
+    try {
+      const res = await fetch("/api/auth/session", { cache: "no-store" });
+      if (res.ok) {
+        const data = (await res.json()) as { user: HeaderUser | null };
+        setUser(data.user ?? null);
+      }
+    } catch {
+      // Ignore network errors
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshSession();
+  }, [refreshSession]);
+
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setUser(null);
+    showToast("Signed out");
+    router.push("/");
+    router.refresh();
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
       <Header
         cartCount={totalCount}
+        user={user}
         onOpenCart={() => setCartOpen(true)}
+        onLogout={handleLogout}
       />
 
       <main className="flex-1">{children}</main>
