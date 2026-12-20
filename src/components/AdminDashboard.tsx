@@ -14,7 +14,7 @@ import {
   Check,
 } from "lucide-react";
 import { Product, ProductCategory } from "@/types/store";
-import { StoredOrder, StoredSubscriber } from "@/lib/db";
+import { StoredOrder, StoredSubscriber, StoredUser } from "@/lib/db";
 import { formatPrice } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 
@@ -22,6 +22,7 @@ interface AdminDashboardProps {
   initialProducts: Product[];
   initialOrders: StoredOrder[];
   initialSubscribers: StoredSubscriber[];
+  initialUsers: StoredUser[];
   adminEmail: string;
   dbConnected: boolean;
   storageConnected: boolean;
@@ -45,16 +46,18 @@ export default function AdminDashboard({
   initialProducts,
   initialOrders,
   initialSubscribers,
+  initialUsers,
   adminEmail,
   dbConnected,
   storageConnected,
 }: AdminDashboardProps) {
   const { showToast } = useCart();
   const [activeTab, setActiveTab] = useState<
-    "PRODUCTS" | "ORDERS" | "SUBSCRIBERS"
+    "PRODUCTS" | "ORDERS" | "USERS" | "SUBSCRIBERS"
   >("PRODUCTS");
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [orders, setOrders] = useState<StoredOrder[]>(initialOrders);
+  const [users] = useState<StoredUser[]>(initialUsers);
   const [subscribers] = useState<StoredSubscriber[]>(initialSubscribers);
 
   // Product Form State
@@ -325,6 +328,17 @@ export default function AdminDashboard({
           >
             <ShoppingBag className="w-4 h-4" />
             Orders ({orders.length})
+          </button>
+          <button
+            onClick={() => setActiveTab("USERS")}
+            className={`inline-flex items-center gap-2 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.18em] border transition-colors ${
+              activeTab === "USERS"
+                ? "bg-obsidian text-white border-obsidian"
+                : "bg-white text-obsidian border-obsidian/25 hover:border-obsidian"
+            }`}
+          >
+            <Users className="w-4 h-4" />
+            Users ({users.length})
           </button>
           <button
             onClick={() => setActiveTab("SUBSCRIBERS")}
@@ -613,6 +627,46 @@ export default function AdminDashboard({
                             </option>
                           ))}
                         </select>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        )}
+
+        {activeTab === "USERS" && (
+          <div className="bg-white border border-obsidian/20 overflow-x-auto">
+            {users.length === 0 ? (
+              <p className="text-xs uppercase tracking-[0.16em] text-obsidian/60 py-12 text-center">
+                No registered users yet. Users appear here after signing in.
+              </p>
+            ) : (
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-obsidian/15 bg-concrete text-[10px] font-bold uppercase tracking-[0.2em] text-obsidian/70">
+                    <th className="p-4">User</th>
+                    <th className="p-4">Role</th>
+                    <th className="p-4">Provider</th>
+                    <th className="p-4">Last Sign-In</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-obsidian/10 text-xs">
+                  {users.map((u) => (
+                    <tr key={u.email}>
+                      <td className="p-4">
+                        <p className="font-semibold uppercase">{u.name}</p>
+                        <p className="text-[10px] text-obsidian/60">{u.email}</p>
+                      </td>
+                      <td className="p-4 text-[10px] font-bold uppercase tracking-[0.16em]">
+                        {u.role}
+                      </td>
+                      <td className="p-4 text-[10px] font-bold uppercase tracking-[0.16em] text-cognac">
+                        {u.provider}
+                      </td>
+                      <td className="p-4 text-[10px] uppercase tracking-[0.14em] text-obsidian/60">
+                        {new Date(u.lastLoginAt).toLocaleString("en-IN")}
                       </td>
                     </tr>
                   ))}

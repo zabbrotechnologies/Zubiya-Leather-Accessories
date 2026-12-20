@@ -5,6 +5,7 @@ import {
   SESSION_COOKIE_NAME,
   signSessionToken,
 } from "@/lib/auth";
+import { upsertUser } from "@/lib/db";
 
 export async function GET(request: NextRequest) {
   const origin = request.nextUrl.origin;
@@ -81,14 +82,16 @@ export async function GET(request: NextRequest) {
     }
 
     const role = isAdminEmail(profile.email) ? "admin" : "customer";
-    const sessionToken = signSessionToken({
+    const userRecord = {
       id: profile.id || profile.email,
       email: profile.email,
       name: profile.name || profile.email.split("@")[0],
-      role,
-      provider: "google",
+      role: role as "admin" | "customer",
+      provider: "google" as const,
       avatar: profile.picture,
-    });
+    };
+    await upsertUser(userRecord);
+    const sessionToken = signSessionToken(userRecord);
 
     const destination =
       nextPath === "/" && role === "admin" ? "/admin" : nextPath;

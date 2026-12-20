@@ -4,6 +4,7 @@ import {
   SESSION_COOKIE_NAME,
   signSessionToken,
 } from "@/lib/auth";
+import { upsertUser } from "@/lib/db";
 
 export async function POST(request: Request) {
   try {
@@ -26,7 +27,7 @@ export async function POST(request: Request) {
 
     const isAdmin = isAdminEmail(email);
     const expectedAdminPassword =
-      process.env.ADMIN_PASSWORD || "ZubiyaAdmin2026!";
+      process.env.ADMIN_PASSWORD || "zubiya@12345";
 
     if (isAdmin && password !== expectedAdminPassword) {
       return NextResponse.json(
@@ -43,6 +44,7 @@ export async function POST(request: Request) {
       provider: "credentials" as const,
     };
 
+    await upsertUser(user);
     const token = signSessionToken(user);
     const response = NextResponse.json({ user }, { status: 200 });
     response.cookies.set(SESSION_COOKIE_NAME, token, {

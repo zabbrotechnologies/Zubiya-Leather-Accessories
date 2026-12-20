@@ -1,6 +1,12 @@
 import { redirect } from "next/navigation";
 import { getServerSession } from "@/lib/auth";
-import { listOrders, listProducts, listSubscribers, getPool } from "@/lib/db";
+import {
+  listOrders,
+  listProducts,
+  listSubscribers,
+  listUsers,
+  getPool,
+} from "@/lib/db";
 import { isObjectStorageConfigured } from "@/lib/storage";
 import AdminDashboard from "@/components/AdminDashboard";
 
@@ -16,10 +22,11 @@ export default async function AdminPage() {
     redirect("/signin?next=/admin");
   }
 
-  const [products, orders, subscribers] = await Promise.all([
+  const [products, orders, subscribers, users] = await Promise.all([
     listProducts(),
     listOrders(),
     listSubscribers(),
+    listUsers(),
   ]);
 
   return (
@@ -27,6 +34,7 @@ export default async function AdminPage() {
       initialProducts={products}
       initialOrders={orders}
       initialSubscribers={subscribers}
+      initialUsers={users}
       adminEmail={session.email}
       dbConnected={Boolean(getPool())}
       storageConnected={isObjectStorageConfigured()}

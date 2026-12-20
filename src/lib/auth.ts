@@ -22,7 +22,7 @@ function getAuthSecret(): string {
 }
 
 export function isAdminEmail(email: string): boolean {
-  const raw = process.env.ADMIN_EMAILS || "s.sanjayeffort@gmail.com,admin@zubiya.in";
+  const raw = process.env.ADMIN_EMAILS || "zubiyaleathers@gmail.com";
   const allowed = raw
     .split(",")
     .map((e) => e.trim().toLowerCase())

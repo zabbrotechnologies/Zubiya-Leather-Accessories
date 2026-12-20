@@ -25,6 +25,17 @@ export interface StoredSubscriber {
   subscribedAt: string;
 }
 
+export interface StoredUser {
+  id: string;
+  email: string;
+  name: string;
+  role: "admin" | "customer";
+  provider: "google" | "credentials";
+  avatar?: string;
+  createdAt: string;
+  lastLoginAt: string;
+}
+
 // In-memory fallback when DATABASE_URL is not yet configured
 const globalForStore = globalThis as unknown as {
   __zubiyaPool?: Pool;
@@ -32,6 +43,7 @@ const globalForStore = globalThis as unknown as {
   __zubiyaFallbackProducts?: Product[];
   __zubiyaFallbackOrders?: StoredOrder[];
   __zubiyaFallbackSubscribers?: StoredSubscriber[];
+  __zubiyaFallbackUsers?: StoredUser[];
 };
 
 function getFallbackProducts(): Product[] {
@@ -56,6 +68,13 @@ function getFallbackSubscribers(): StoredSubscriber[] {
     globalForStore.__zubiyaFallbackSubscribers = [];
   }
   return globalForStore.__zubiyaFallbackSubscribers;
+}
+
+function getFallbackUsers(): StoredUser[] {
+  if (!globalForStore.__zubiyaFallbackUsers) {
+    globalForStore.__zubiyaFallbackUsers = [];
+  }
+  return globalForStore.__zubiyaFallbackUsers;
 }
 
 export function getPool(): Pool | null {
@@ -115,6 +134,19 @@ async function ensureSchema(pool: Pool) {
     CREATE TABLE IF NOT EXISTS newsletter_subscribers (
       email TEXT PRIMARY KEY,
       subscribed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS users (
+      id TEXT PRIMARY KEY,
+      email TEXT UNIQUE NOT NULL,
+      name TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'customer',
+      provider TEXT NOT NULL DEFAULT 'credentials',
+      avatar TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      last_login_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
   `);
 
@@ -325,4 +357,72 @@ export async function listSubscribers(): Promise<StoredSubscriber[]> {
     `SELECT email, subscribed_at AS "subscribedAt" FROM newsletter_subscribers ORDER BY subscribed_at DESC`
   );
   return rows as StoredSubscriber[];
+}
+
+export async function upsertUser(user: {
+  id: string;
+  email: string;
+  name: string;
+  role: "admin" | "customer";
+  provider: "google" | "credentials";
+  avatar?: string;
+}): Promise<StoredUser> {
+  const normalizedEmail = user.email.trim().toLowerCase();
+  const now = new Date().toISOString();
+  const record: StoredUser = {
+    id: user.id,
+    email: normalizedEmail,
+    name: user.name,
+    role: user.role,
+    provider: user.provider,
+    avatar: user.avatar,
+    createdAt: now,
+    lastLoginAt: now,
+  };
+
+  const pool = getPool();
+  if (!pool) {
+    const list = getFallbackUsers();
+    const idx = list.findIndex((u) => u.email === normalizedEmail);
+    if (idx >= 0) {
+      list[idx] = { ...list[idx], ...record, createdAt: list[idx].createdAt };
+      return list[idx];
+    }
+    list.unshift(record);
+    return record;
+  }
+
+  await ensureSchema(pool);
+  const { rows } = await pool.query(
+    `INSERT INTO users (id, email, name, role, provider, avatar, last_login_at)
+     VALUES ($1, $2, $3, $4, $5, $6, NOW())
+     ON CONFLICT (email) DO UPDATE SET
+       name = EXCLUDED.name,
+       role = EXCLUDED.role,
+       provider = EXCLUDED.provider,
+       avatar = COALESCE(EXCLUDED.avatar, users.avatar),
+       last_login_at = NOW()
+     RETURNING id, email, name, role, provider, avatar, created_at AS "createdAt", last_login_at AS "lastLoginAt"`,
+    [
+      user.id,
+      normalizedEmail,
+      user.name,
+      user.role,
+      user.provider,
+      user.avatar ?? null,
+    ]
+  );
+  return rows[0] as StoredUser;
+}
+
+export async function listUsers(): Promise<StoredUser[]> {
+  const pool = getPool();
+  if (!pool) return getFallbackUsers();
+
+  await ensureSchema(pool);
+  const { rows } = await pool.query(
+    `SELECT id, email, name, role, provider, avatar, created_at AS "createdAt", last_login_at AS "lastLoginAt"
+     FROM users ORDER BY last_login_at DESC`
+  );
+  return rows as StoredUser[];
 }
