@@ -1,15 +1,13 @@
-"use client";
-
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Product } from "@/types/store";
 import { formatPrice } from "@/data/products";
 
 interface HeroProps {
   featuredProduct: Product;
-  onInspectFeatured: (product: Product) => void;
 }
 
-export default function Hero({ featuredProduct, onInspectFeatured }: HeroProps) {
+export default function Hero({ featuredProduct }: HeroProps) {
   return (
     <>
       {/* 2) Full-Bleed Monolithic Hero Section */}
@@ -38,28 +36,27 @@ export default function Hero({ featuredProduct, onInspectFeatured }: HeroProps) 
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href="#featured"
+                <Link
+                  href="/shop"
                   className="inline-flex items-center gap-3 bg-white text-obsidian px-8 py-4 text-xs font-bold tracking-[0.22em] uppercase hover:bg-cognac hover:text-white transition-colors duration-200"
                 >
                   Explore Collection
                   <ArrowRight className="w-4 h-4" />
-                </a>
-                <a
-                  href="#heritage"
+                </Link>
+                <Link
+                  href="/heritage"
                   className="inline-flex items-center gap-2 border border-white/40 text-white px-7 py-4 text-xs font-semibold tracking-[0.22em] uppercase hover:bg-white hover:text-obsidian transition-colors duration-200"
                 >
                   Material Spec
-                </a>
+                </Link>
               </div>
             </div>
 
             {/* Right Editorial Showcase Block */}
             <div className="lg:col-span-5 relative hidden lg:block h-full py-12">
-              <button
-                type="button"
-                onClick={() => onInspectFeatured(featuredProduct)}
-                className="relative border border-white/20 bg-obsidian/60 p-3 w-full text-left group hover:border-cognac transition-colors"
+              <Link
+                href={`/products/${featuredProduct.id}`}
+                className="relative border border-white/20 bg-obsidian/60 p-3 block text-left group hover:border-cognac transition-colors"
               >
                 <img
                   src="https://placehold.co/680x820/2A1810/FFFFFF?text=ZUBIYA%0AOBSIDIAN+%26+COGNAC%0ASERIES+04"
@@ -79,7 +76,7 @@ export default function Hero({ featuredProduct, onInspectFeatured }: HeroProps) 
                     {formatPrice(featuredProduct.price)}
                   </span>
                 </div>
-              </button>
+              </Link>
             </div>
           </div>
         </div>

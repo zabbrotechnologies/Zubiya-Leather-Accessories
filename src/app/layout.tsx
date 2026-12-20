@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import SiteShell from "@/components/SiteShell";
 
 export const metadata: Metadata = {
   title: "ZUBIYA | Leather Accessories",
@@ -23,7 +24,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased selection:bg-obsidian selection:text-white">
-        {children}
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

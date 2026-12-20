@@ -1,14 +1,11 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { FilterCategory } from "@/types/store";
+import Link from "next/link";
+import { useCart } from "@/context/CartContext";
 
-interface FooterProps {
-  onSelectCategory: (cat: FilterCategory) => void;
-  onShowToast: (msg: string) => void;
-}
-
-export default function Footer({ onSelectCategory, onShowToast }: FooterProps) {
+export default function Footer() {
+  const { showToast } = useCart();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -26,7 +23,7 @@ export default function Footer({ onSelectCategory, onShowToast }: FooterProps) {
       if (res.ok) {
         setSubscribed(true);
         setEmail("");
-        onShowToast("Subscribed to Zubiya Dispatch");
+        showToast("Subscribed to Zubiya Dispatch");
       }
     } finally {
       setSubmitting(false);
@@ -83,36 +80,27 @@ export default function Footer({ onSelectCategory, onShowToast }: FooterProps) {
             </h4>
             <ul className="space-y-2.5 text-xs font-medium uppercase tracking-[0.12em]">
               <li>
-                <button
-                  onClick={() => onSelectCategory("WALLETS")}
-                  className="hover:text-cognac transition-colors uppercase"
-                >
+                <Link href="/collections/wallets" className="hover:text-cognac transition-colors">
                   Wallets
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectCategory("BAGS")}
-                  className="hover:text-cognac transition-colors uppercase"
-                >
+                <Link href="/collections/bags" className="hover:text-cognac transition-colors">
                   Tote Bags
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectCategory("BELTS")}
-                  className="hover:text-cognac transition-colors uppercase"
-                >
+                <Link href="/collections/belts" className="hover:text-cognac transition-colors">
                   Belts
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={() => onSelectCategory("ACCESSORIES")}
-                  className="hover:text-cognac transition-colors uppercase"
+                <Link
+                  href="/collections/accessories"
+                  className="hover:text-cognac transition-colors"
                 >
                   Travel Goods
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
@@ -123,19 +111,19 @@ export default function Footer({ onSelectCategory, onShowToast }: FooterProps) {
             </h4>
             <ul className="space-y-2.5 text-xs font-medium uppercase tracking-[0.12em]">
               <li>
-                <a href="#heritage" className="hover:text-cognac transition-colors">
+                <Link href="/heritage" className="hover:text-cognac transition-colors">
                   Heritage
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#heritage" className="hover:text-cognac transition-colors">
+                <Link href="/heritage#care" className="hover:text-cognac transition-colors">
                   Leather Care
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#heritage" className="hover:text-cognac transition-colors">
+                <Link href="/heritage#warranty" className="hover:text-cognac transition-colors">
                   Warranty
-                </a>
+                </Link>
               </li>
               <li>
                 <a href="mailto:atelier@zubiya.in" className="hover:text-cognac transition-colors">
@@ -147,28 +135,28 @@ export default function Footer({ onSelectCategory, onShowToast }: FooterProps) {
 
           <div className="lg:col-span-2 space-y-3">
             <h4 className="text-[10px] font-bold uppercase tracking-[0.24em] text-obsidian/50 mb-4">
-              Policies
+              Store
             </h4>
             <ul className="space-y-2.5 text-xs font-medium uppercase tracking-[0.12em]">
               <li>
-                <a href="#featured" className="hover:text-cognac transition-colors">
-                  Shipping
-                </a>
+                <Link href="/shop" className="hover:text-cognac transition-colors">
+                  All Objects
+                </Link>
               </li>
               <li>
-                <a href="#featured" className="hover:text-cognac transition-colors">
-                  Returns
-                </a>
+                <Link href="/checkout" className="hover:text-cognac transition-colors">
+                  Checkout
+                </Link>
               </li>
               <li>
-                <a href="#featured" className="hover:text-cognac transition-colors">
-                  Privacy
-                </a>
+                <Link href="/collections/all" className="hover:text-cognac transition-colors">
+                  Index
+                </Link>
               </li>
               <li>
-                <a href="#featured" className="hover:text-cognac transition-colors">
-                  Terms
-                </a>
+                <Link href="/products/zub-01" className="hover:text-cognac transition-colors">
+                  Featured Drop
+                </Link>
               </li>
             </ul>
           </div>

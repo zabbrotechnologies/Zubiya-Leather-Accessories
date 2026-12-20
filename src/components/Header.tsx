@@ -1,26 +1,30 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, FormEvent } from "react";
+import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
 import { Menu, Search, ShoppingBag, X } from "lucide-react";
-import { FilterCategory } from "@/types/store";
 
 interface HeaderProps {
   cartCount: number;
-  searchQuery: string;
-  onSearchChange: (q: string) => void;
   onOpenCart: () => void;
-  onSelectCategory: (cat: FilterCategory) => void;
 }
 
-export default function Header({
-  cartCount,
-  searchQuery,
-  onSearchChange,
-  onOpenCart,
-  onSelectCategory,
-}: HeaderProps) {
+const NAV_LINKS = [
+  { label: "Shop", href: "/shop" },
+  { label: "Collections", href: "/collections/all" },
+  { label: "Bags", href: "/collections/bags" },
+  { label: "Wallets", href: "/collections/wallets" },
+  { label: "Belts", href: "/collections/belts" },
+  { label: "Heritage", href: "/heritage" },
+];
+
+export default function Header({ cartCount, onOpenCart }: HeaderProps) {
+  const router = useRouter();
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -29,9 +33,16 @@ export default function Header({
     }
   }, [searchOpen]);
 
-  const handleFilterNav = (cat: FilterCategory) => {
-    onSelectCategory(cat);
+  const handleSearchSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    setSearchOpen(false);
     setMobileMenuOpen(false);
+    if (q) {
+      router.push(`/shop?q=${encodeURIComponent(q)}`);
+    } else {
+      router.push("/shop");
+    }
   };
 
   return (
@@ -55,48 +66,31 @@ export default function Header({
             </button>
 
             {/* Brand Wordmark */}
-            <a href="#" className="flex flex-col items-center lg:items-start leading-none">
+            <Link href="/" className="flex flex-col items-center lg:items-start leading-none">
               <span className="font-display text-2xl sm:text-[26px] font-bold tracking-[0.2em] text-obsidian">
                 ZUBIYA
               </span>
               <span className="text-[8px] sm:text-[9px] tracking-[0.36em] uppercase text-cognac font-semibold mt-1">
                 Leather Accessories
               </span>
-            </a>
+            </Link>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center space-x-8 text-[11px] font-semibold tracking-[0.18em] uppercase text-obsidian">
-              <a
-                href="#featured"
-                onClick={() => handleFilterNav("ALL")}
-                className="hover:text-cognac transition-colors py-2"
-              >
-                Shop
-              </a>
-              <a href="#categories" className="hover:text-cognac transition-colors py-2">
-                Collections
-              </a>
-              <button
-                onClick={() => handleFilterNav("BAGS")}
-                className="hover:text-cognac transition-colors py-2 uppercase"
-              >
-                Bags
-              </button>
-              <button
-                onClick={() => handleFilterNav("WALLETS")}
-                className="hover:text-cognac transition-colors py-2 uppercase"
-              >
-                Wallets
-              </button>
-              <button
-                onClick={() => handleFilterNav("BELTS")}
-                className="hover:text-cognac transition-colors py-2 uppercase"
-              >
-                Belts
-              </button>
-              <a href="#heritage" className="hover:text-cognac transition-colors py-2">
-                Heritage
-              </a>
+              {NAV_LINKS.map((item) => {
+                const isActive = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`hover:text-cognac transition-colors py-2 ${
+                      isActive ? "text-cognac border-b border-cognac" : ""
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
             </nav>
 
             {/* Utility Actions */}
@@ -125,71 +119,55 @@ export default function Header({
 
         {/* Expandable Search Overlay */}
         {searchOpen && (
-          <div className="border-t border-obsidian/15 bg-concrete px-4 sm:px-8 py-4">
+          <form
+            onSubmit={handleSearchSubmit}
+            className="border-t border-obsidian/15 bg-concrete px-4 sm:px-8 py-4"
+          >
             <div className="max-w-[1440px] mx-auto flex items-center gap-4">
               <Search className="w-4 h-4 text-obsidian/60 flex-shrink-0" />
               <input
                 ref={searchInputRef}
                 type="text"
                 value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="SEARCH WALLETS, BAGS, BELTS, TRAVEL GOODS..."
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="SEARCH WALLETS, BAGS, BELTS, TRAVEL GOODS (PRESS ENTER)..."
                 className="w-full bg-transparent text-xs tracking-[0.14em] uppercase text-obsidian placeholder-obsidian/45 focus:outline-none"
               />
               <button
+                type="submit"
+                className="text-[11px] font-bold uppercase tracking-[0.18em] text-cognac hover:text-obsidian whitespace-nowrap"
+              >
+                Search
+              </button>
+              <button
+                type="button"
                 onClick={() => {
                   setSearchOpen(false);
-                  onSearchChange("");
+                  setSearchQuery("");
                 }}
                 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-obsidian hover:text-cognac whitespace-nowrap"
               >
                 Close [X]
               </button>
             </div>
-          </div>
+          </form>
         )}
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-white border-t border-obsidian/15 px-6 py-6 space-y-4">
-            <button
-              onClick={() => handleFilterNav("ALL")}
-              className="block w-full text-left text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac border-b border-borderline pb-3"
-            >
-              Shop All
-            </button>
-            <a
-              href="#categories"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac border-b border-borderline pb-3"
-            >
-              Collections
-            </a>
-            <button
-              onClick={() => handleFilterNav("BAGS")}
-              className="block w-full text-left text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac border-b border-borderline pb-3"
-            >
-              Bags
-            </button>
-            <button
-              onClick={() => handleFilterNav("WALLETS")}
-              className="block w-full text-left text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac border-b border-borderline pb-3"
-            >
-              Wallets
-            </button>
-            <button
-              onClick={() => handleFilterNav("BELTS")}
-              className="block w-full text-left text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac border-b border-borderline pb-3"
-            >
-              Belts
-            </button>
-            <a
-              href="#heritage"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac"
-            >
-              Heritage
-            </a>
+            {NAV_LINKS.map((item, idx) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block text-xs font-semibold tracking-[0.2em] uppercase text-obsidian hover:text-cognac ${
+                  idx < NAV_LINKS.length - 1 ? "border-b border-borderline pb-3" : ""
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
         )}
       </header>

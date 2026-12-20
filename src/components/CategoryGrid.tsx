@@ -1,14 +1,8 @@
-"use client";
-
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { categories } from "@/data/products";
-import { FilterCategory } from "@/types/store";
 
-interface CategoryGridProps {
-  onSelectCategory: (cat: FilterCategory) => void;
-}
-
-export default function CategoryGrid({ onSelectCategory }: CategoryGridProps) {
+export default function CategoryGrid() {
   return (
     <section id="categories" className="border-b border-obsidian/15 bg-white">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-16 sm:py-20">
@@ -29,10 +23,10 @@ export default function CategoryGrid({ onSelectCategory }: CategoryGridProps) {
         {/* Tight-gutter 4-column modular grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-obsidian/20 border border-obsidian/20">
           {categories.map((cat) => (
-            <button
+            <Link
               key={cat.title}
-              onClick={() => onSelectCategory(cat.filter)}
-              className="category-tile group relative h-[340px] overflow-hidden bg-obsidian text-left"
+              href={`/collections/${cat.filter.toLowerCase()}`}
+              className="category-tile group relative h-[340px] overflow-hidden bg-obsidian text-left block"
             >
               <img
                 src={cat.img}
@@ -53,7 +47,7 @@ export default function CategoryGrid({ onSelectCategory }: CategoryGridProps) {
                   <ArrowUpRight className="w-4 h-4" />
                 </span>
               </div>
-            </button>
+            </Link>
           ))}
         </div>
       </div>
