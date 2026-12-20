@@ -32,11 +32,14 @@ export interface StoredUser {
   role: "admin" | "customer";
   provider: "google" | "credentials";
   avatar?: string;
+  passwordHash?: string | null;
+  wishlist: string[];
   createdAt: string;
   lastLoginAt: string;
 }
 
-// In-memory fallback when DATABASE_URL is not yet configured
+const DEFAULT_CATEGORIES = ["WALLETS", "BAGS", "BELTS", "ACCESSORIES"];
+
 const globalForStore = globalThis as unknown as {
   __zubiyaPool?: Pool;
   __zubiyaSchemaReady?: boolean;
@@ -44,6 +47,7 @@ const globalForStore = globalThis as unknown as {
   __zubiyaFallbackOrders?: StoredOrder[];
   __zubiyaFallbackSubscribers?: StoredSubscriber[];
   __zubiyaFallbackUsers?: StoredUser[];
+  __zubiyaFallbackCategories?: string[];
 };
 
 function getFallbackProducts(): Product[] {
@@ -77,6 +81,13 @@ function getFallbackUsers(): StoredUser[] {
   return globalForStore.__zubiyaFallbackUsers;
 }
 
+function getFallbackCategories(): string[] {
+  if (!globalForStore.__zubiyaFallbackCategories) {
+    globalForStore.__zubiyaFallbackCategories = [...DEFAULT_CATEGORIES];
+  }
+  return globalForStore.__zubiyaFallbackCategories;
+}
+
 export function getPool(): Pool | null {
   const url = process.env.DATABASE_URL;
   if (!url) return null;
@@ -95,20 +106,38 @@ async function ensureSchema(pool: Pool) {
   if (globalForStore.__zubiyaSchemaReady) return;
 
   await pool.query(`
+    CREATE TABLE IF NOT EXISTS categories (
+      name TEXT PRIMARY KEY,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
+  await pool.query(`
     CREATE TABLE IF NOT EXISTS products (
       id TEXT PRIMARY KEY,
       name TEXT NOT NULL,
       category TEXT NOT NULL,
       price INTEGER NOT NULL,
+      original_price INTEGER,
       sku TEXT NOT NULL,
       description TEXT NOT NULL,
       dimensions TEXT NOT NULL,
       material TEXT NOT NULL,
+      badge TEXT,
+      featured BOOLEAN NOT NULL DEFAULT FALSE,
+      sizes JSONB NOT NULL DEFAULT '[]'::jsonb,
+      images JSONB NOT NULL DEFAULT '[]'::jsonb,
       swatches JSONB NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
   `);
+
+  await pool.query(`ALTER TABLE products ADD COLUMN IF NOT EXISTS original_price INTEGER;`);
+  await pool.query(`ALTER TABLE products ADD COLUMN IF NOT EXISTS badge TEXT;`);
+  await pool.query(`ALTER TABLE products ADD COLUMN IF NOT EXISTS featured BOOLEAN NOT NULL DEFAULT FALSE;`);
+  await pool.query(`ALTER TABLE products ADD COLUMN IF NOT EXISTS sizes JSONB NOT NULL DEFAULT '[]'::jsonb;`);
+  await pool.query(`ALTER TABLE products ADD COLUMN IF NOT EXISTS images JSONB NOT NULL DEFAULT '[]'::jsonb;`);
 
   await pool.query(`
     CREATE TABLE IF NOT EXISTS orders (
@@ -145,13 +174,28 @@ async function ensureSchema(pool: Pool) {
       role TEXT NOT NULL DEFAULT 'customer',
       provider TEXT NOT NULL DEFAULT 'credentials',
       avatar TEXT,
+      password_hash TEXT,
+      wishlist JSONB NOT NULL DEFAULT '[]'::jsonb,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       last_login_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
   `);
 
-  const { rows } = await pool.query(`SELECT COUNT(*)::int AS cnt FROM products`);
-  if (rows[0]?.cnt === 0) {
+  await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash TEXT;`);
+  await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS wishlist JSONB NOT NULL DEFAULT '[]'::jsonb;`);
+
+  const catCount = (await pool.query(`SELECT COUNT(*)::int AS cnt FROM categories`)).rows[0]?.cnt ?? 0;
+  if (catCount === 0) {
+    for (const c of DEFAULT_CATEGORIES) {
+      await pool.query(
+        `INSERT INTO categories (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`,
+        [c]
+      );
+    }
+  }
+
+  const prodCount = (await pool.query(`SELECT COUNT(*)::int AS cnt FROM products`)).rows[0]?.cnt ?? 0;
+  if (prodCount === 0) {
     for (const p of seedProducts) {
       await pool.query(
         `INSERT INTO products (id, name, category, price, sku, description, dimensions, material, swatches)
@@ -175,14 +219,62 @@ async function ensureSchema(pool: Pool) {
   globalForStore.__zubiyaSchemaReady = true;
 }
 
+// --- Categories ---
+export async function listCategories(): Promise<string[]> {
+  const pool = getPool();
+  if (!pool) return getFallbackCategories();
+
+  await ensureSchema(pool);
+  const { rows } = await pool.query(`SELECT name FROM categories ORDER BY created_at ASC, name ASC`);
+  return rows.map((r) => String(r.name));
+}
+
+export async function addCategory(name: string): Promise<string> {
+  const clean = name.trim().toUpperCase();
+  const pool = getPool();
+  if (!pool) {
+    const list = getFallbackCategories();
+    if (!list.includes(clean)) list.push(clean);
+    return clean;
+  }
+
+  await ensureSchema(pool);
+  await pool.query(
+    `INSERT INTO categories (name) VALUES ($1) ON CONFLICT (name) DO NOTHING`,
+    [clean]
+  );
+  return clean;
+}
+
+export async function deleteCategory(name: string): Promise<boolean> {
+  const clean = name.trim().toUpperCase();
+  const pool = getPool();
+  if (!pool) {
+    const list = getFallbackCategories();
+    const idx = list.indexOf(clean);
+    if (idx === -1) return false;
+    list.splice(idx, 1);
+    return true;
+  }
+
+  await ensureSchema(pool);
+  const res = await pool.query(`DELETE FROM categories WHERE name = $1`, [clean]);
+  return (res.rowCount ?? 0) > 0;
+}
+
+// --- Products ---
+const PRODUCT_SELECT = `
+  id, name, category, price, original_price AS "originalPrice", sku, description,
+  dimensions, material, badge, featured, sizes, images, swatches
+`;
+
 export async function listProducts(): Promise<Product[]> {
   const pool = getPool();
   if (!pool) return getFallbackProducts();
 
   await ensureSchema(pool);
   const { rows } = await pool.query(
-    `SELECT id, name, category, price, sku, description, dimensions, material, swatches
-     FROM products ORDER BY created_at ASC, id ASC`
+    `SELECT ${PRODUCT_SELECT} FROM products ORDER BY created_at ASC, id ASC`
   );
   return rows as Product[];
 }
@@ -195,8 +287,7 @@ export async function getProductById(id: string): Promise<Product | null> {
 
   await ensureSchema(pool);
   const { rows } = await pool.query(
-    `SELECT id, name, category, price, sku, description, dimensions, material, swatches
-     FROM products WHERE id = $1 LIMIT 1`,
+    `SELECT ${PRODUCT_SELECT} FROM products WHERE id = $1 LIMIT 1`,
     [id]
   );
   return (rows[0] as Product | undefined) ?? null;
@@ -217,16 +308,24 @@ export async function upsertProduct(product: Product): Promise<Product> {
 
   await ensureSchema(pool);
   await pool.query(
-    `INSERT INTO products (id, name, category, price, sku, description, dimensions, material, swatches, updated_at)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb, NOW())
+    `INSERT INTO products (
+       id, name, category, price, original_price, sku, description, dimensions,
+       material, badge, featured, sizes, images, swatches, updated_at
+     )
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12::jsonb, $13::jsonb, $14::jsonb, NOW())
      ON CONFLICT (id) DO UPDATE SET
        name = EXCLUDED.name,
        category = EXCLUDED.category,
        price = EXCLUDED.price,
+       original_price = EXCLUDED.original_price,
        sku = EXCLUDED.sku,
        description = EXCLUDED.description,
        dimensions = EXCLUDED.dimensions,
        material = EXCLUDED.material,
+       badge = EXCLUDED.badge,
+       featured = EXCLUDED.featured,
+       sizes = EXCLUDED.sizes,
+       images = EXCLUDED.images,
        swatches = EXCLUDED.swatches,
        updated_at = NOW()`,
     [
@@ -234,10 +333,15 @@ export async function upsertProduct(product: Product): Promise<Product> {
       product.name,
       product.category,
       product.price,
+      product.originalPrice ?? null,
       product.sku,
       product.description,
       product.dimensions,
       product.material,
+      product.badge ?? null,
+      Boolean(product.featured),
+      JSON.stringify(product.sizes ?? []),
+      JSON.stringify(product.images ?? []),
       JSON.stringify(product.swatches),
     ]
   );
@@ -259,6 +363,7 @@ export async function deleteProduct(id: string): Promise<boolean> {
   return (res.rowCount ?? 0) > 0;
 }
 
+// --- Orders ---
 export async function createOrder(order: StoredOrder): Promise<StoredOrder> {
   const pool = getPool();
   if (!pool) {
@@ -342,6 +447,7 @@ export async function updateOrderStatus(
   return (res.rowCount ?? 0) > 0;
 }
 
+// --- Newsletter ---
 export async function addSubscriber(email: string): Promise<StoredSubscriber> {
   const normalized = email.trim().toLowerCase();
   const sub: StoredSubscriber = {
@@ -378,6 +484,24 @@ export async function listSubscribers(): Promise<StoredSubscriber[]> {
   return rows as StoredSubscriber[];
 }
 
+// --- Users & Wishlist ---
+export async function getUserByEmail(email: string): Promise<StoredUser | null> {
+  const normalized = email.trim().toLowerCase();
+  const pool = getPool();
+  if (!pool) {
+    return getFallbackUsers().find((u) => u.email === normalized) ?? null;
+  }
+
+  await ensureSchema(pool);
+  const { rows } = await pool.query(
+    `SELECT id, email, name, role, provider, avatar, password_hash AS "passwordHash",
+            wishlist, created_at AS "createdAt", last_login_at AS "lastLoginAt"
+     FROM users WHERE email = $1 LIMIT 1`,
+    [normalized]
+  );
+  return (rows[0] as StoredUser | undefined) ?? null;
+}
+
 export async function upsertUser(user: {
   id: string;
   email: string;
@@ -385,6 +509,7 @@ export async function upsertUser(user: {
   role: "admin" | "customer";
   provider: "google" | "credentials";
   avatar?: string;
+  passwordHash?: string | null;
 }): Promise<StoredUser> {
   const normalizedEmail = user.email.trim().toLowerCase();
   const now = new Date().toISOString();
@@ -395,6 +520,8 @@ export async function upsertUser(user: {
     role: user.role,
     provider: user.provider,
     avatar: user.avatar,
+    passwordHash: user.passwordHash ?? null,
+    wishlist: [],
     createdAt: now,
     lastLoginAt: now,
   };
@@ -404,7 +531,13 @@ export async function upsertUser(user: {
     const list = getFallbackUsers();
     const idx = list.findIndex((u) => u.email === normalizedEmail);
     if (idx >= 0) {
-      list[idx] = { ...list[idx], ...record, createdAt: list[idx].createdAt };
+      list[idx] = {
+        ...list[idx],
+        ...record,
+        passwordHash: user.passwordHash ?? list[idx].passwordHash,
+        wishlist: list[idx].wishlist,
+        createdAt: list[idx].createdAt,
+      };
       return list[idx];
     }
     list.unshift(record);
@@ -413,15 +546,16 @@ export async function upsertUser(user: {
 
   await ensureSchema(pool);
   const { rows } = await pool.query(
-    `INSERT INTO users (id, email, name, role, provider, avatar, last_login_at)
-     VALUES ($1, $2, $3, $4, $5, $6, NOW())
+    `INSERT INTO users (id, email, name, role, provider, avatar, password_hash, last_login_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
      ON CONFLICT (email) DO UPDATE SET
        name = EXCLUDED.name,
        role = EXCLUDED.role,
        provider = EXCLUDED.provider,
        avatar = COALESCE(EXCLUDED.avatar, users.avatar),
+       password_hash = COALESCE(EXCLUDED.password_hash, users.password_hash),
        last_login_at = NOW()
-     RETURNING id, email, name, role, provider, avatar, created_at AS "createdAt", last_login_at AS "lastLoginAt"`,
+     RETURNING id, email, name, role, provider, avatar, wishlist, created_at AS "createdAt", last_login_at AS "lastLoginAt"`,
     [
       user.id,
       normalizedEmail,
@@ -429,6 +563,7 @@ export async function upsertUser(user: {
       user.role,
       user.provider,
       user.avatar ?? null,
+      user.passwordHash ?? null,
     ]
   );
   return rows[0] as StoredUser;
@@ -440,8 +575,35 @@ export async function listUsers(): Promise<StoredUser[]> {
 
   await ensureSchema(pool);
   const { rows } = await pool.query(
-    `SELECT id, email, name, role, provider, avatar, created_at AS "createdAt", last_login_at AS "lastLoginAt"
+    `SELECT id, email, name, role, provider, avatar, wishlist, created_at AS "createdAt", last_login_at AS "lastLoginAt"
      FROM users ORDER BY last_login_at DESC`
   );
   return rows as StoredUser[];
+}
+
+export async function getUserWishlist(email: string): Promise<string[]> {
+  const user = await getUserByEmail(email);
+  return Array.isArray(user?.wishlist) ? user.wishlist : [];
+}
+
+export async function setUserWishlist(
+  email: string,
+  wishlist: string[]
+): Promise<string[]> {
+  const normalized = email.trim().toLowerCase();
+  const clean = Array.from(new Set(wishlist.filter(Boolean)));
+  const pool = getPool();
+
+  if (!pool) {
+    const user = getFallbackUsers().find((u) => u.email === normalized);
+    if (user) user.wishlist = clean;
+    return clean;
+  }
+
+  await ensureSchema(pool);
+  await pool.query(`UPDATE users SET wishlist = $1::jsonb WHERE email = $2`, [
+    JSON.stringify(clean),
+    normalized,
+  ]);
+  return clean;
 }

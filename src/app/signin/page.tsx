@@ -1,19 +1,20 @@
 "use client";
 
 import { Suspense, useState, FormEvent } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, Lock } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 
 function SignInForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = searchParams.get("next") || "/";
   const oauthError = searchParams.get("error");
 
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(
     oauthError ? `OAuth sign-in error: ${oauthError.replace(/_/g, " ")}` : ""
@@ -29,11 +30,11 @@ function SignInForm() {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, name }),
+        body: JSON.stringify({ mode, email, password, name }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Sign-in failed.");
+        setError(data.error || "Authentication failed.");
         return;
       }
 
@@ -48,39 +49,55 @@ function SignInForm() {
   };
 
   return (
-    <div className="bg-concrete min-h-[78vh] flex items-center justify-center px-4 py-16 border-b border-obsidian/15">
-      <div className="w-full max-w-md bg-white border border-obsidian p-8 sm:p-10 space-y-7">
-        <div className="space-y-2 border-b border-obsidian/15 pb-6">
-          <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.26em] text-cognac">
-            <Lock className="w-3.5 h-3.5" />
-            Zubiya Account &amp; Atelier Access
-          </div>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight">
-            Sign In
+    <div className="bg-white min-h-[82vh] flex items-center justify-center px-4 py-16 border-b border-obsidian/15">
+      <div className="w-full max-w-[440px] space-y-6">
+        {/* Header matching Image 2 */}
+        <div className="space-y-1.5">
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-obsidian">
+            {mode === "signin" ? "Welcome Back" : "Create Account"}
           </h1>
-          <p className="text-xs text-obsidian/65 leading-relaxed">
-            Sign in with Google or your email to manage orders, or access the
-            Atelier Admin Console.
+          <p className="text-sm text-obsidian/65">
+            {mode === "signin"
+              ? "Sign in to your account"
+              : "Create your Zubiya Leather Accessories account"}
           </p>
         </div>
 
         {/* Google OAuth Button */}
         <a
           href={`/api/auth/google?next=${encodeURIComponent(nextPath)}`}
-          className="w-full flex items-center justify-center gap-3 border border-obsidian bg-white text-obsidian py-3.5 px-4 text-xs font-bold uppercase tracking-[0.2em] hover:bg-obsidian hover:text-white transition-colors"
+          className="w-full flex items-center justify-between border border-obsidian/20 rounded-lg bg-white text-obsidian py-3 px-4 text-sm font-medium hover:border-obsidian transition-colors"
         >
-          <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+          <span className="flex items-center gap-3">
+            <span className="w-6 h-6 rounded-full bg-obsidian text-white flex items-center justify-center text-xs font-bold">
+              G
+            </span>
+            <span>Continue with Google</span>
+          </span>
+          <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
             <path
-              fill="currentColor"
-              d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"
+              fill="#4285F4"
+              d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+            />
+            <path
+              fill="#34A853"
+              d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+            />
+            <path
+              fill="#EA4335"
+              d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
             />
           </svg>
-          Continue with Google
         </a>
 
+        {/* OR Divider */}
         <div className="relative flex items-center justify-center">
           <div className="border-t border-obsidian/15 w-full" />
-          <span className="bg-white px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-obsidian/45">
+          <span className="bg-white px-4 text-[11px] font-medium uppercase tracking-[0.18em] text-obsidian/45">
             OR
           </span>
           <div className="border-t border-obsidian/15 w-full" />
@@ -88,57 +105,135 @@ function SignInForm() {
 
         {/* Credentials Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="NAME (OPTIONAL)"
-            className="w-full border border-obsidian/30 px-4 py-3 text-xs uppercase tracking-[0.12em] focus:outline-none focus:border-obsidian"
-          />
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="EMAIL ADDRESS"
-            className="w-full border border-obsidian/30 px-4 py-3 text-xs uppercase tracking-[0.12em] focus:outline-none focus:border-obsidian"
-          />
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="PASSWORD"
-            className="w-full border border-obsidian/30 px-4 py-3 text-xs uppercase tracking-[0.12em] focus:outline-none focus:border-obsidian"
-          />
+          {mode === "signup" && (
+            <div className="space-y-1.5">
+              <label
+                htmlFor="auth-name"
+                className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-obsidian/75"
+              >
+                Full Name
+              </label>
+              <input
+                id="auth-name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Your full name"
+                className="w-full border border-obsidian/20 rounded-xl px-4 py-3 text-sm text-obsidian placeholder-obsidian/40 focus:outline-none focus:border-obsidian"
+              />
+            </div>
+          )}
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="auth-email"
+              className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-obsidian/75"
+            >
+              Email Address
+            </label>
+            <input
+              id="auth-email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="w-full border border-obsidian/20 rounded-xl px-4 py-3 text-sm text-obsidian placeholder-obsidian/40 focus:outline-none focus:border-obsidian"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label
+              htmlFor="auth-password"
+              className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-obsidian/75"
+            >
+              Password
+            </label>
+            <div className="relative">
+              <input
+                id="auth-password"
+                type={showPassword ? "text" : "password"}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                className="w-full border border-obsidian/20 rounded-xl px-4 py-3 pr-11 text-sm text-obsidian placeholder-obsidian/40 focus:outline-none focus:border-obsidian"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-obsidian/55 hover:text-obsidian transition-colors"
+              >
+                {showPassword ? (
+                  <EyeOff className="w-4 h-4" />
+                ) : (
+                  <Eye className="w-4 h-4" />
+                )}
+              </button>
+            </div>
+          </div>
 
           {error && (
-            <p className="text-xs font-semibold text-red-700 uppercase tracking-[0.1em]">
-              {error}
-            </p>
+            <p className="text-xs font-medium text-red-600">{error}</p>
           )}
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-obsidian text-white py-4 text-xs font-bold uppercase tracking-[0.22em] hover:bg-cognac transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full bg-obsidian text-white rounded-full py-3.5 text-xs font-bold uppercase tracking-[0.18em] hover:bg-cognac transition-colors shadow-md disabled:opacity-50"
           >
-            {submitting ? "Signing In..." : "Sign In"}
-            <ArrowRight className="w-4 h-4" />
+            {submitting
+              ? mode === "signin"
+                ? "Signing In..."
+                : "Creating Account..."
+              : mode === "signin"
+                ? "SIGN IN"
+                : "CREATE ACCOUNT"}
           </button>
         </form>
 
-        <div className="pt-4 border-t border-obsidian/15 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-obsidian/60">
-          <Link href="/" className="hover:text-obsidian">
-            ← Return to Store
-          </Link>
-          <button
-            type="button"
-            onClick={() => router.push("/shop")}
-            className="hover:text-obsidian uppercase"
+        {/* Toggle Sign In / Sign Up */}
+        <p className="text-center text-xs text-obsidian/65">
+          {mode === "signin" ? (
+            <>
+              Don&apos;t have an account?{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("signup");
+                  setError("");
+                }}
+                className="font-semibold text-obsidian underline underline-offset-4 hover:text-cognac"
+              >
+                Create one
+              </button>
+            </>
+          ) : (
+            <>
+              Already have an account?{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("signin");
+                  setError("");
+                }}
+                className="font-semibold text-obsidian underline underline-offset-4 hover:text-cognac"
+              >
+                Sign in
+              </button>
+            </>
+          )}
+        </p>
+
+        <div className="pt-2 text-center">
+          <Link
+            href="/"
+            className="text-[11px] uppercase tracking-[0.16em] text-obsidian/50 hover:text-obsidian"
           >
-            Browse Objects
-          </button>
+            ← Return to Storefront
+          </Link>
         </div>
       </div>
     </div>
@@ -149,7 +244,7 @@ export default function SignInPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[60vh] bg-concrete flex items-center justify-center text-xs uppercase tracking-[0.2em]">
+        <div className="min-h-[60vh] bg-white flex items-center justify-center text-xs uppercase tracking-[0.2em]">
           Loading Sign In...
         </div>
       }

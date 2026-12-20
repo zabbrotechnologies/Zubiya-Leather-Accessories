@@ -150,16 +150,16 @@ export default function CheckoutPage() {
                   required
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  placeholder="FULL NAME"
-                  className="border border-obsidian/30 px-4 py-3 text-xs uppercase tracking-[0.1em] focus:outline-none focus:border-obsidian"
+                  placeholder="Full Name"
+                  className="border border-obsidian/30 px-4 py-3 text-xs tracking-[0.04em] focus:outline-none focus:border-obsidian"
                 />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="EMAIL ADDRESS"
-                  className="border border-obsidian/30 px-4 py-3 text-xs uppercase tracking-[0.1em] focus:outline-none focus:border-obsidian"
+                  placeholder="Email Address"
+                  className="border border-obsidian/30 px-4 py-3 text-xs tracking-[0.04em] focus:outline-none focus:border-obsidian"
                 />
               </div>
 
@@ -168,8 +168,8 @@ export default function CheckoutPage() {
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="PHONE NUMBER (+91)"
-                className="w-full border border-obsidian/30 px-4 py-3 text-xs uppercase tracking-[0.1em] focus:outline-none focus:border-obsidian"
+                placeholder="Phone Number (+91)"
+                className="w-full border border-obsidian/30 px-4 py-3 text-xs tracking-[0.04em] focus:outline-none focus:border-obsidian"
               />
 
               <input
@@ -177,8 +177,8 @@ export default function CheckoutPage() {
                 required
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                placeholder="STREET ADDRESS / APARTMENT"
-                className="w-full border border-obsidian/30 px-4 py-3 text-xs uppercase tracking-[0.1em] focus:outline-none focus:border-obsidian"
+                placeholder="Street Address / Apartment"
+                className="w-full border border-obsidian/30 px-4 py-3 text-xs tracking-[0.04em] focus:outline-none focus:border-obsidian"
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -187,24 +187,24 @@ export default function CheckoutPage() {
                   required
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder="CITY"
-                  className="border border-obsidian/30 px-4 py-3 text-xs uppercase tracking-[0.1em] focus:outline-none focus:border-obsidian"
+                  placeholder="City"
+                  className="border border-obsidian/30 px-4 py-3 text-xs tracking-[0.04em] focus:outline-none focus:border-obsidian"
                 />
                 <input
                   type="text"
                   required
                   value={stateName}
                   onChange={(e) => setStateName(e.target.value)}
-                  placeholder="STATE"
-                  className="border border-obsidian/30 px-4 py-3 text-xs uppercase tracking-[0.1em] focus:outline-none focus:border-obsidian"
+                  placeholder="State"
+                  className="border border-obsidian/30 px-4 py-3 text-xs tracking-[0.04em] focus:outline-none focus:border-obsidian"
                 />
                 <input
                   type="text"
                   required
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value)}
-                  placeholder="PINCODE"
-                  className="border border-obsidian/30 px-4 py-3 text-xs uppercase tracking-[0.1em] focus:outline-none focus:border-obsidian"
+                  placeholder="Pincode"
+                  className="border border-obsidian/30 px-4 py-3 text-xs tracking-[0.04em] focus:outline-none focus:border-obsidian"
                 />
               </div>
 

@@ -61,6 +61,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
     } finally {
       setHydrated(true);
     }
+
+    // Sync wishlist from Neon DB when user is signed in
+    fetch("/api/account/wishlist", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { wishlist?: string[] } | null) => {
+        if (data?.wishlist && data.wishlist.length > 0) {
+          setWishlist(data.wishlist);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -141,14 +151,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
     (product: Product) => {
       setWishlist((prev) => {
         const exists = prev.includes(product.id);
+        const next = exists
+          ? prev.filter((id) => id !== product.id)
+          : [...prev, product.id];
+
         showToast(
           exists
             ? `${product.name} removed from wishlist`
             : `${product.name} saved to wishlist`
         );
-        return exists
-          ? prev.filter((id) => id !== product.id)
-          : [...prev, product.id];
+
+        fetch("/api/account/wishlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ wishlist: next }),
+        }).catch(() => {});
+
+        return next;
       });
     },
     [showToast]

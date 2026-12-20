@@ -1,5 +1,5 @@
-export type ProductCategory = "WALLETS" | "BAGS" | "BELTS" | "ACCESSORIES";
-export type FilterCategory = "ALL" | ProductCategory;
+export type ProductCategory = string;
+export type FilterCategory = "ALL" | string;
 
 export interface ProductSwatch {
   name: string;
@@ -12,10 +12,15 @@ export interface Product {
   name: string;
   category: ProductCategory;
   price: number;
+  originalPrice?: number | null;
   sku: string;
   description: string;
   dimensions: string;
   material: string;
+  badge?: string | null;
+  featured?: boolean;
+  sizes?: string[];
+  images?: string[];
   swatches: ProductSwatch[];
 }
 

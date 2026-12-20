@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getServerSession } from "@/lib/auth";
 import {
+  listCategories,
   listOrders,
   listProducts,
   listSubscribers,
@@ -22,11 +23,12 @@ export default async function AdminPage() {
     redirect("/signin?next=/admin");
   }
 
-  const [products, orders, subscribers, users] = await Promise.all([
+  const [products, orders, subscribers, users, categories] = await Promise.all([
     listProducts(),
     listOrders(),
     listSubscribers(),
     listUsers(),
+    listCategories(),
   ]);
 
   return (
@@ -35,6 +37,7 @@ export default async function AdminPage() {
       initialOrders={orders}
       initialSubscribers={subscribers}
       initialUsers={users}
+      initialCategories={categories}
       adminEmail={session.email}
       dbConnected={Boolean(getPool())}
       storageConnected={isObjectStorageConfigured()}

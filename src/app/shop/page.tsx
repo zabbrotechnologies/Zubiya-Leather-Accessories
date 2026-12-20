@@ -1,11 +1,14 @@
 import { Suspense } from "react";
-import { listProducts } from "@/lib/db";
+import { listCategories, listProducts } from "@/lib/db";
 import ShopClient from "@/components/ShopClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function ShopPage() {
-  const products = await listProducts();
+  const [products, categories] = await Promise.all([
+    listProducts(),
+    listCategories(),
+  ]);
 
   return (
     <Suspense
@@ -15,7 +18,7 @@ export default async function ShopPage() {
         </div>
       }
     >
-      <ShopClient initialProducts={products} />
+      <ShopClient initialProducts={products} categories={categories} />
     </Suspense>
   );
 }

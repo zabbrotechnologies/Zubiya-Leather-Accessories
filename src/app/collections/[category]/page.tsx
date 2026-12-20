@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { listProducts } from "@/lib/db";
+import { listCategories, listProducts } from "@/lib/db";
 import { FilterCategory } from "@/types/store";
 import ProductCard from "@/components/ProductCard";
 
 export const dynamic = "force-dynamic";
-
-const VALID_CATEGORIES = ["all", "wallets", "bags", "belts", "accessories"] as const;
 
 const CATEGORY_COPY: Record<
   string,
@@ -45,11 +43,11 @@ export async function generateMetadata({
   params: Promise<{ category: string }>;
 }) {
   const { category } = await params;
-  const info = CATEGORY_COPY[category.toLowerCase()];
-  if (!info) return { title: "Collection | ZUBIYA" };
+  const key = category.toLowerCase();
+  const info = CATEGORY_COPY[key];
   return {
-    title: `${info.title} | ZUBIYA Leather Accessories`,
-    description: info.subtitle,
+    title: `${info ? info.title : category.toUpperCase()} | ZUBIYA Leather Accessories`,
+    description: info?.subtitle || "Curated Zubiya Leather Accessories collection.",
   };
 }
 
@@ -60,12 +58,22 @@ export default async function CollectionPage({
 }) {
   const { category } = await params;
   const key = category.toLowerCase();
-  const info = CATEGORY_COPY[key];
-  if (!info) {
+  const [allProducts, dbCategories] = await Promise.all([
+    listProducts(),
+    listCategories(),
+  ]);
+
+  const validSlugs = ["all", ...dbCategories.map((c) => c.toLowerCase())];
+  if (!validSlugs.includes(key)) {
     notFound();
   }
 
-  const allProducts = await listProducts();
+  const info = CATEGORY_COPY[key] || {
+    title: category.toUpperCase(),
+    subtitle: `Curated ${category.toLowerCase()} from the Zubiya atelier.`,
+    filter: category.toUpperCase(),
+  };
+
   const items =
     info.filter === "ALL"
       ? allProducts
@@ -90,7 +98,7 @@ export default async function CollectionPage({
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {VALID_CATEGORIES.map((cat) => {
+            {validSlugs.map((cat) => {
               const active = cat === key;
               return (
                 <Link

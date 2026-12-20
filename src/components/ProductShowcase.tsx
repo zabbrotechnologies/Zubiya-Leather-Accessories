@@ -6,14 +6,17 @@ import { ArrowRight } from "lucide-react";
 import { FilterCategory, Product } from "@/types/store";
 import ProductCard from "@/components/ProductCard";
 
-const FILTER_TABS: FilterCategory[] = ["ALL", "WALLETS", "BAGS", "BELTS", "ACCESSORIES"];
-
 interface ProductShowcaseProps {
   products: Product[];
+  categories?: string[];
 }
 
-export default function ProductShowcase({ products }: ProductShowcaseProps) {
+export default function ProductShowcase({
+  products,
+  categories = ["WALLETS", "BAGS", "BELTS", "ACCESSORIES"],
+}: ProductShowcaseProps) {
   const [activeCategory, setActiveCategory] = useState<FilterCategory>("ALL");
+  const filterTabs: FilterCategory[] = ["ALL", ...categories];
 
   const filtered =
     activeCategory === "ALL"
@@ -35,7 +38,7 @@ export default function ProductShowcase({ products }: ProductShowcaseProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {FILTER_TABS.map((cat) => {
+            {filterTabs.map((cat) => {
               const isActive = activeCategory === cat;
               return (
                 <button

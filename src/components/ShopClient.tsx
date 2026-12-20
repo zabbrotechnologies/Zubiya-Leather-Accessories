@@ -6,26 +6,21 @@ import { Search } from "lucide-react";
 import { FilterCategory, Product } from "@/types/store";
 import ProductCard from "@/components/ProductCard";
 
-const FILTER_TABS: FilterCategory[] = [
-  "ALL",
-  "WALLETS",
-  "BAGS",
-  "BELTS",
-  "ACCESSORIES",
-];
-
 export default function ShopClient({
   initialProducts,
+  categories = ["WALLETS", "BAGS", "BELTS", "ACCESSORIES"],
 }: {
   initialProducts: Product[];
+  categories?: string[];
 }) {
   const searchParams = useSearchParams();
+  const filterTabs: FilterCategory[] = ["ALL", ...categories];
   const initialQuery = searchParams.get("q") ?? "";
   const initialCat =
     (searchParams.get("category")?.toUpperCase() as FilterCategory) || "ALL";
 
   const [activeCategory, setActiveCategory] = useState<FilterCategory>(
-    FILTER_TABS.includes(initialCat) ? initialCat : "ALL"
+    filterTabs.includes(initialCat) ? initialCat : "ALL"
   );
   const [query, setQuery] = useState(initialQuery);
   const [sortBy, setSortBy] = useState<"FEATURED" | "PRICE_ASC" | "PRICE_DESC">(
@@ -74,7 +69,7 @@ export default function ShopClient({
 
           <div className="mt-10 pt-8 border-t border-obsidian/15 flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
             <div className="flex flex-wrap gap-2">
-              {FILTER_TABS.map((cat) => {
+              {filterTabs.map((cat) => {
                 const isActive = activeCategory === cat;
                 return (
                   <button

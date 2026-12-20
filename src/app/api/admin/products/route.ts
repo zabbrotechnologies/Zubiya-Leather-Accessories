@@ -34,9 +34,9 @@ export async function POST(request: Request) {
 
   try {
     const body = (await request.json()) as Partial<Product>;
-    if (!body.name || !body.category || !body.price || !body.sku) {
+    if (!body.name || !body.category || !body.price) {
       return NextResponse.json(
-        { error: "Name, category, SKU, and price are required." },
+        { error: "Name, category, and price are required." },
         { status: 400 }
       );
     }
@@ -45,18 +45,27 @@ export async function POST(request: Request) {
       body.id?.trim() ||
       `zub-${Date.now().toString(36).toLowerCase()}`;
 
+    const sku =
+      body.sku?.trim().toUpperCase() ||
+      `ZB-${body.category.slice(0, 2).toUpperCase()}-${Date.now().toString().slice(-3)}`;
+
     const product: Product = {
       id,
       name: body.name.trim(),
-      category: body.category,
+      category: body.category.trim().toUpperCase(),
       price: Number(body.price),
-      sku: body.sku.trim().toUpperCase(),
+      originalPrice: body.originalPrice ? Number(body.originalPrice) : null,
+      sku,
       description:
         body.description?.trim() ||
         "Handcrafted full-grain vegetable-tanned leather essential.",
       dimensions: body.dimensions?.trim() || "Standard Atelier Spec",
       material:
         body.material?.trim() || "Full-Grain Vegetable-Tanned Hide",
+      badge: body.badge?.trim() || null,
+      featured: Boolean(body.featured),
+      sizes: Array.isArray(body.sizes) ? body.sizes : [],
+      images: Array.isArray(body.images) ? body.images : [],
       swatches:
         Array.isArray(body.swatches) && body.swatches.length > 0
           ? body.swatches
