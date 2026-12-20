@@ -11,9 +11,11 @@ import {
 import { CartItem, Product } from "@/types/store";
 
 const CART_STORAGE_KEY = "zubiya_cart_v1";
+const WISHLIST_STORAGE_KEY = "zubiya_wishlist_v1";
 
 interface CartContextValue {
   items: CartItem[];
+  wishlist: string[];
   totalCount: number;
   subtotal: number;
   cartOpen: boolean;
@@ -27,6 +29,8 @@ interface CartContextValue {
   updateQty: (key: string, delta: number) => void;
   removeItem: (key: string) => void;
   clearCart: () => void;
+  toggleWishlist: (product: Product) => void;
+  isWishlisted: (productId: string) => boolean;
   showToast: (msg: string) => void;
   toastMessage: string | null;
 }
@@ -35,6 +39,7 @@ const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+  const [wishlist, setWishlist] = useState<string[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -45,6 +50,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) setItems(parsed);
+      }
+      const savedWish = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
+      if (savedWish) {
+        const parsedWish = JSON.parse(savedWish);
+        if (Array.isArray(parsedWish)) setWishlist(parsedWish);
       }
     } catch {
       // Ignore invalid localStorage
@@ -57,10 +67,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (!hydrated) return;
     try {
       window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      window.localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlist));
     } catch {
       // Ignore quota errors
     }
-  }, [items, hydrated]);
+  }, [items, wishlist, hydrated]);
 
   const showToast = useCallback((msg: string) => {
     setToastMessage(msg);
@@ -126,6 +137,28 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems([]);
   }, []);
 
+  const toggleWishlist = useCallback(
+    (product: Product) => {
+      setWishlist((prev) => {
+        const exists = prev.includes(product.id);
+        showToast(
+          exists
+            ? `${product.name} removed from wishlist`
+            : `${product.name} saved to wishlist`
+        );
+        return exists
+          ? prev.filter((id) => id !== product.id)
+          : [...prev, product.id];
+      });
+    },
+    [showToast]
+  );
+
+  const isWishlisted = useCallback(
+    (productId: string) => wishlist.includes(productId),
+    [wishlist]
+  );
+
   const totalCount = items.reduce((sum, i) => sum + i.qty, 0);
   const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
 
@@ -133,6 +166,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     <CartContext.Provider
       value={{
         items,
+        wishlist,
         totalCount,
         subtotal,
         cartOpen,
@@ -141,6 +175,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         updateQty,
         removeItem,
         clearCart,
+        toggleWishlist,
+        isWishlisted,
         showToast,
         toastMessage,
       }}

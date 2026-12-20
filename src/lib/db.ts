@@ -303,6 +303,25 @@ export async function listOrders(): Promise<StoredOrder[]> {
   return rows as StoredOrder[];
 }
 
+export async function listOrdersByEmail(email: string): Promise<StoredOrder[]> {
+  const normalized = email.trim().toLowerCase();
+  const pool = getPool();
+  if (!pool) {
+    return getFallbackOrders().filter(
+      (o) => o.email.trim().toLowerCase() === normalized
+    );
+  }
+
+  await ensureSchema(pool);
+  const { rows } = await pool.query(
+    `SELECT order_id AS "orderId", customer_name AS "customerName", email, phone, address, city, state, pincode,
+            payment_method AS "paymentMethod", items, subtotal, shipping, total, status, created_at AS "createdAt"
+     FROM orders WHERE LOWER(email) = $1 ORDER BY created_at DESC`,
+    [normalized]
+  );
+  return rows as StoredOrder[];
+}
+
 export async function updateOrderStatus(
   orderId: string,
   status: StoredOrder["status"]

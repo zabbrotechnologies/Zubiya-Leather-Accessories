@@ -11,6 +11,7 @@ function ShellInner({ children }: { children: ReactNode }) {
   const router = useRouter();
   const {
     items,
+    wishlist,
     totalCount,
     cartOpen,
     setCartOpen,
@@ -49,6 +50,7 @@ function ShellInner({ children }: { children: ReactNode }) {
     <div className="min-h-screen flex flex-col">
       <Header
         cartCount={totalCount}
+        wishlistCount={wishlist.length}
         user={user}
         onOpenCart={() => setCartOpen(true)}
         onLogout={handleLogout}

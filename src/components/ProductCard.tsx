@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Heart } from "lucide-react";
 import { Product } from "@/types/store";
 import { formatPrice } from "@/data/products";
 import { useCart } from "@/context/CartContext";
@@ -11,9 +12,10 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const { addToCart } = useCart();
+  const { addToCart, toggleWishlist, isWishlisted } = useCart();
   const [activeIdx, setActiveIdx] = useState(0);
   const activeSwatch = product.swatches[activeIdx] ?? product.swatches[0];
+  const saved = isWishlisted(product.id);
 
   return (
     <article className="product-card bg-white border border-obsidian/15 flex flex-col group hover:border-obsidian transition-colors duration-200">
@@ -32,9 +34,23 @@ export default function ProductCard({ product }: ProductCardProps) {
         <span className="absolute top-3 left-3 bg-white border border-obsidian/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.2em] pointer-events-none">
           {product.category}
         </span>
-        <span className="absolute top-3 right-3 text-[9px] font-semibold tracking-[0.15em] text-white/90 bg-obsidian/80 px-2 py-1 pointer-events-none">
-          {product.sku}
-        </span>
+        <div className="absolute top-3 right-3 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => toggleWishlist(product)}
+            aria-label={saved ? "Remove from wishlist" : "Save to wishlist"}
+            className={`p-1.5 border transition-colors ${
+              saved
+                ? "bg-cognac text-white border-cognac"
+                : "bg-white/90 text-obsidian border-obsidian/15 hover:border-obsidian"
+            }`}
+          >
+            <Heart className={`w-3.5 h-3.5 ${saved ? "fill-current" : ""}`} />
+          </button>
+          <span className="text-[9px] font-semibold tracking-[0.15em] text-white/90 bg-obsidian/80 px-2 py-1 pointer-events-none">
+            {product.sku}
+          </span>
+        </div>
         <button
           onClick={() => addToCart(product, activeIdx)}
           className="absolute bottom-0 inset-x-0 bg-obsidian text-white py-3 text-[10px] font-bold uppercase tracking-[0.22em] translate-y-full group-hover:translate-y-0 transition-transform duration-200 hover:bg-cognac"
