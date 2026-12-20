@@ -6,13 +6,16 @@ export const STANDARD_SHIPPING_FEE = 250;
 export const formatPrice = (num: number): string =>
   "₹" + num.toLocaleString("en-IN");
 
+export const DEFAULT_PRODUCT_IMAGE =
+  "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80";
+
 export const products: Product[] = [
   {
     id: "zub-01",
-    name: "Monolith Weekender 45L",
+    name: "Leather Weekender Bag",
     category: "BAGS",
     price: 14900,
-    sku: "ZB-BG-01",
+    sku: "ZB-01",
     description:
       "Cabin-sized architectural weekender cut from 2.2mm vegetable-tanned bridle hide with solid cast brass buckles and reinforced base studs.",
     dimensions: "54 × 28 × 30 cm",
@@ -21,26 +24,26 @@ export const products: Product[] = [
       {
         name: "Obsidian",
         hex: "#0A0A0A",
-        img: "https://placehold.co/600x700/121212/FFFFFF?text=MONOLITH+WEEKENDER",
+        img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80",
       },
       {
         name: "Cognac",
         hex: "#8B5A2B",
-        img: "https://placehold.co/600x700/8B5A2B/FFFFFF?text=MONOLITH+WEEKENDER",
+        img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80",
       },
       {
         name: "Espresso",
         hex: "#3D2314",
-        img: "https://placehold.co/600x700/3D2314/FFFFFF?text=MONOLITH+WEEKENDER",
+        img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80",
       },
     ],
   },
   {
     id: "zub-02",
-    name: "Apex Bifold Wallet",
+    name: "Classic Bifold Wallet",
     category: "WALLETS",
     price: 2950,
-    sku: "ZB-WL-02",
+    sku: "ZB-02",
     description:
       "Six-slot architectural bifold with skived pockets, full-length currency divider, and hand-burnished beeswax edges.",
     dimensions: "11.2 × 8.8 × 1.1 cm",
@@ -49,26 +52,26 @@ export const products: Product[] = [
       {
         name: "Cognac",
         hex: "#8B5A2B",
-        img: "https://placehold.co/600x700/8B5A2B/FFFFFF?text=APEX+BIFOLD",
+        img: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=80",
       },
       {
         name: "Obsidian",
         hex: "#0A0A0A",
-        img: "https://placehold.co/600x700/121212/FFFFFF?text=APEX+BIFOLD",
+        img: "https://images.unsplash.com/photo-1606503825008-909a67e63c3d?auto=format&fit=crop&w=900&q=80",
       },
       {
         name: "Saddle",
         hex: "#A46434",
-        img: "https://placehold.co/600x700/A46434/FFFFFF?text=APEX+BIFOLD",
+        img: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=80",
       },
     ],
   },
   {
     id: "zub-03",
-    name: "Architectural Bridle Belt",
+    name: "Bridle Leather Belt",
     category: "BELTS",
     price: 3600,
-    sku: "ZB-BT-03",
+    sku: "ZB-03",
     description:
       "Single-piece 38mm harness leather strap paired with a CNC-milled solid brass roller buckle and hand-creased borders.",
     dimensions: "38mm Width / 4.0mm Thickness",
@@ -77,21 +80,21 @@ export const products: Product[] = [
       {
         name: "Obsidian",
         hex: "#0A0A0A",
-        img: "https://placehold.co/600x700/121212/FFFFFF?text=BRIDLE+BELT",
+        img: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&q=80",
       },
       {
         name: "Espresso",
         hex: "#3D2314",
-        img: "https://placehold.co/600x700/3D2314/FFFFFF?text=BRIDLE+BELT",
+        img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80",
       },
     ],
   },
   {
     id: "zub-04",
-    name: "Structured Tote 02",
+    name: "Structured Tote Bag",
     category: "BAGS",
     price: 11500,
-    sku: "ZB-BG-04",
+    sku: "ZB-04",
     description:
       "Self-standing vertical tote engineered for 16-inch laptops, featuring hand-riveted shoulder straps and an internal zip pocket.",
     dimensions: "38 × 36 × 13 cm",
@@ -100,21 +103,21 @@ export const products: Product[] = [
       {
         name: "Espresso",
         hex: "#3D2314",
-        img: "https://placehold.co/600x700/3D2314/FFFFFF?text=STRUCTURED+TOTE",
+        img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80",
       },
       {
         name: "Cognac",
         hex: "#8B5A2B",
-        img: "https://placehold.co/600x700/8B5A2B/FFFFFF?text=STRUCTURED+TOTE",
+        img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80",
       },
     ],
   },
   {
     id: "zub-05",
-    name: "Minimalist Card Sleeve",
+    name: "Minimal Card Sleeve",
     category: "WALLETS",
     price: 1850,
-    sku: "ZB-WL-05",
+    sku: "ZB-05",
     description:
       "Ultra-slim four-card sleeve with central folded-bill slot, saddle-stitched with waxed Irish linen thread.",
     dimensions: "10.0 × 7.2 × 0.5 cm",
@@ -123,12 +126,12 @@ export const products: Product[] = [
       {
         name: "Saddle",
         hex: "#A46434",
-        img: "https://placehold.co/600x700/A46434/FFFFFF?text=CARD+SLEEVE",
+        img: "https://images.unsplash.com/photo-1606503825008-909a67e63c3d?auto=format&fit=crop&w=900&q=80",
       },
       {
         name: "Obsidian",
         hex: "#0A0A0A",
-        img: "https://placehold.co/600x700/121212/FFFFFF?text=CARD+SLEEVE",
+        img: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=80",
       },
     ],
   },
@@ -137,7 +140,7 @@ export const products: Product[] = [
     name: "Reversible Dress Belt",
     category: "BELTS",
     price: 4100,
-    sku: "ZB-BT-06",
+    sku: "ZB-06",
     description:
       "Dual-face Obsidian and Espresso calfskin dress belt with a twist-lock solid brass buckle for formal and smart-casual wear.",
     dimensions: "32mm Width / 3.2mm Thickness",
@@ -146,16 +149,16 @@ export const products: Product[] = [
       {
         name: "Obsidian / Espresso",
         hex: "#1C1410",
-        img: "https://placehold.co/600x700/1C1410/FFFFFF?text=DRESS+BELT",
+        img: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=900&q=80",
       },
     ],
   },
   {
     id: "zub-07",
-    name: "Nomad Passport Folio",
+    name: "Leather Passport Holder",
     category: "ACCESSORIES",
     price: 2650,
-    sku: "ZB-AC-07",
+    sku: "ZB-07",
     description:
       "Structured travel folio housing passport, boarding passes, three travel cards, and a brass pen loop.",
     dimensions: "14.2 × 10.5 × 1.0 cm",
@@ -164,12 +167,12 @@ export const products: Product[] = [
       {
         name: "Cognac",
         hex: "#8B5A2B",
-        img: "https://placehold.co/600x700/8B5A2B/FFFFFF?text=PASSPORT+FOLIO",
+        img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80",
       },
       {
         name: "Obsidian",
         hex: "#0A0A0A",
-        img: "https://placehold.co/600x700/121212/FFFFFF?text=PASSPORT+FOLIO",
+        img: "https://images.unsplash.com/photo-1606503825008-909a67e63c3d?auto=format&fit=crop&w=900&q=80",
       },
     ],
   },
@@ -178,7 +181,7 @@ export const products: Product[] = [
     name: "Brass Key Fob",
     category: "ACCESSORIES",
     price: 1250,
-    sku: "ZB-AC-08",
+    sku: "ZB-08",
     description:
       "Hand-stamped bridle leather loop fitted with a solid Japanese-style brass shackle and split ring.",
     dimensions: "11.5 × 2.2 cm",
@@ -187,12 +190,12 @@ export const products: Product[] = [
       {
         name: "Espresso",
         hex: "#3D2314",
-        img: "https://placehold.co/600x700/3D2314/FFFFFF?text=BRASS+KEY+FOB",
+        img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80",
       },
       {
         name: "Saddle",
         hex: "#A46434",
-        img: "https://placehold.co/600x700/A46434/FFFFFF?text=BRASS+KEY+FOB",
+        img: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=80",
       },
     ],
   },
@@ -203,24 +206,24 @@ export const categories = [
     title: "Wallets",
     filter: "WALLETS" as const,
     countLabel: "12 Models",
-    img: "https://placehold.co/560x680/1A1A1A/FFFFFF?text=WALLETS",
+    img: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80",
   },
   {
     title: "Tote Bags",
     filter: "BAGS" as const,
     countLabel: "08 Models",
-    img: "https://placehold.co/560x680/3D2314/FFFFFF?text=TOTE+BAGS",
+    img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80",
   },
   {
     title: "Belts",
     filter: "BELTS" as const,
     countLabel: "09 Models",
-    img: "https://placehold.co/560x680/24160F/FFFFFF?text=BELTS",
+    img: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=80",
   },
   {
     title: "Travel Goods",
     filter: "ACCESSORIES" as const,
     countLabel: "15 Models",
-    img: "https://placehold.co/560x680/5C381E/FFFFFF?text=TRAVEL+GOODS",
+    img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80",
   },
 ];

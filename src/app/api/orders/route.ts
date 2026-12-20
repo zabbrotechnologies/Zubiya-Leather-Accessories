@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createOrder, listOrders } from "@/lib/db";
 import { getServerSession } from "@/lib/auth";
+import { validateOrderInput } from "@/data/indiaStates";
 import { OrderPayload } from "@/types/store";
 
 export async function GET() {
@@ -16,32 +17,28 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as Partial<OrderPayload>;
 
-    if (
-      !body.customerName ||
-      !body.email ||
-      !body.phone ||
-      !body.address ||
-      !body.city ||
-      !body.pincode ||
-      !Array.isArray(body.items) ||
-      body.items.length === 0
-    ) {
+    if (!Array.isArray(body.items) || body.items.length === 0) {
       return NextResponse.json(
-        { error: "Missing required shipping or item details." },
+        { error: "Your bag is empty." },
         { status: 400 }
       );
+    }
+
+    const validationError = validateOrderInput(body);
+    if (validationError) {
+      return NextResponse.json({ error: validationError }, { status: 400 });
     }
 
     const orderId = `ZUB-${Date.now().toString(36).toUpperCase()}`;
     const order = await createOrder({
       orderId,
-      customerName: body.customerName,
-      email: body.email,
-      phone: body.phone,
-      address: body.address,
-      city: body.city,
-      state: body.state || "",
-      pincode: body.pincode,
+      customerName: body.customerName!.trim(),
+      email: body.email!.trim(),
+      phone: body.phone!.trim(),
+      address: body.address!.trim(),
+      city: body.city!.trim(),
+      state: body.state!.trim(),
+      pincode: body.pincode!.trim(),
       paymentMethod: body.paymentMethod || "UPI",
       items: body.items,
       subtotal: Number(body.subtotal ?? 0),

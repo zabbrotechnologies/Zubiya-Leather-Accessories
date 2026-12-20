@@ -214,6 +214,16 @@ async function ensureSchema(pool: Pool) {
         ]
       );
     }
+  } else {
+    // Upgrade legacy placehold.co seeded rows to simple names, SKUs, and real online image URLs
+    for (const p of seedProducts) {
+      await pool.query(
+        `UPDATE products
+         SET name = $2, sku = $3, swatches = $4::jsonb, updated_at = NOW()
+         WHERE id = $1 AND swatches::text LIKE '%placehold.co%'`,
+        [p.id, p.name, p.sku, JSON.stringify(p.swatches)]
+      );
+    }
   }
 
   globalForStore.__zubiyaSchemaReady = true;

@@ -59,7 +59,7 @@ export default function Hero({ featuredProduct }: HeroProps) {
                 className="relative border border-white/20 bg-obsidian/60 p-3 block text-left group hover:border-cognac transition-colors"
               >
                 <img
-                  src="https://placehold.co/680x820/2A1810/FFFFFF?text=ZUBIYA%0AOBSIDIAN+%26+COGNAC%0ASERIES+04"
+                  src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80"
                   alt="Zubiya Leather Series 04"
                   className="w-full h-[500px] object-cover grayscale-[15%] contrast-110 group-hover:opacity-90 transition-opacity"
                 />

@@ -49,7 +49,7 @@ export default function HeritageSection() {
         <div className="lg:col-span-6 grid grid-rows-2 min-h-[520px]">
           <div className="relative overflow-hidden border-b border-white/15">
             <img
-              src="https://placehold.co/900x420/1D1D1D/FFFFFF?text=VEGETABLE-TANNED+FULL-GRAIN+HIDE"
+              src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1000&q=80"
               alt="Full-Grain Leather"
               className="w-full h-full object-cover opacity-85"
             />
@@ -59,7 +59,7 @@ export default function HeritageSection() {
           </div>
           <div className="relative overflow-hidden">
             <img
-              src="https://placehold.co/900x420/3D2314/FFFFFF?text=HAND+SADDLE-STITCHED+CONSTRUCTION"
+              src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=1000&q=80"
               alt="Hand Saddle Stitching"
               className="w-full h-full object-cover opacity-85"
             />

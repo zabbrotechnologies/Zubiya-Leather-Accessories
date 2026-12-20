@@ -9,6 +9,10 @@ import {
   STANDARD_SHIPPING_FEE,
   formatPrice,
 } from "@/data/products";
+import {
+  INDIA_STATES_AND_UTS,
+  validateOrderInput,
+} from "@/data/indiaStates";
 
 export default function CheckoutPage() {
   const { items, subtotal, clearCart, showToast } = useCart();
@@ -36,6 +40,21 @@ export default function CheckoutPage() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (submitting || items.length === 0) return;
+
+    const validationError = validateOrderInput({
+      customerName,
+      email,
+      phone,
+      address,
+      city,
+      state: stateName,
+      pincode,
+    });
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
     setSubmitting(true);
     setError("");
 
@@ -190,20 +209,30 @@ export default function CheckoutPage() {
                   placeholder="City"
                   className="border border-obsidian/30 px-4 py-3 text-xs tracking-[0.04em] focus:outline-none focus:border-obsidian"
                 />
-                <input
-                  type="text"
+                <select
                   required
                   value={stateName}
                   onChange={(e) => setStateName(e.target.value)}
-                  placeholder="State"
-                  className="border border-obsidian/30 px-4 py-3 text-xs tracking-[0.04em] focus:outline-none focus:border-obsidian"
-                />
+                  aria-label="State or Union Territory"
+                  className="border border-obsidian/30 bg-white px-4 py-3 text-xs tracking-[0.04em] focus:outline-none focus:border-obsidian"
+                >
+                  <option value="">Select State / UT</option>
+                  {INDIA_STATES_AND_UTS.map((st) => (
+                    <option key={st} value={st}>
+                      {st}
+                    </option>
+                  ))}
+                </select>
                 <input
                   type="text"
                   required
+                  maxLength={6}
+                  pattern="[1-9][0-9]{5}"
                   value={pincode}
-                  onChange={(e) => setPincode(e.target.value)}
-                  placeholder="Pincode"
+                  onChange={(e) =>
+                    setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                  }
+                  placeholder="Pincode (6 digits)"
                   className="border border-obsidian/30 px-4 py-3 text-xs tracking-[0.04em] focus:outline-none focus:border-obsidian"
                 />
               </div>

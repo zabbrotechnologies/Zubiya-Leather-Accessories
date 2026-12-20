@@ -4,7 +4,6 @@ import {
   listCategories,
   listOrders,
   listProducts,
-  listSubscribers,
   listUsers,
   getPool,
 } from "@/lib/db";
@@ -23,10 +22,9 @@ export default async function AdminPage() {
     redirect("/signin?next=/admin");
   }
 
-  const [products, orders, subscribers, users, categories] = await Promise.all([
+  const [products, orders, users, categories] = await Promise.all([
     listProducts(),
     listOrders(),
-    listSubscribers(),
     listUsers(),
     listCategories(),
   ]);
@@ -35,7 +33,6 @@ export default async function AdminPage() {
     <AdminDashboard
       initialProducts={products}
       initialOrders={orders}
-      initialSubscribers={subscribers}
       initialUsers={users}
       initialCategories={categories}
       adminEmail={session.email}

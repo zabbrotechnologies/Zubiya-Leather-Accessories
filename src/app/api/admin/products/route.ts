@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { getServerSession } from "@/lib/auth";
+import { DEFAULT_PRODUCT_IMAGE } from "@/data/products";
 import { deleteProduct, listProducts, upsertProduct } from "@/lib/db";
 import { Product } from "@/types/store";
 
@@ -68,16 +69,14 @@ export async function POST(request: Request) {
       images: Array.isArray(body.images) ? body.images : [],
       swatches:
         Array.isArray(body.swatches) && body.swatches.length > 0
-          ? body.swatches
-          : [
-              {
-                name: "Obsidian",
-                hex: "#0A0A0A",
-                img: `https://placehold.co/600x700/121212/FFFFFF?text=${encodeURIComponent(
-                  body.name.trim().toUpperCase()
-                )}`,
-              },
-            ],
+            ? body.swatches
+            : [
+                {
+                  name: "Obsidian",
+                  hex: "#0A0A0A",
+                  img: DEFAULT_PRODUCT_IMAGE,
+                },
+              ],
     };
 
     const saved = await upsertProduct(product);

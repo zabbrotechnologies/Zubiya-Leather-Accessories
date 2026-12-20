@@ -15,14 +15,13 @@ import {
   Tag,
 } from "lucide-react";
 import { Product } from "@/types/store";
-import { StoredOrder, StoredSubscriber, StoredUser } from "@/lib/db";
-import { formatPrice } from "@/data/products";
+import { StoredOrder, StoredUser } from "@/lib/db";
+import { DEFAULT_PRODUCT_IMAGE, formatPrice } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 
 interface AdminDashboardProps {
   initialProducts: Product[];
   initialOrders: StoredOrder[];
-  initialSubscribers: StoredSubscriber[];
   initialUsers: StoredUser[];
   initialCategories: string[];
   adminEmail: string;
@@ -57,7 +56,6 @@ function resolveHex(colorName: string): string {
 export default function AdminDashboard({
   initialProducts,
   initialOrders,
-  initialSubscribers,
   initialUsers,
   initialCategories,
   adminEmail,
@@ -65,14 +63,13 @@ export default function AdminDashboard({
   storageConnected,
 }: AdminDashboardProps) {
   const { showToast } = useCart();
-  const [activeTab, setActiveTab] = useState<
-    "PRODUCTS" | "ORDERS" | "USERS" | "SUBSCRIBERS"
-  >("PRODUCTS");
+  const [activeTab, setActiveTab] = useState<"PRODUCTS" | "ORDERS" | "USERS">(
+    "PRODUCTS"
+  );
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [orders, setOrders] = useState<StoredOrder[]>(initialOrders);
   const [categories, setCategories] = useState<string[]>(initialCategories);
   const [users] = useState<StoredUser[]>(initialUsers);
-  const [subscribers] = useState<StoredSubscriber[]>(initialSubscribers);
 
   // Category input
   const [newCategoryName, setNewCategoryName] = useState("");
@@ -194,10 +191,8 @@ export default function AdminDashboard({
 
     try {
       const cleanUrls = imageUrls.map((u) => u.trim()).filter(Boolean);
-      const fallbackImg = `https://placehold.co/600x700/121212/FFFFFF?text=${encodeURIComponent(
-        name.trim().toUpperCase()
-      )}`;
-      const finalImages = cleanUrls.length > 0 ? cleanUrls : [fallbackImg];
+      const finalImages =
+        cleanUrls.length > 0 ? cleanUrls : [DEFAULT_PRODUCT_IMAGE];
 
       const colorList = colorsText
         .split(",")
@@ -442,27 +437,18 @@ export default function AdminDashboard({
               <Users className="w-4 h-4" />
               Users ({users.length})
             </button>
-            <button
-              onClick={() => setActiveTab("SUBSCRIBERS")}
-              className={`inline-flex items-center gap-2 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.18em] border transition-colors ${
-                activeTab === "SUBSCRIBERS"
-                  ? "bg-obsidian text-white border-obsidian"
-                  : "bg-white text-obsidian border-obsidian/25 hover:border-obsidian"
-              }`}
-            >
-              <Users className="w-4 h-4" />
-              Subscribers ({subscribers.length})
-            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={openAddModal}
-            className="inline-flex items-center gap-2 bg-obsidian text-white rounded-full px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] hover:bg-cognac transition-colors shadow-sm"
-          >
-            <Plus className="w-4 h-4" />
-            Add New Product
-          </button>
+          {activeTab === "PRODUCTS" && (
+            <button
+              type="button"
+              onClick={openAddModal}
+              className="inline-flex items-center gap-2 bg-obsidian text-white rounded-full px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] hover:bg-cognac transition-colors shadow-sm"
+            >
+              <Plus className="w-4 h-4" />
+              Add New Product
+            </button>
+          )}
         </div>
       </div>
 
@@ -695,30 +681,6 @@ export default function AdminDashboard({
                   ))}
                 </tbody>
               </table>
-            )}
-          </div>
-        )}
-
-        {activeTab === "SUBSCRIBERS" && (
-          <div className="bg-white border border-obsidian/20 p-6">
-            {subscribers.length === 0 ? (
-              <p className="text-xs uppercase tracking-[0.16em] text-obsidian/60 py-8 text-center">
-                No Dispatch subscribers yet.
-              </p>
-            ) : (
-              <ul className="divide-y divide-obsidian/10 text-xs">
-                {subscribers.map((s) => (
-                  <li
-                    key={s.email}
-                    className="py-3 flex items-center justify-between"
-                  >
-                    <span className="font-semibold">{s.email}</span>
-                    <span className="text-[10px] uppercase tracking-[0.16em] text-obsidian/55">
-                      {new Date(s.subscribedAt).toLocaleDateString("en-IN")}
-                    </span>
-                  </li>
-                ))}
-              </ul>
             )}
           </div>
         )}
