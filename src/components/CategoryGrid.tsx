@@ -21,12 +21,12 @@ export default function CategoryGrid() {
         </div>
 
         {/* Tight-gutter 4-column modular grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-obsidian/20 border border-obsidian/20">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-obsidian/20 border border-obsidian/20">
           {categories.map((cat) => (
             <Link
               key={cat.title}
               href={`/collections/${cat.filter.toLowerCase()}`}
-              className="category-tile group relative h-[340px] overflow-hidden bg-obsidian text-left block"
+              className="category-tile group relative h-[220px] sm:h-[340px] overflow-hidden bg-obsidian text-left block"
             >
               <img
                 src={cat.img}
