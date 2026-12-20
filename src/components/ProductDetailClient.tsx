@@ -49,11 +49,11 @@ export default function ProductDetailClient({
             <span className="text-obsidian">{product.name}</span>
           </div>
           <Link
-            href="/shop"
+            href="/collections/all"
             className="inline-flex items-center gap-1.5 text-obsidian hover:text-cognac transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Back to Shop
+            Back to Collections
           </Link>
         </div>
       </div>
@@ -241,7 +241,7 @@ export default function ProductDetailClient({
                 </h2>
               </div>
               <Link
-                href="/shop"
+                href="/collections/all"
                 className="text-[11px] font-bold uppercase tracking-[0.18em] border-b border-obsidian hover:text-cognac hover:border-cognac transition-colors"
               >
                 View All

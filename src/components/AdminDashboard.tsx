@@ -352,7 +352,7 @@ export default function AdminDashboard({
               Object Storage: {storageConnected ? "Connected" : "Inline Fallback"}
             </span>
             <Link
-              href="/shop"
+              href="/collections/all"
               className="inline-flex items-center gap-1.5 bg-white text-obsidian px-4 py-2 hover:bg-cognac hover:text-white transition-colors"
             >
               View Live Store

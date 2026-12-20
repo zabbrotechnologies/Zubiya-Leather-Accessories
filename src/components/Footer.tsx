@@ -139,7 +139,7 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs font-medium uppercase tracking-[0.12em]">
               <li>
-                <Link href="/shop" className="hover:text-cognac transition-colors">
+                <Link href="/collections/all" className="hover:text-cognac transition-colors">
                   All Objects
                 </Link>
               </li>

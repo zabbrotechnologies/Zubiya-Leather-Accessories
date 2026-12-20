@@ -105,7 +105,7 @@ export default function CheckoutPage() {
             </h1>
           </div>
           <Link
-            href="/shop"
+            href="/collections/all"
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] hover:text-cognac transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -132,7 +132,7 @@ export default function CheckoutPage() {
               </p>
             </div>
             <Link
-              href="/shop"
+              href="/collections/all"
               className="inline-block bg-obsidian text-white px-8 py-4 text-xs font-bold uppercase tracking-[0.22em] hover:bg-cognac transition-colors"
             >
               Return to Catalogue
@@ -147,7 +147,7 @@ export default function CheckoutPage() {
               Select leather accessories from our catalogue before checking out.
             </p>
             <Link
-              href="/shop"
+              href="/collections/all"
               className="inline-block bg-obsidian text-white px-8 py-4 text-xs font-bold uppercase tracking-[0.22em] hover:bg-cognac transition-colors"
             >
               Browse Catalogue

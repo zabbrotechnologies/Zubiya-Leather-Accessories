@@ -63,7 +63,7 @@ export default function HeritagePage() {
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 mt-12">
           <Link
-            href="/shop"
+            href="/collections/all"
             className="inline-block bg-obsidian text-white px-8 py-4 text-xs font-bold uppercase tracking-[0.22em] hover:bg-cognac transition-colors"
           >
             Explore Series 04 Objects

@@ -31,7 +31,7 @@ export default async function MyOrdersPage() {
             </h1>
           </div>
           <Link
-            href="/shop"
+            href="/collections/all"
             className="text-xs font-bold uppercase tracking-[0.18em] border-b border-obsidian hover:text-cognac hover:border-cognac transition-colors"
           >
             Browse Objects →
@@ -47,7 +47,7 @@ export default async function MyOrdersPage() {
               Orders placed with {session.email} will appear here.
             </p>
             <Link
-              href="/shop"
+              href="/collections/all"
               className="inline-block bg-obsidian text-white px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] hover:bg-cognac transition-colors"
             >
               Explore Series 04

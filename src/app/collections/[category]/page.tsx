@@ -53,10 +53,13 @@ export async function generateMetadata({
 
 export default async function CollectionPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ category: string }>;
+  searchParams: Promise<{ q?: string }>;
 }) {
   const { category } = await params;
+  const { q } = await searchParams;
   const key = category.toLowerCase();
   const [allProducts, dbCategories] = await Promise.all([
     listProducts(),
@@ -74,10 +77,16 @@ export default async function CollectionPage({
     filter: category.toUpperCase(),
   };
 
-  const items =
-    info.filter === "ALL"
-      ? allProducts
-      : allProducts.filter((p) => p.category === info.filter);
+  const query = q?.trim().toLowerCase() ?? "";
+  const items = allProducts.filter((p) => {
+    const matchCat = info.filter === "ALL" || p.category === info.filter;
+    const matchQuery =
+      !query ||
+      p.name.toLowerCase().includes(query) ||
+      p.category.toLowerCase().includes(query) ||
+      p.sku.toLowerCase().includes(query);
+    return matchCat && matchQuery;
+  });
 
   return (
     <div className="bg-concrete min-h-[70vh] border-b border-obsidian/15">

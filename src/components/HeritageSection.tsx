@@ -3,12 +3,12 @@ export default function HeritageSection() {
     <section id="heritage" className="bg-obsidian text-white border-b border-white/10">
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
         {/* Left Dark Editorial Block */}
-        <div className="lg:col-span-6 p-8 sm:p-14 lg:p-20 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/15 space-y-12">
+        <div className="lg:col-span-6 p-8 sm:p-14 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/15 gap-10">
           <div className="space-y-6">
             <p className="text-[10px] font-bold tracking-[0.28em] uppercase text-cognac">
               03 / Craftsmanship
             </p>
-            <h2 className="font-display text-4xl sm:text-6xl font-bold uppercase leading-[0.98] tracking-[-0.02em]">
+            <h2 className="font-display text-4xl sm:text-5xl xl:text-6xl font-bold uppercase leading-[0.98] tracking-[-0.02em]">
               Raw Hide.
               <br />
               Sharp Form.
@@ -46,8 +46,8 @@ export default function HeritageSection() {
         </div>
 
         {/* Right High-Contrast Visual Block */}
-        <div className="lg:col-span-6 grid grid-rows-2 min-h-[520px]">
-          <div className="relative overflow-hidden border-b border-white/15">
+        <div className="lg:col-span-6 grid grid-rows-2">
+          <div className="relative h-[260px] sm:h-[300px] overflow-hidden border-b border-white/15">
             <img
               src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1000&q=80"
               alt="Full-Grain Leather"
@@ -57,7 +57,7 @@ export default function HeritageSection() {
               Spec 01 — Thickness 2.2mm Bridle Hide
             </div>
           </div>
-          <div className="relative overflow-hidden">
+          <div className="relative h-[260px] sm:h-[300px] overflow-hidden">
             <img
               src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=1000&q=80"
               alt="Hand Saddle Stitching"

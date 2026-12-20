@@ -31,7 +31,6 @@ interface HeaderProps {
 }
 
 const NAV_LINKS = [
-  { label: "Shop", href: "/shop" },
   { label: "Collections", href: "/collections/all" },
   { label: "Bags", href: "/collections/bags" },
   { label: "Wallets", href: "/collections/wallets" },
@@ -85,9 +84,9 @@ export default function Header({
     setSearchOpen(false);
     setMobileMenuOpen(false);
     if (q) {
-      router.push(`/shop?q=${encodeURIComponent(q)}`);
+      router.push(`/collections/all?q=${encodeURIComponent(q)}`);
     } else {
-      router.push("/shop");
+      router.push("/collections/all");
     }
   };
 

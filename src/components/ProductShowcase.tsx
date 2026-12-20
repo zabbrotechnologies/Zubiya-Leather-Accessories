@@ -55,7 +55,7 @@ export default function ProductShowcase({
               );
             })}
             <Link
-              href="/shop"
+              href="/collections/all"
               className="inline-flex items-center gap-2 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-cognac hover:text-obsidian transition-colors"
             >
               Full Catalogue

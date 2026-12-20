@@ -37,7 +37,7 @@ export default function Hero({ featuredProduct }: HeroProps) {
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
-                  href="/shop"
+                  href="/collections/all"
                   className="inline-flex items-center gap-3 bg-white text-obsidian px-8 py-4 text-xs font-bold tracking-[0.22em] uppercase hover:bg-cognac hover:text-white transition-colors duration-200"
                 >
                   Explore Collection
