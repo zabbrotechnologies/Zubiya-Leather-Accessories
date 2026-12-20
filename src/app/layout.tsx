@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SiteShell from "@/components/SiteShell";
+import { listCategories } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "ZUBIYA | Leather Accessories",
@@ -8,11 +11,13 @@ export const metadata: Metadata = {
     "Architectural leather essentials engineered from vegetable-tanned full-grain hides. Handcrafted in Bengaluru, India.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const categories = await listCategories();
+
   return (
     <html lang="en" className="scroll-smooth">
       <head>
@@ -24,7 +29,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased selection:bg-obsidian selection:text-white">
-        <SiteShell>{children}</SiteShell>
+        <SiteShell categories={categories}>{children}</SiteShell>
       </body>
     </html>
   );

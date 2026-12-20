@@ -26,25 +26,30 @@ interface HeaderProps {
   cartCount: number;
   wishlistCount: number;
   user: HeaderUser | null;
+  categories: string[];
   onOpenCart: () => void;
   onLogout: () => void;
 }
-
-const NAV_LINKS = [
-  { label: "Collections", href: "/collections/all" },
-  { label: "Bags", href: "/collections/bags" },
-  { label: "Wallets", href: "/collections/wallets" },
-  { label: "Belts", href: "/collections/belts" },
-  { label: "Heritage", href: "/heritage" },
-];
 
 export default function Header({
   cartCount,
   wishlistCount,
   user,
+  categories,
   onOpenCart,
   onLogout,
 }: HeaderProps) {
+  const navLinks = [
+    { label: "Collections", href: "/collections/all" },
+    ...categories
+      .filter((c) => c.toUpperCase() !== "ACCESSORIES")
+      .slice(0, 4)
+      .map((cat) => ({
+        label: cat,
+        href: `/collections/${cat.toLowerCase()}`,
+      })),
+    { label: "Heritage", href: "/heritage" },
+  ];
   const router = useRouter();
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -115,7 +120,7 @@ export default function Header({
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-8 text-[11px] font-semibold tracking-[0.18em] uppercase text-obsidian">
-            {NAV_LINKS.map((item) => {
+            {navLinks.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
@@ -284,7 +289,7 @@ export default function Header({
       {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-t border-obsidian/15 px-6 py-6 space-y-4">
-          {NAV_LINKS.map((item) => (
+          {navLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}

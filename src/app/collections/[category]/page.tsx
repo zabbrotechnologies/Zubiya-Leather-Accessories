@@ -67,19 +67,28 @@ export default async function CollectionPage({
   ]);
 
   const validSlugs = ["all", ...dbCategories.map((c) => c.toLowerCase())];
-  if (!validSlugs.includes(key)) {
+  const matchedSlug = validSlugs.find(
+    (s) => s === key || s === key.replace(/s$/, "") || `${s}s` === key
+  );
+  if (!matchedSlug) {
     notFound();
   }
 
-  const info = CATEGORY_COPY[key] || {
-    title: category.toUpperCase(),
-    subtitle: `Curated ${category.toLowerCase()} from the Zubiya atelier.`,
-    filter: category.toUpperCase(),
+  const info = CATEGORY_COPY[matchedSlug] || {
+    title: matchedSlug.toUpperCase(),
+    subtitle: `Curated ${matchedSlug.toLowerCase()} from the Zubiya atelier.`,
+    filter: matchedSlug.toUpperCase(),
   };
 
   const query = q?.trim().toLowerCase() ?? "";
   const items = allProducts.filter((p) => {
-    const matchCat = info.filter === "ALL" || p.category === info.filter;
+    const pCat = p.category.toUpperCase();
+    const targetCat = info.filter.toUpperCase();
+    const matchCat =
+      targetCat === "ALL" ||
+      pCat === targetCat ||
+      pCat === targetCat.replace(/S$/, "") ||
+      `${pCat}S` === targetCat;
     const matchQuery =
       !query ||
       p.name.toLowerCase().includes(query) ||
@@ -108,7 +117,7 @@ export default async function CollectionPage({
 
           <div className="flex flex-wrap gap-2">
             {validSlugs.map((cat) => {
-              const active = cat === key;
+              const active = cat === matchedSlug;
               return (
                 <Link
                   key={cat}

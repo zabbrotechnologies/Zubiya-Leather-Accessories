@@ -7,7 +7,13 @@ import Header, { HeaderUser } from "@/components/Header";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 
-function ShellInner({ children }: { children: ReactNode }) {
+function ShellInner({
+  children,
+  categories,
+}: {
+  children: ReactNode;
+  categories: string[];
+}) {
   const router = useRouter();
   const {
     items,
@@ -52,6 +58,7 @@ function ShellInner({ children }: { children: ReactNode }) {
         cartCount={totalCount}
         wishlistCount={wishlist.length}
         user={user}
+        categories={categories}
         onOpenCart={() => setCartOpen(true)}
         onLogout={handleLogout}
       />
@@ -87,10 +94,16 @@ function ShellInner({ children }: { children: ReactNode }) {
   );
 }
 
-export default function SiteShell({ children }: { children: ReactNode }) {
+export default function SiteShell({
+  children,
+  categories = ["WALLETS", "BAGS", "BELTS", "ACCESSORIES"],
+}: {
+  children: ReactNode;
+  categories?: string[];
+}) {
   return (
     <CartProvider>
-      <ShellInner>{children}</ShellInner>
+      <ShellInner categories={categories}>{children}</ShellInner>
     </CartProvider>
   );
 }
