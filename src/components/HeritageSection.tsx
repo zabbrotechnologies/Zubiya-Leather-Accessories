@@ -46,26 +46,14 @@ export default function HeritageSection() {
         </div>
 
         {/* Right High-Contrast Visual Block */}
-        <div className="lg:col-span-6 grid grid-rows-2">
-          <div className="relative h-[260px] sm:h-[300px] overflow-hidden border-b border-white/15">
-            <img
-              src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1000&q=80"
-              alt="Full-Grain Leather"
-              className="w-full h-full object-cover opacity-85"
-            />
-            <div className="absolute bottom-4 left-4 bg-obsidian/90 border border-white/20 px-4 py-2 text-[10px] uppercase tracking-[0.22em]">
-              Spec 01 — Thickness 2.2mm Bridle Hide
-            </div>
-          </div>
-          <div className="relative h-[260px] sm:h-[300px] overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=1000&q=80"
-              alt="Hand Saddle Stitching"
-              className="w-full h-full object-cover opacity-85"
-            />
-            <div className="absolute bottom-4 left-4 bg-obsidian/90 border border-white/20 px-4 py-2 text-[10px] uppercase tracking-[0.22em]">
-              Spec 02 — Waxed Irish Linen Thread
-            </div>
+        <div className="lg:col-span-6 relative min-h-[380px] lg:min-h-[540px] overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=80"
+            alt="Full-Grain Leather"
+            className="w-full h-full object-cover opacity-85"
+          />
+          <div className="absolute bottom-4 left-4 bg-obsidian/90 border border-white/20 px-4 py-2 text-[10px] uppercase tracking-[0.22em]">
+            Spec 01 — Thickness 2.2mm Bridle Hide
           </div>
         </div>
       </div>
