@@ -1,6 +1,23 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth";
-import { updateUserProfile } from "@/lib/db";
+import { getUserByEmail, updateUserProfile } from "@/lib/db";
+
+export async function GET() {
+  const session = await getServerSession();
+  if (!session) {
+    return NextResponse.json({ user: null });
+  }
+
+  const dbUser = await getUserByEmail(session.email);
+  return NextResponse.json({
+    user: {
+      name: dbUser?.name || session.name,
+      email: session.email,
+      phone: dbUser?.phone || "",
+      addresses: Array.isArray(dbUser?.addresses) ? dbUser.addresses : [],
+    },
+  });
+}
 
 export async function PATCH(request: Request) {
   const session = await getServerSession();
