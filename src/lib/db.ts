@@ -25,6 +25,17 @@ export interface StoredSubscriber {
   subscribedAt: string;
 }
 
+export interface StoredAddress {
+  id: string;
+  label: string;
+  fullName: string;
+  phone: string;
+  address: string;
+  city: string;
+  state: string;
+  pincode: string;
+}
+
 export interface StoredUser {
   id: string;
   email: string;
@@ -32,8 +43,10 @@ export interface StoredUser {
   role: "admin" | "customer";
   provider: "google" | "credentials";
   avatar?: string;
+  phone?: string | null;
   passwordHash?: string | null;
   wishlist: string[];
+  addresses?: StoredAddress[];
   createdAt: string;
   lastLoginAt: string;
 }
@@ -183,6 +196,8 @@ async function ensureSchema(pool: Pool) {
 
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash TEXT;`);
   await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS wishlist JSONB NOT NULL DEFAULT '[]'::jsonb;`);
+  await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS phone TEXT;`);
+  await pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS addresses JSONB NOT NULL DEFAULT '[]'::jsonb;`);
 
   const catCount = (await pool.query(`SELECT COUNT(*)::int AS cnt FROM categories`)).rows[0]?.cnt ?? 0;
   if (catCount === 0) {
@@ -504,12 +519,55 @@ export async function getUserByEmail(email: string): Promise<StoredUser | null> 
 
   await ensureSchema(pool);
   const { rows } = await pool.query(
-    `SELECT id, email, name, role, provider, avatar, password_hash AS "passwordHash",
-            wishlist, created_at AS "createdAt", last_login_at AS "lastLoginAt"
+    `SELECT id, email, name, role, provider, avatar, phone, password_hash AS "passwordHash",
+            wishlist, addresses, created_at AS "createdAt", last_login_at AS "lastLoginAt"
      FROM users WHERE email = $1 LIMIT 1`,
     [normalized]
   );
   return (rows[0] as StoredUser | undefined) ?? null;
+}
+
+export async function updateUserProfile(
+  email: string,
+  data: { name: string; phone?: string }
+): Promise<void> {
+  const normalized = email.trim().toLowerCase();
+  const pool = getPool();
+  if (!pool) {
+    const user = getFallbackUsers().find((u) => u.email === normalized);
+    if (user) {
+      user.name = data.name;
+      user.phone = data.phone ?? null;
+    }
+    return;
+  }
+
+  await ensureSchema(pool);
+  await pool.query(`UPDATE users SET name = $1, phone = $2 WHERE email = $3`, [
+    data.name.trim(),
+    data.phone?.trim() || null,
+    normalized,
+  ]);
+}
+
+export async function saveUserAddresses(
+  email: string,
+  addresses: StoredAddress[]
+): Promise<StoredAddress[]> {
+  const normalized = email.trim().toLowerCase();
+  const pool = getPool();
+  if (!pool) {
+    const user = getFallbackUsers().find((u) => u.email === normalized);
+    if (user) user.addresses = addresses;
+    return addresses;
+  }
+
+  await ensureSchema(pool);
+  await pool.query(`UPDATE users SET addresses = $1::jsonb WHERE email = $2`, [
+    JSON.stringify(addresses),
+    normalized,
+  ]);
+  return addresses;
 }
 
 export async function upsertUser(user: {

@@ -10,7 +10,7 @@ import {
   X,
   User,
   Shield,
-  ChevronDown,
+  Heart,
 } from "lucide-react";
 
 export interface HeaderUser {
@@ -153,35 +153,25 @@ export default function Header({
                   onClick={() => setProfileOpen((prev) => !prev)}
                   aria-label="User Profile Menu"
                   aria-expanded={profileOpen}
-                  className="inline-flex items-center gap-2 border border-obsidian/25 bg-concrete/60 hover:border-obsidian px-2.5 sm:px-3 py-1.5 text-[11px] font-semibold tracking-[0.14em] uppercase text-obsidian transition-colors"
+                  className="p-2 text-obsidian hover:text-cognac transition-colors rounded-full hover:bg-concrete"
                 >
-                  {user.avatar ? (
-                    <img
-                      src={user.avatar}
-                      alt={user.name}
-                      className="w-5 h-5 rounded-full object-cover"
-                    />
-                  ) : (
-                    <span className="w-5 h-5 rounded-full bg-obsidian text-white flex items-center justify-center text-[10px] font-bold">
-                      {user.name.charAt(0).toUpperCase()}
-                    </span>
-                  )}
-                  <span className="hidden sm:inline max-w-[96px] truncate">
-                    {user.name}
-                  </span>
-                  <ChevronDown className="w-3.5 h-3.5 text-obsidian/60" />
+                  <User className="w-5 h-5" />
                 </button>
 
                 {profileOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-white border border-obsidian/15 shadow-xl rounded-xl py-2 z-50">
-                    <div className="px-4 py-2.5 border-b border-obsidian/10">
+                  <div className="absolute right-0 mt-2 w-56 bg-white border border-obsidian/15 shadow-xl rounded-2xl py-2.5 z-50">
+                    <Link
+                      href="/account"
+                      onClick={() => setProfileOpen(false)}
+                      className="block px-4 py-2.5 border-b border-obsidian/10 hover:bg-concrete/60 transition-colors"
+                    >
                       <p className="text-xs font-bold text-obsidian">
                         My Account
                       </p>
                       <p className="text-[11px] text-obsidian/55 truncate mt-0.5">
-                        {user.email}
+                        {user.name}
                       </p>
-                    </div>
+                    </Link>
 
                     <div className="py-1.5">
                       {user.role === "admin" && (
@@ -195,14 +185,14 @@ export default function Header({
                         </Link>
                       )}
                       <Link
-                        href="/account/orders"
+                        href="/account?tab=orders"
                         onClick={() => setProfileOpen(false)}
                         className="block px-4 py-2 text-xs text-obsidian/85 hover:bg-concrete hover:text-obsidian transition-colors"
                       >
                         My Orders
                       </Link>
                       <Link
-                        href="/account/wishlist"
+                        href="/account?tab=wishlist"
                         onClick={() => setProfileOpen(false)}
                         className="block px-4 py-2 text-xs text-obsidian/85 hover:bg-concrete hover:text-obsidian transition-colors"
                       >
@@ -228,12 +218,20 @@ export default function Header({
             ) : (
               <Link
                 href="/signin"
-                className="hidden sm:inline-flex items-center gap-1.5 border border-obsidian/25 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-obsidian hover:border-obsidian hover:text-cognac transition-colors"
+                aria-label="Sign In"
+                className="p-2 text-obsidian hover:text-cognac transition-colors"
               >
-                <User className="w-3.5 h-3.5" />
-                Sign In
+                <User className="w-5 h-5" />
               </Link>
             )}
+
+            <Link
+              href="/account/wishlist"
+              aria-label="Wishlist"
+              className="hidden sm:inline-flex p-2 text-obsidian hover:text-cognac transition-colors relative"
+            >
+              <Heart className="w-5 h-5" />
+            </Link>
 
             <button
               onClick={onOpenCart}
