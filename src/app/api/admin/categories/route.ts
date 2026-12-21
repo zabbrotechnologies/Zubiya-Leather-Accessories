@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { getServerSession } from "@/lib/auth";
 import { addCategory, deleteCategory, listCategories } from "@/lib/db";
 
 function revalidateCategoryViews() {
+  revalidateTag("categories");
+  revalidatePath("/", "layout");
   revalidatePath("/");
-  revalidatePath("/shop");
   revalidatePath("/admin");
   revalidatePath("/collections/all");
 }

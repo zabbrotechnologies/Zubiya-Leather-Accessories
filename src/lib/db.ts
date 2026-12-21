@@ -56,6 +56,7 @@ const DEFAULT_CATEGORIES = ["WALLETS", "BAGS", "BELTS", "ACCESSORIES"];
 const globalForStore = globalThis as unknown as {
   __zubiyaPool?: Pool;
   __zubiyaSchemaReady?: boolean;
+  __zubiyaSchemaPromise?: Promise<void>;
   __zubiyaFallbackProducts?: Product[];
   __zubiyaFallbackOrders?: StoredOrder[];
   __zubiyaFallbackSubscribers?: StoredSubscriber[];
@@ -106,17 +107,22 @@ export function getPool(): Pool | null {
   if (!url) return null;
 
   if (!globalForStore.__zubiyaPool) {
-    globalForStore.__zubiyaPool = new Pool({
+    const pool = new Pool({
       connectionString: url,
       ssl: url.includes("localhost") ? undefined : { rejectUnauthorized: false },
-      max: 10,
+      max: 5,
+      idleTimeoutMillis: 20000,
+      connectionTimeoutMillis: 8000,
     });
+    pool.on("error", (err) => {
+      console.error("Neon pg.Pool error:", err.message);
+    });
+    globalForStore.__zubiyaPool = pool;
   }
   return globalForStore.__zubiyaPool;
 }
 
-async function ensureSchema(pool: Pool) {
-  if (globalForStore.__zubiyaSchemaReady) return;
+async function runSchemaInit(pool: Pool) {
 
   await pool.query(`
     CREATE TABLE IF NOT EXISTS categories (
@@ -244,14 +250,31 @@ async function ensureSchema(pool: Pool) {
   globalForStore.__zubiyaSchemaReady = true;
 }
 
+async function ensureSchema(pool: Pool) {
+  if (globalForStore.__zubiyaSchemaReady) return;
+  if (!globalForStore.__zubiyaSchemaPromise) {
+    globalForStore.__zubiyaSchemaPromise = runSchemaInit(pool).catch((err) => {
+      globalForStore.__zubiyaSchemaPromise = undefined;
+      throw err;
+    });
+  }
+  await globalForStore.__zubiyaSchemaPromise;
+}
+
 // --- Categories ---
 export async function listCategories(): Promise<string[]> {
   const pool = getPool();
   if (!pool) return getFallbackCategories();
 
-  await ensureSchema(pool);
-  const { rows } = await pool.query(`SELECT name FROM categories ORDER BY created_at ASC, name ASC`);
-  return rows.map((r) => String(r.name));
+  try {
+    await ensureSchema(pool);
+    const { rows } = await pool.query(
+      `SELECT name FROM categories ORDER BY created_at ASC, name ASC`
+    );
+    return rows.map((r) => String(r.name));
+  } catch {
+    return getFallbackCategories();
+  }
 }
 
 export async function addCategory(name: string): Promise<string> {
@@ -297,11 +320,15 @@ export async function listProducts(): Promise<Product[]> {
   const pool = getPool();
   if (!pool) return getFallbackProducts();
 
-  await ensureSchema(pool);
-  const { rows } = await pool.query(
-    `SELECT ${PRODUCT_SELECT} FROM products ORDER BY created_at ASC, id ASC`
-  );
-  return rows as Product[];
+  try {
+    await ensureSchema(pool);
+    const { rows } = await pool.query(
+      `SELECT ${PRODUCT_SELECT} FROM products ORDER BY created_at ASC, id ASC`
+    );
+    return rows as Product[];
+  } catch {
+    return getFallbackProducts();
+  }
 }
 
 export async function getProductById(id: string): Promise<Product | null> {

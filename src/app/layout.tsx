@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
+import { unstable_cache } from "next/cache";
 import "./globals.css";
 import SiteShell from "@/components/SiteShell";
 import { listCategories } from "@/lib/db";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "ZUBIYA | Leather Accessories",
@@ -11,12 +10,18 @@ export const metadata: Metadata = {
     "Architectural leather essentials engineered from vegetable-tanned full-grain hides. Handcrafted in Bengaluru, India.",
 };
 
+const getCachedCategories = unstable_cache(
+  async () => listCategories(),
+  ["navbar-categories"],
+  { revalidate: 60, tags: ["categories"] }
+);
+
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const categories = await listCategories();
+  const categories = await getCachedCategories();
 
   return (
     <html lang="en" className="scroll-smooth">
