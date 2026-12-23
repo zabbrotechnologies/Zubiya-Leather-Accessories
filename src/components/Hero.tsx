@@ -10,7 +10,7 @@ interface HeroProps {
   featuredProduct?: Product;
 }
 
-const START_INDEX = 5; // #06 Cognac Double Monk
+const START_INDEX = 4; // #05 Cognac Double Monk
 
 export default function Hero({ featuredProduct: _unused }: HeroProps) {
   const { addToCart, toggleWishlist, isWishlisted } = useCart();
@@ -398,10 +398,10 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     const ctrlY = Math.min(startY, endY) - 160;
 
     const flyer = document.createElement("div");
-    flyer.style.cssText = `position:fixed;left:${startX}px;top:${startY}px;width:${startRect.width}px;height:${startRect.height}px;z-index:60;pointer-events:none;border-radius:16px;overflow:hidden;`;
+    flyer.style.cssText = `position:fixed;left:${startX}px;top:${startY}px;width:${startRect.width}px;height:${startRect.height}px;z-index:60;pointer-events:none;mix-blend-mode:multiply;`;
     const img = document.createElement("img");
     img.src = activeShoe.imageUrl;
-    img.style.cssText = "width:100%;height:100%;object-fit:cover;";
+    img.style.cssText = "width:100%;height:100%;object-fit:contain;";
     flyer.appendChild(img);
     document.body.appendChild(flyer);
 
@@ -874,13 +874,13 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
             <use href="#hexS" />
           </svg>
           <div
-            className="relative z-10 overflow-hidden rounded-full"
-            style={{ width: "60%", height: "54%" }}
+            className="relative z-10 overflow-hidden flex items-center justify-center"
+            style={{ width: "68%", height: "62%" }}
           >
             <img
               src={displayShoe.imageUrl}
               alt={displayShoe.model}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain mix-blend-multiply"
             />
           </div>
         </div>
@@ -1173,20 +1173,14 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                 ref={(el) => {
                   shoeLayerRefs.current[idx] = el;
                 }}
-                className="shoe absolute inset-0 overflow-hidden"
-                style={{
-                  opacity: idx === START_INDEX ? 1 : 0,
-                  borderRadius: "calc(22 * var(--u))",
-                  border: "calc(4 * var(--u)) solid rgba(255,255,255,0.85)",
-                  boxShadow:
-                    "0 calc(20 * var(--u)) calc(44 * var(--u)) color-mix(in srgb, var(--sh) 28%, transparent)",
-                }}
+                className="shoe absolute inset-0"
+                style={{ opacity: idx === START_INDEX ? 1 : 0 }}
               >
                 <img
                   src={shoe.imageUrl}
                   alt={`${shoe.model} — ${shoe.colourway}`}
                   draggable={false}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain mix-blend-multiply"
                 />
               </div>
             ))}
@@ -1304,12 +1298,12 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                       }}
                     />
                   )}
-                  <span className="disc overflow-hidden">
+                  <span className="disc overflow-hidden p-[6%]">
                     <img
                       src={shoe.imageUrl}
                       alt={shoe.model}
                       draggable={false}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain mix-blend-multiply"
                     />
                   </span>
                 </button>
