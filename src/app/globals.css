@@ -196,22 +196,22 @@ body {
 }
 
 .aero-stage .rail {
-  width: calc((7 * 82 + 6 * 22 + 2 * 18) * var(--u));
-  padding: calc(64 * var(--u)) calc(18 * var(--u)) calc(52 * var(--u));
-  margin: calc(-64 * var(--u)) calc(-18 * var(--u)) calc(-52 * var(--u));
+  width: calc((7 * 82 + 6 * 22 + 2 * 22) * var(--u));
+  padding: calc(84 * var(--u)) calc(22 * var(--u)) calc(56 * var(--u));
+  margin: calc(-84 * var(--u)) calc(-22 * var(--u)) calc(-56 * var(--u));
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0,
-    #000 calc(18 * var(--u)),
-    #000 calc(100% - 18 * var(--u)),
+    #000 calc(22 * var(--u)),
+    #000 calc(100% - 22 * var(--u)),
     transparent 100%
   );
   mask-image: linear-gradient(
     90deg,
     transparent 0,
-    #000 calc(18 * var(--u)),
-    #000 calc(100% - 18 * var(--u)),
+    #000 calc(22 * var(--u)),
+    #000 calc(100% - 22 * var(--u)),
     transparent 100%
   );
 }
@@ -347,9 +347,9 @@ body {
     width: calc(300 * var(--u)) !important;
   }
   .aero-stage .rail {
-    width: calc((5 * 46 + 4 * 8 + 2 * 12) * var(--u));
-    padding: calc(44 * var(--u)) calc(12 * var(--u)) calc(40 * var(--u));
-    margin: calc(-44 * var(--u)) calc(-12 * var(--u)) calc(-40 * var(--u));
+    width: calc((5 * 46 + 4 * 8 + 2 * 14) * var(--u));
+    padding: calc(56 * var(--u)) calc(14 * var(--u)) calc(44 * var(--u));
+    margin: calc(-56 * var(--u)) calc(-14 * var(--u)) calc(-44 * var(--u));
   }
   .aero-stage .track {
     gap: calc(8 * var(--u));

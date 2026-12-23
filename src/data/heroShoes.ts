@@ -53,7 +53,7 @@ export const AERO_SHOES: AeroShoe[] = [
     srcH: 2336,
     bbox: [0.3516, 0.0582, 0.6364, 0.4401],
     resultUrl: SHEET_A,
-    price: 140,
+    price: 4950,
     theme: {
       name: "Glacier",
       bgA: "#9AA8BD",
@@ -82,7 +82,7 @@ export const AERO_SHOES: AeroShoe[] = [
     srcH: 2336,
     bbox: [0.6815, 0.5214, 0.9823, 0.9264],
     resultUrl: SHEET_B,
-    price: 140,
+    price: 4950,
     theme: {
       name: "Aqua",
       bgA: "#7DB4D6",
@@ -111,7 +111,7 @@ export const AERO_SHOES: AeroShoe[] = [
     srcH: 2336,
     bbox: [0.3482, 0.0539, 0.6501, 0.4572],
     resultUrl: SHEET_B,
-    price: 140,
+    price: 4950,
     theme: {
       name: "Olive",
       bgA: "#BFAF78",
@@ -140,7 +140,7 @@ export const AERO_SHOES: AeroShoe[] = [
     srcH: 1360,
     bbox: [0.166, 0.0824, 0.832, 0.9294],
     resultUrl: SINGLE_VOLT,
-    price: 140,
+    price: 5400,
     theme: {
       name: "Volt",
       bgA: "#2B2D2A",
@@ -169,7 +169,7 @@ export const AERO_SHOES: AeroShoe[] = [
     srcH: 2336,
     bbox: [0.016, 0.0557, 0.3168, 0.4572],
     resultUrl: SHEET_B,
-    price: 140,
+    price: 4950,
     theme: {
       name: "Sandstone",
       bgA: "#D2A47A",
@@ -198,7 +198,7 @@ export const AERO_SHOES: AeroShoe[] = [
     srcH: 2336,
     bbox: [0.0297, 0.0591, 0.3162, 0.4392],
     resultUrl: SHEET_A,
-    price: 140,
+    price: 4950,
     theme: {
       name: "Ember",
       bgA: "#EC8961",
@@ -227,7 +227,7 @@ export const AERO_SHOES: AeroShoe[] = [
     srcH: 2336,
     bbox: [0.0291, 0.5248, 0.3162, 0.9084],
     resultUrl: SHEET_A,
-    price: 140,
+    price: 4950,
     theme: {
       name: "Coral",
       bgA: "#E9705F",
@@ -256,7 +256,7 @@ export const AERO_SHOES: AeroShoe[] = [
     srcH: 2336,
     bbox: [0.3482, 0.5214, 0.6501, 0.9255],
     resultUrl: SHEET_B,
-    price: 140,
+    price: 4950,
     theme: {
       name: "Rose",
       bgA: "#E99CB1",
@@ -285,7 +285,7 @@ export const AERO_SHOES: AeroShoe[] = [
     srcH: 2336,
     bbox: [0.6809, 0.0539, 0.9823, 0.4572],
     resultUrl: SHEET_B,
-    price: 140,
+    price: 4950,
     theme: {
       name: "Burgundy",
       bgA: "#B5586B",
@@ -314,7 +314,7 @@ export const AERO_SHOES: AeroShoe[] = [
     srcH: 2336,
     bbox: [0.6747, 0.0591, 0.9623, 0.4401],
     resultUrl: SHEET_A,
-    price: 140,
+    price: 4950,
     theme: {
       name: "Lavender",
       bgA: "#AA97DD",
@@ -343,7 +343,7 @@ export const AERO_SHOES: AeroShoe[] = [
     srcH: 2336,
     bbox: [0.3527, 0.524, 0.6364, 0.9092],
     resultUrl: SHEET_A,
-    price: 140,
+    price: 4950,
     theme: {
       name: "Navy",
       bgA: "#22305E",
@@ -372,7 +372,7 @@ export const AERO_SHOES: AeroShoe[] = [
     srcH: 2336,
     bbox: [0.016, 0.5231, 0.3168, 0.9264],
     resultUrl: SHEET_B,
-    price: 140,
+    price: 4950,
     theme: {
       name: "Panda",
       bgA: "#A9A9A9",

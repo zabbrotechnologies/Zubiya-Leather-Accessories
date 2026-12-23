@@ -73,7 +73,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
   const { addToCart, toggleWishlist, isWishlisted } = useCart();
   const [cur, setCur] = useState(START_INDEX);
   const [bagCount, setBagCount] = useState(0);
-  const [subtotal, setSubtotal] = useState(132);
+  const [subtotal, setSubtotal] = useState(4200);
   const [freeShip, setFreeShip] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [introDone, setIntroDone] = useState(false);
@@ -110,7 +110,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
   const introDoneRef = useRef(false);
   const reducedMotionRef = useRef(false);
   const refEmRef = useRef<number | null>(null);
-  const subtotalRef = useRef(132);
+  const subtotalRef = useRef(4200);
   const subtotalAnimRef = useRef<number | null>(null);
 
   // Wheel gesture state
@@ -205,7 +205,9 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     const pill = pillRef.current;
     if (!rail || !track || !thumb || !pill) return;
 
-    const view = rail.clientWidth;
+    const cs = getComputedStyle(rail);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const view = rail.clientWidth - padX;
     const trackWidth = track.scrollWidth;
     const thumbCenter = thumb.offsetLeft + thumb.offsetWidth / 2;
     const maxScroll = Math.max(0, trackWidth - view);
@@ -419,15 +421,15 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     // Sync into global Zubiya CartContext
     addToCart(
       {
-        id: `aero-${activeShoe.num}`,
+        id: `zub-shoe-${activeShoe.num}`,
         name: `${activeShoe.model} (${activeShoe.colourway})`,
         category: "SHOES",
-        price: activeShoe.price * 85,
-        sku: `AD-${activeShoe.num}`,
+        price: activeShoe.price,
+        sku: `ZB-${activeShoe.num}`,
         description:
-          "Featherlight knit upper on a sculpted Plushfoam sole. Built for long runs and everyday city miles.",
-        dimensions: "UK 6 – 12 / Running Fit",
-        material: "Breathable Knit / Plushfoam Sole / Recycled Laces",
+          "Handcrafted full-grain leather footwear from Ambur, Tamil Nadu with leather unit sole.",
+        dimensions: "UK 6 – 12 / Hand-Lasted",
+        material: "Full-Grain Hide / Leather Unit Sole / Waxed Linen",
         swatches: [
           {
             name: activeShoe.colourway,
@@ -443,7 +445,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     const bKey = bKeyRef.current;
     if (!shoeWrap || !bKey || reducedMotionRef.current) {
       setBagCount((c) => c + 1);
-      setSubtotal(150);
+      setSubtotal(4999);
       setFreeShip(true);
       if (fillRef.current) fillRef.current.style.width = "100%";
       return;
@@ -515,9 +517,9 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         { duration: 520, easing: "ease-out" }
       );
 
-      // Count up subtotal $132 -> $150 over 900ms
+      // Count up subtotal ₹4,200 -> ₹4,999 over 900ms
       const fromVal = subtotalRef.current;
-      const toVal = Math.min(150, fromVal + 140);
+      const toVal = Math.min(4999, fromVal + activeShoe.price);
       subtotalRef.current = toVal;
       if (fillRef.current) {
         fillRef.current.style.transition =
@@ -540,15 +542,18 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
   const handleToggleWishlist = useCallback(() => {
     stopAutoplay();
     const s = AERO_SHOES[curRef.current];
+    if (wishlisted) {
+      // handled via toggleWishlist
+    }
     toggleWishlist({
-      id: `aero-${s.num}`,
+      id: `zub-shoe-${s.num}`,
       name: `${s.model} (${s.colourway})`,
       category: "SHOES",
-      price: s.price * 85,
-      sku: `AD-${s.num}`,
-      description: "Aero Drift running sneaker",
+      price: s.price,
+      sku: `ZB-${s.num}`,
+      description: "Handcrafted Ambur leather footwear",
       dimensions: "UK 6 – 12",
-      material: "Breathable Knit / Plushfoam Sole",
+      material: "Full-Grain Hide / Leather Unit Sole",
       swatches: [
         {
           name: s.colourway,
@@ -889,7 +894,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  const wishlisted = isWishlisted(`aero-${displayShoe.num}`);
+  const wishlisted = isWishlisted(`zub-shoe-${displayShoe.num}`);
 
   return (
     <section
@@ -972,16 +977,16 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
               letterSpacing: "-0.01em",
             }}
           >
-            Member points
+            Zubiya Atelier
           </p>
           <p
             style={{
-              fontSize: "calc(23 * var(--u))",
+              fontSize: "calc(21 * var(--u))",
               fontWeight: 800,
               lineHeight: 1.15,
             }}
           >
-            2,230
+            Ambur, TN
           </p>
         </div>
         <span
@@ -1000,7 +1005,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
               "0 calc(2.5 * var(--u)) 0 color-mix(in srgb, var(--tip) 60%, transparent)",
           }}
         >
-          GOLD
+          CRAFT
         </span>
       </div>
 
@@ -1020,7 +1025,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
             lineHeight: 1,
           }}
         >
-          SNEAKERS
+          ZUBIYA
         </p>
 
         <div
@@ -1088,7 +1093,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                     color: "var(--sub)",
                   }}
                 >
-                  RUNNING · {displayShoe.colourway}
+                  ZUBIYA · {displayShoe.colourway}
                 </span>
               </div>
             </div>
@@ -1097,8 +1102,8 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
           {/* 3 Feature Rows */}
           {[
             {
-              title: "Plushfoam sole",
-              sub: "CUSHION",
+              title: "Full-grain hide",
+              sub: "AMBUR TANNERY",
               icon: (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-[42%] h-[42%]">
                   <path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A5.5 5.5 0 0 0 7.7 8.4 4 4 0 0 0 6.5 19Z" />
@@ -1106,8 +1111,8 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
               ),
             },
             {
-              title: "Breathable knit",
-              sub: "UPPER",
+              title: "Leather unit sole",
+              sub: "HAND-LASTED",
               icon: (
                 <svg viewBox="0 0 24 24" fill="currentColor" className="w-[42%] h-[42%]">
                   {[
@@ -1131,8 +1136,8 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
               ),
             },
             {
-              title: "Recycled laces",
-              sub: "ECO",
+              title: "Waxed linen",
+              sub: "HAND-STITCHED",
               icon: (
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-[42%] h-[42%]">
                   <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
@@ -1456,9 +1461,9 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
           } as React.CSSProperties
         }
       >
-        Featherlight knit upper on a sculpted foam sole.
+        Handcrafted full-grain leather &amp; footwear from Ambur.
         <br />
-        Built for long runs and everyday city miles.
+        Built in Tamil Nadu for everyday miles and lasting patina.
       </p>
 
       {/* 8) Shipping Progress */}
@@ -1529,14 +1534,14 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
           <span
             className="absolute whitespace-nowrap"
             style={{
-              right: "calc(44 * var(--u))",
-              fontSize: "calc(17 * var(--u))",
+              right: "calc(24 * var(--u))",
+              fontSize: "calc(15 * var(--u))",
               fontWeight: 800,
               color: "#fff",
             }}
           >
-            ${subtotal} /{" "}
-            <span style={{ color: "var(--tip)" }}>$150</span>
+            ₹{subtotal.toLocaleString("en-IN")} /{" "}
+            <span style={{ color: "var(--tip)" }}>₹4,999</span>
           </span>
         </div>
 
@@ -1560,7 +1565,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
             <circle cx="7.5" cy="17.5" r="2.5" />
             <circle cx="17.5" cy="17.5" r="2.5" />
           </svg>
-          <span>{freeShip ? "you ship free" : "free shipping"}</span>
+          <span>{freeShip ? "free express shipping" : "express shipping"}</span>
         </div>
       </div>
 
@@ -1568,7 +1573,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
       <button
         type="button"
         onClick={() => setSizeGuideOpen(true)}
-        className="act bl px flex items-center cursor-pointer bg-transparent border-0"
+        className="act bl px flex items-center cursor-pointer bg-transparent border-0 focus:outline-none"
         data-d="6"
         style={
           {
@@ -1600,7 +1605,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
       <button
         type="button"
         onClick={handleToggleWishlist}
-        className="act bc px flex items-center cursor-pointer bg-transparent border-0"
+        className="act bc px flex items-center cursor-pointer bg-transparent border-0 focus:outline-none"
         data-d="6"
         style={
           {
@@ -1632,7 +1637,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
       <button
         type="button"
         onClick={handleAddToBag}
-        className="act br px flex items-center cursor-pointer bg-transparent border-0"
+        className="act br px flex items-center cursor-pointer bg-transparent border-0 focus:outline-none"
         data-d="6"
         style={
           {
@@ -1673,7 +1678,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
             {bagCount}
           </span>
         </span>
-        <span>Add to bag &nbsp;$140</span>
+        <span>Add to bag &nbsp;₹{displayShoe.price.toLocaleString("en-IN")}</span>
       </button>
 
       {/* Size Guide Modal */}
