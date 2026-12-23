@@ -49,3 +49,29 @@ body {
 .category-tile:hover .cat-img {
   transform: scale(1.06);
 }
+
+@keyframes heroZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroZoom 6s ease-out forwards;
+}
+
+@keyframes heroProgress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.hero-progress-bar {
+  animation: heroProgress 5.5s linear forwards;
+}
