@@ -22,37 +22,19 @@ export interface AeroShoe {
   colourway: string;
   model: string;
   isNew: boolean;
-  srcW: number;
-  srcH: number;
-  bbox: [number, number, number, number];
-  resultUrl: string;
+  imageUrl: string;
   theme: AeroTheme;
   price: number;
-}
-
-const SHEET_A =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261206_111544_6033edfa-72b6-4565-bea5-98af606a7577.png";
-const SHEET_B =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261206_071531_25726926-dfbe-42fd-9a1b-4d359b7cbfd6.png";
-const SINGLE_VOLT =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261206_064931_d6df0d15-119a-4b3c-92ab-fa3f5edaa476.png";
-
-export function higgsProxy(url: string, width: number): string {
-  return `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(
-    url
-  )}&w=${width}&q=85`;
 }
 
 export const AERO_SHOES: AeroShoe[] = [
   {
     num: "01",
-    colourway: "Glacier",
-    model: "Polar Glide",
+    colourway: "Slate",
+    model: "Chelsea Boot",
     isNew: false,
-    srcW: 3504,
-    srcH: 2336,
-    bbox: [0.3516, 0.0582, 0.6364, 0.4401],
-    resultUrl: SHEET_A,
+    imageUrl:
+      "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=1000&q=85",
     price: 4950,
     theme: {
       name: "Glacier",
@@ -75,14 +57,12 @@ export const AERO_SHOES: AeroShoe[] = [
   },
   {
     num: "02",
-    colourway: "Aqua",
-    model: "Wave Shift",
+    colourway: "Teal",
+    model: "Boat Shoe",
     isNew: true,
-    srcW: 3504,
-    srcH: 2336,
-    bbox: [0.6815, 0.5214, 0.9823, 0.9264],
-    resultUrl: SHEET_B,
-    price: 4950,
+    imageUrl:
+      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1000&q=85",
+    price: 3800,
     theme: {
       name: "Aqua",
       bgA: "#7DB4D6",
@@ -105,13 +85,11 @@ export const AERO_SHOES: AeroShoe[] = [
   {
     num: "03",
     colourway: "Olive",
-    model: "Moss Trail",
+    model: "Suede Loafer",
     isNew: false,
-    srcW: 3504,
-    srcH: 2336,
-    bbox: [0.3482, 0.0539, 0.6501, 0.4572],
-    resultUrl: SHEET_B,
-    price: 4950,
+    imageUrl:
+      "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=1000&q=85",
+    price: 4200,
     theme: {
       name: "Olive",
       bgA: "#BFAF78",
@@ -133,13 +111,11 @@ export const AERO_SHOES: AeroShoe[] = [
   },
   {
     num: "04",
-    colourway: "Volt",
-    model: "Volt Surge",
+    colourway: "Obsidian",
+    model: "Ambur Derby",
     isNew: false,
-    srcW: 2048,
-    srcH: 1360,
-    bbox: [0.166, 0.0824, 0.832, 0.9294],
-    resultUrl: SINGLE_VOLT,
+    imageUrl:
+      "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=1000&q=85",
     price: 5400,
     theme: {
       name: "Volt",
@@ -162,13 +138,11 @@ export const AERO_SHOES: AeroShoe[] = [
   },
   {
     num: "05",
-    colourway: "Sandstone",
-    model: "Dune Pacer",
+    colourway: "British Tan",
+    model: "Oxford Classic",
     isNew: false,
-    srcW: 3504,
-    srcH: 2336,
-    bbox: [0.016, 0.0557, 0.3168, 0.4572],
-    resultUrl: SHEET_B,
+    imageUrl:
+      "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1000&q=85",
     price: 4950,
     theme: {
       name: "Sandstone",
@@ -191,14 +165,12 @@ export const AERO_SHOES: AeroShoe[] = [
   },
   {
     num: "06",
-    colourway: "Ember",
-    model: "Aero Drift",
+    colourway: "Cognac",
+    model: "Double Monk",
     isNew: false,
-    srcW: 3504,
-    srcH: 2336,
-    bbox: [0.0297, 0.0591, 0.3162, 0.4392],
-    resultUrl: SHEET_A,
-    price: 4950,
+    imageUrl:
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85",
+    price: 5200,
     theme: {
       name: "Ember",
       bgA: "#EC8961",
@@ -220,14 +192,12 @@ export const AERO_SHOES: AeroShoe[] = [
   },
   {
     num: "07",
-    colourway: "Coral",
-    model: "Reef Dash",
+    colourway: "Rust",
+    model: "Tassel Loafer",
     isNew: true,
-    srcW: 3504,
-    srcH: 2336,
-    bbox: [0.0291, 0.5248, 0.3162, 0.9084],
-    resultUrl: SHEET_A,
-    price: 4950,
+    imageUrl:
+      "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=1000&q=85",
+    price: 4400,
     theme: {
       name: "Coral",
       bgA: "#E9705F",
@@ -249,14 +219,12 @@ export const AERO_SHOES: AeroShoe[] = [
   },
   {
     num: "08",
-    colourway: "Rose",
-    model: "Bloom Rise",
+    colourway: "Rosewood",
+    model: "Moccasin Slip",
     isNew: true,
-    srcW: 3504,
-    srcH: 2336,
-    bbox: [0.3482, 0.5214, 0.6501, 0.9255],
-    resultUrl: SHEET_B,
-    price: 4950,
+    imageUrl:
+      "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=1000&q=85",
+    price: 3600,
     theme: {
       name: "Rose",
       bgA: "#E99CB1",
@@ -279,13 +247,11 @@ export const AERO_SHOES: AeroShoe[] = [
   {
     num: "09",
     colourway: "Burgundy",
-    model: "Ruby Pulse",
+    model: "Brogue Oxford",
     isNew: false,
-    srcW: 3504,
-    srcH: 2336,
-    bbox: [0.6809, 0.0539, 0.9823, 0.4572],
-    resultUrl: SHEET_B,
-    price: 4950,
+    imageUrl:
+      "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1000&q=85",
+    price: 5100,
     theme: {
       name: "Burgundy",
       bgA: "#B5586B",
@@ -307,14 +273,12 @@ export const AERO_SHOES: AeroShoe[] = [
   },
   {
     num: "10",
-    colourway: "Lavender",
-    model: "Lilac Float",
+    colourway: "Taupe",
+    model: "Suede Driver",
     isNew: false,
-    srcW: 3504,
-    srcH: 2336,
-    bbox: [0.6747, 0.0591, 0.9623, 0.4401],
-    resultUrl: SHEET_A,
-    price: 4950,
+    imageUrl:
+      "https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=1000&q=85",
+    price: 3950,
     theme: {
       name: "Lavender",
       bgA: "#AA97DD",
@@ -337,13 +301,11 @@ export const AERO_SHOES: AeroShoe[] = [
   {
     num: "11",
     colourway: "Navy",
-    model: "Dusk Racer",
+    model: "Penny Loafer",
     isNew: false,
-    srcW: 3504,
-    srcH: 2336,
-    bbox: [0.3527, 0.524, 0.6364, 0.9092],
-    resultUrl: SHEET_A,
-    price: 4950,
+    imageUrl:
+      "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=1000&q=85",
+    price: 4650,
     theme: {
       name: "Navy",
       bgA: "#22305E",
@@ -365,14 +327,12 @@ export const AERO_SHOES: AeroShoe[] = [
   },
   {
     num: "12",
-    colourway: "Panda",
-    model: "Mono Flux",
+    colourway: "Mono",
+    model: "Zip Boot",
     isNew: true,
-    srcW: 3504,
-    srcH: 2336,
-    bbox: [0.016, 0.5231, 0.3168, 0.9264],
-    resultUrl: SHEET_B,
-    price: 4950,
+    imageUrl:
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1000&q=85",
+    price: 5600,
     theme: {
       name: "Panda",
       bgA: "#A9A9A9",
@@ -394,9 +354,4 @@ export const AERO_SHOES: AeroShoe[] = [
   },
 ];
 
-export function getShoeAr(shoe: AeroShoe): number {
-  const [x0, y0, x1, y1] = shoe.bbox;
-  return ((x1 - x0) * shoe.srcW) / ((y1 - y0) * shoe.srcH);
-}
-
-export const BOX_AR = Math.max(...AERO_SHOES.map(getShoeAr));
+export const BOX_AR = 1.48;

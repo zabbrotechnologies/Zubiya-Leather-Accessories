@@ -1,14 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { X } from "lucide-react";
-import {
-  AERO_SHOES,
-  AeroShoe,
-  BOX_AR,
-  getShoeAr,
-  higgsProxy,
-} from "@/data/heroShoes";
+import { X, ShieldCheck, Footprints, Award } from "lucide-react";
+import { AERO_SHOES, AeroShoe, BOX_AR } from "@/data/heroShoes";
 import { Product } from "@/types/store";
 import { useCart } from "@/context/CartContext";
 
@@ -16,58 +10,7 @@ interface HeroProps {
   featuredProduct?: Product;
 }
 
-const START_INDEX = 5; // #06 Ember (Aero Drift)
-
-function FitImg({
-  shoe,
-  width,
-  style,
-}: {
-  shoe: AeroShoe;
-  width: number;
-  style?: React.CSSProperties;
-}) {
-  const [x0, y0, x1, y1] = shoe.bbox;
-  const bw = x1 - x0;
-  const bh = y1 - y0;
-  return (
-    <div className="fit" style={style}>
-      <img
-        src={higgsProxy(shoe.resultUrl, width)}
-        alt={`${shoe.model} — ${shoe.colourway}`}
-        draggable={false}
-        style={{
-          width: `${(100 / bw).toFixed(4)}%`,
-          height: `${(100 / bh).toFixed(4)}%`,
-          left: `${((-x0 / bw) * 100).toFixed(4)}%`,
-          top: `${((-y0 / bh) * 100).toFixed(4)}%`,
-        }}
-      />
-    </div>
-  );
-}
-
-function getContainedBoxStyle(shoe: AeroShoe): React.CSSProperties {
-  const ar = getShoeAr(shoe);
-  if (ar >= BOX_AR) {
-    const h = (BOX_AR / ar) * 100;
-    return {
-      position: "absolute",
-      width: "100%",
-      height: `${h.toFixed(4)}%`,
-      left: 0,
-      top: `${(100 - h).toFixed(4)}%`,
-    };
-  }
-  const w = (ar / BOX_AR) * 100;
-  return {
-    position: "absolute",
-    height: "100%",
-    width: `${w.toFixed(4)}%`,
-    top: 0,
-    left: `${((100 - w) / 2).toFixed(4)}%`,
-  };
-}
+const START_INDEX = 5; // #06 Cognac Double Monk
 
 export default function Hero({ featuredProduct: _unused }: HeroProps) {
   const { addToCart, toggleWishlist, isWishlisted } = useCart();
@@ -113,7 +56,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
   const subtotalRef = useRef(4200);
   const subtotalAnimRef = useRef<number | null>(null);
 
-  // Wheel gesture state
   const wheelHistRef = useRef<number[]>([]);
   const wheelLastTimeRef = useRef(0);
   const wheelLastDirRef = useRef(0);
@@ -122,7 +64,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
   const wheelTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wheelPendingDirRef = useRef<number | null>(null);
 
-  // Parallax state
   const targetMouseRef = useRef({ x: 0, y: 0 });
   const curMouseRef = useRef({ x: 0, y: 0 });
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -191,7 +132,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     };
 
     if (refEmRef.current === null) {
-      refEmRef.current = measureEm("Aero Drift");
+      refEmRef.current = measureEm("Double Monk");
     }
     const curEm = measureEm(modelName);
     const gk = Math.min(1, refEmRef.current / Math.max(curEm, 1));
@@ -206,7 +147,8 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     if (!rail || !track || !thumb || !pill) return;
 
     const cs = getComputedStyle(rail);
-    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padX =
+      (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
     const view = rail.clientWidth - padX;
     const trackWidth = track.scrollWidth;
     const thumbCenter = thumb.offsetLeft + thumb.offsetWidth / 2;
@@ -257,7 +199,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
 
       curRef.current = nextIdx;
       setCur(nextIdx);
-      document.title = `${nextShoe.model} — Sneakers | ZUBIYA`;
+      document.title = `${nextShoe.model} — ZUBIYA Leather Accessories`;
 
       if (reducedMotionRef.current) {
         applyTheme(nextShoe, true);
@@ -275,7 +217,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
       applyTheme(nextShoe, false);
       positionRailAndPill(nextIdx, true);
 
-      // 1) Old shoe out (380ms), New shoe in (820ms delayed 380ms)
       const oldLayer = shoeLayerRefs.current[prevIdx];
       const newLayer = shoeLayerRefs.current[nextIdx];
 
@@ -314,7 +255,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         );
       }
 
-      // 2) Shadow dip
       if (shadowRef.current) {
         shadowRef.current.animate(
           [{ opacity: 1 }, { opacity: 0.35, offset: 0.35 }, { opacity: 1 }],
@@ -322,7 +262,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         );
       }
 
-      // 3) Side panel text slide out -> replace -> slide in
       const textMasks = [
         numMaskRef.current,
         modelMaskRef.current,
@@ -357,7 +296,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         });
       }, 260);
 
-      // 4) Giant name per-letter sink -> rebuild -> rise
       const oldChars = giantRef.current?.querySelectorAll(".ch") ?? [];
       oldChars.forEach((ch, k) => {
         (ch as HTMLElement).animate(
@@ -413,12 +351,10 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     [applyTheme, positionRailAndPill, stopAutoplay, updateGiantScale]
   );
 
-  // Add to bag + Bézier flyer animation + CartContext sync
   const handleAddToBag = useCallback(() => {
     stopAutoplay();
     const activeShoe = AERO_SHOES[curRef.current];
 
-    // Sync into global Zubiya CartContext
     addToCart(
       {
         id: `zub-shoe-${activeShoe.num}`,
@@ -434,7 +370,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
           {
             name: activeShoe.colourway,
             hex: activeShoe.theme.bgA,
-            img: higgsProxy(activeShoe.resultUrl, 800),
+            img: activeShoe.imageUrl,
           },
         ],
       },
@@ -462,19 +398,11 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     const ctrlY = Math.min(startY, endY) - 160;
 
     const flyer = document.createElement("div");
-    flyer.style.cssText = `position:fixed;left:${startX}px;top:${startY}px;width:${startRect.width}px;height:${startRect.height}px;z-index:60;pointer-events:none;`;
-
-    const boxStyle = getContainedBoxStyle(activeShoe);
-    const fitDiv = document.createElement("div");
-    fitDiv.style.cssText = `position:absolute;overflow:hidden;width:${boxStyle.width};height:${boxStyle.height};left:${boxStyle.left};top:${boxStyle.top};`;
-    const [x0, y0, x1, y1] = activeShoe.bbox;
-    const bw = x1 - x0;
-    const bh = y1 - y0;
+    flyer.style.cssText = `position:fixed;left:${startX}px;top:${startY}px;width:${startRect.width}px;height:${startRect.height}px;z-index:60;pointer-events:none;border-radius:16px;overflow:hidden;`;
     const img = document.createElement("img");
-    img.src = higgsProxy(activeShoe.resultUrl, 1600);
-    img.style.cssText = `position:absolute;max-width:none;width:${(100 / bw).toFixed(4)}%;height:${(100 / bh).toFixed(4)}%;left:${((-x0 / bw) * 100).toFixed(4)}%;top:${((-y0 / bh) * 100).toFixed(4)}%;`;
-    fitDiv.appendChild(img);
-    flyer.appendChild(fitDiv);
+    img.src = activeShoe.imageUrl;
+    img.style.cssText = "width:100%;height:100%;object-fit:cover;";
+    flyer.appendChild(img);
     document.body.appendChild(flyer);
 
     const frames: Keyframe[] = [];
@@ -517,7 +445,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         { duration: 520, easing: "ease-out" }
       );
 
-      // Count up subtotal ₹4,200 -> ₹4,999 over 900ms
       const fromVal = subtotalRef.current;
       const toVal = Math.min(4999, fromVal + activeShoe.price);
       subtotalRef.current = toVal;
@@ -542,9 +469,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
   const handleToggleWishlist = useCallback(() => {
     stopAutoplay();
     const s = AERO_SHOES[curRef.current];
-    if (wishlisted) {
-      // handled via toggleWishlist
-    }
     toggleWishlist({
       id: `zub-shoe-${s.num}`,
       name: `${s.model} (${s.colourway})`,
@@ -558,13 +482,12 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         {
           name: s.colourway,
           hex: s.theme.bgA,
-          img: higgsProxy(s.resultUrl, 800),
+          img: s.imageUrl,
         },
       ],
     });
   }, [stopAutoplay, toggleWishlist]);
 
-  // Initial setup, load intro WAAPI timeline, and resize listener
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     reducedMotionRef.current = mq.matches;
@@ -590,10 +513,8 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
       setIntroDone(true);
       if (!stage) return;
       stage.classList.remove("pre");
-
       if (reducedMotionRef.current) return;
 
-      // Giant letters
       stage.querySelectorAll(".giant .ch").forEach((ch, k) => {
         (ch as HTMLElement).animate(
           [{ transform: "translateY(105%)" }, { transform: "translateY(0)" }],
@@ -606,12 +527,19 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         );
       });
 
-      // Shoe drop
       shoeWrapRef.current?.animate(
         [
-          { opacity: 0, transform: "translate(-50%,-50%) translateY(-14%) scale(.94) rotate(-4deg)" },
+          {
+            opacity: 0,
+            transform:
+              "translate(-50%,-50%) translateY(-14%) scale(.94) rotate(-4deg)",
+          },
           { opacity: 1, offset: 0.35 },
-          { transform: "translate(-50%,-50%) translateY(1.2%) scale(1.005) rotate(.4deg)", offset: 0.72 },
+          {
+            transform:
+              "translate(-50%,-50%) translateY(1.2%) scale(1.005) rotate(.4deg)",
+            offset: 0.72,
+          },
           { opacity: 1, transform: "translate(-50%,-50%)" },
         ],
         {
@@ -622,7 +550,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         }
       );
 
-      // Shadow
       shadowRef.current?.animate(
         [
           { opacity: 0, transform: "translate(-50%,-50%) scale(.5,.6)" },
@@ -636,7 +563,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         }
       );
 
-      // Fade ups
       const fadeUp = (el: Element | null, delay: number, dist = 14) => {
         el?.animate(
           [
@@ -663,7 +589,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         fadeUp(a, 1120 + k * 70, 10);
       });
 
-      // Arrows & thumbnails pop in
       [...stage.querySelectorAll(".arr"), ...stage.querySelectorAll(".th")].forEach(
         (el, k) => {
           (el as HTMLElement).animate(
@@ -681,7 +606,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         }
       );
 
-      // Select pill clip-path
       pillRef.current?.animate(
         [
           { clipPath: "inset(60% 0 0 0 round 999px)", opacity: 0 },
@@ -695,7 +619,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         }
       );
 
-      // Start autoplay after intro
       setTimeout(() => {
         if (!autoplayStoppedRef.current && !reducedMotionRef.current) {
           autoplayRef.current = setInterval(() => {
@@ -723,7 +646,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     };
   }, [applyTheme, go, positionRailAndPill, updateGiantScale]);
 
-  // Keyboard shortcuts (ArrowLeft, ArrowRight, B, Y, X)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (
@@ -743,7 +665,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [go, handleAddToBag, handleToggleWishlist]);
 
-  // Mouse wheel / trackpad gesture stepper (when over desktop hero)
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage) return;
@@ -787,7 +708,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
       if (mag < 0.5) return;
 
       const dir = primary > 0 ? 1 : -1;
-      // Allow normal page scroll once user hits first or last shoe
       if (
         (dir > 0 && curRef.current === AERO_SHOES.length - 1) ||
         (dir < 0 && curRef.current === 0)
@@ -844,7 +764,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     return () => stage.removeEventListener("wheel", onWheel);
   }, [go, stopAutoplay]);
 
-  // Single rAF loop for hover parallax + idle float
   useEffect(() => {
     let rafId = 0;
     const finePointer = window.matchMedia("(pointer: fine)").matches;
@@ -941,7 +860,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         </defs>
       </svg>
 
-      {/* 1) Account Block */}
+      {/* 1) Account / Atelier Block */}
       <div
         className="acct tl px flex items-center"
         data-d="8"
@@ -955,16 +874,13 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
             <use href="#hexS" />
           </svg>
           <div
-            className="relative z-10"
-            style={{ width: "62%", marginTop: "calc(2 * var(--u))" }}
+            className="relative z-10 overflow-hidden rounded-full"
+            style={{ width: "60%", height: "54%" }}
           >
-            <FitImg
-              shoe={displayShoe}
-              width={1600}
-              style={{
-                width: "100%",
-                paddingTop: `${(100 / getShoeAr(displayShoe)).toFixed(4)}%`,
-              }}
+            <img
+              src={displayShoe.imageUrl}
+              alt={displayShoe.model}
+              className="w-full h-full object-cover"
             />
           </div>
         </div>
@@ -1031,7 +947,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         <div
           style={{
             marginTop: "calc(26 * var(--u))",
-            width: "calc(240 * var(--u))",
+            width: "calc(290 * var(--u))",
           }}
         >
           {/* Head Row */}
@@ -1099,58 +1015,29 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
             </div>
           </div>
 
-          {/* 3 Feature Rows */}
+          {/* 3 Leather Craftsmanship Feature Rows */}
           {[
             {
               title: "Full-grain hide",
               sub: "AMBUR TANNERY",
-              icon: (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-[42%] h-[42%]">
-                  <path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A5.5 5.5 0 0 0 7.7 8.4 4 4 0 0 0 6.5 19Z" />
-                </svg>
-              ),
+              icon: <ShieldCheck className="w-[42%] h-[42%]" strokeWidth={2.2} />,
             },
             {
               title: "Leather unit sole",
               sub: "HAND-LASTED",
-              icon: (
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-[42%] h-[42%]">
-                  {[
-                    [12, 4],
-                    [8, 8],
-                    [12, 8],
-                    [16, 8],
-                    [4, 12],
-                    [8, 12],
-                    [12, 12],
-                    [16, 12],
-                    [20, 12],
-                    [8, 16],
-                    [12, 16],
-                    [16, 16],
-                    [12, 20],
-                  ].map(([cx, cy], idx) => (
-                    <circle key={idx} cx={cx} cy={cy} r="1.4" />
-                  ))}
-                </svg>
-              ),
+              icon: <Footprints className="w-[42%] h-[42%]" strokeWidth={2.2} />,
             },
             {
               title: "Waxed linen",
               sub: "HAND-STITCHED",
-              icon: (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-[42%] h-[42%]">
-                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
-                </svg>
-              ),
+              icon: <Award className="w-[42%] h-[42%]" strokeWidth={2.2} />,
             },
           ].map((feat) => (
             <div
               key={feat.title}
               className="row flex items-center"
               style={{
-                paddingLeft: "calc(42 * var(--u))",
+                paddingLeft: "calc(36 * var(--u))",
                 gap: "calc(14 * var(--u))",
               }}
             >
@@ -1169,8 +1056,9 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                   {feat.icon}
                 </span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <p
+                  className="whitespace-nowrap"
                   style={{
                     fontSize: "calc(17.5 * var(--u))",
                     fontWeight: 700,
@@ -1180,10 +1068,11 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                   {feat.title}
                 </p>
                 <p
+                  className="whitespace-nowrap"
                   style={{
-                    fontSize: "calc(12 * var(--u))",
+                    fontSize: "calc(11.5 * var(--u))",
                     fontWeight: 600,
-                    letterSpacing: "0.16em",
+                    letterSpacing: "0.14em",
                     color: "var(--sub)",
                   }}
                 >
@@ -1195,7 +1084,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         </div>
       </div>
 
-      {/* 3, 4, 5) Center Stage (Giant Name + Shadow + Shoe) */}
+      {/* 3, 4, 5) Center Stage (Giant Name + Shadow + Leather Shoe) */}
       <div className="heroMobileBox">
         <div
           ref={giantRef}
@@ -1284,13 +1173,20 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                 ref={(el) => {
                   shoeLayerRefs.current[idx] = el;
                 }}
-                className="shoe absolute inset-0"
-                style={{ opacity: idx === START_INDEX ? 1 : 0 }}
+                className="shoe absolute inset-0 overflow-hidden"
+                style={{
+                  opacity: idx === START_INDEX ? 1 : 0,
+                  borderRadius: "calc(22 * var(--u))",
+                  border: "calc(4 * var(--u)) solid rgba(255,255,255,0.85)",
+                  boxShadow:
+                    "0 calc(20 * var(--u)) calc(44 * var(--u)) color-mix(in srgb, var(--sh) 28%, transparent)",
+                }}
               >
-                <FitImg
-                  shoe={shoe}
-                  width={shoe.srcW === 3504 ? 3504 : 1600}
-                  style={getContainedBoxStyle(shoe)}
+                <img
+                  src={shoe.imageUrl}
+                  alt={`${shoe.model} — ${shoe.colourway}`}
+                  draggable={false}
+                  className="w-full h-full object-cover"
                 />
               </div>
             ))}
@@ -1313,8 +1209,8 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
       >
         <button
           type="button"
-          className="arr"
-          aria-label="Previous colourway"
+          className="arr focus:outline-none"
+          aria-label="Previous leather shoe"
           disabled={cur === 0}
           onClick={() => go(cur - 1)}
         >
@@ -1333,7 +1229,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
 
         <div ref={railRef} className="rail">
           <div ref={trackRef} className="track">
-            {/* Sliding Select Pill */}
             <div
               ref={pillRef}
               className="pill absolute top-0 left-0 flex flex-col items-center pointer-events-none"
@@ -1393,7 +1288,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                   type="button"
                   onClick={() => go(idx)}
                   aria-label={`${shoe.model} — ${shoe.colourway}`}
-                  className={`th ${isSelected ? "on" : ""}`}
+                  className={`th focus:outline-none ${isSelected ? "on" : ""}`}
                   style={{ zIndex: 1 }}
                 >
                   {shoe.isNew && (
@@ -1409,17 +1304,13 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                       }}
                     />
                   )}
-                  <span className="disc">
-                    <span className="block" style={{ width: "84%" }}>
-                      <FitImg
-                        shoe={shoe}
-                        width={shoe.srcW === 3504 ? 1600 : 420}
-                        style={{
-                          width: "100%",
-                          paddingTop: `${(100 / getShoeAr(shoe)).toFixed(4)}%`,
-                        }}
-                      />
-                    </span>
+                  <span className="disc overflow-hidden">
+                    <img
+                      src={shoe.imageUrl}
+                      alt={shoe.model}
+                      draggable={false}
+                      className="w-full h-full object-cover"
+                    />
                   </span>
                 </button>
               );
@@ -1429,8 +1320,8 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
 
         <button
           type="button"
-          className="arr"
-          aria-label="Next colourway"
+          className="arr focus:outline-none"
+          aria-label="Next leather shoe"
           disabled={cur === AERO_SHOES.length - 1}
           onClick={() => go(cur + 1)}
         >
@@ -1461,7 +1352,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
           } as React.CSSProperties
         }
       >
-        Handcrafted full-grain leather &amp; footwear from Ambur.
+        Handcrafted full-grain leather footwear from Ambur.
         <br />
         Built in Tamil Nadu for everyday miles and lasting patina.
       </p>
@@ -1505,9 +1396,9 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         </div>
 
         <div
-          className="relative bg-white flex items-center"
+          className="relative bg-white flex items-center overflow-hidden"
           style={{
-            width: "calc(228 * var(--u))",
+            width: "calc(264 * var(--u))",
             height: "calc(38 * var(--u))",
             borderRadius: "calc(19 * var(--u))",
             padding: "calc(3 * var(--u))",
@@ -1517,7 +1408,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
             ref={fillRef}
             className="h-full relative overflow-hidden flex items-center"
             style={{
-              width: "92.8%",
+              width: "84%",
               borderRadius: "calc(16 * var(--u))",
               background: "var(--esp)",
             }}
@@ -1525,23 +1416,25 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
             <span
               className="absolute right-0 top-0 bottom-0"
               style={{
-                width: "calc(18 * var(--u))",
+                width: "calc(14 * var(--u))",
                 background: "var(--tip)",
                 borderRadius: "0 calc(16 * var(--u)) calc(16 * var(--u)) 0",
               }}
             />
           </div>
           <span
-            className="absolute whitespace-nowrap"
+            className="absolute inset-0 flex items-center justify-center z-10 whitespace-nowrap pointer-events-none"
             style={{
-              right: "calc(24 * var(--u))",
-              fontSize: "calc(15 * var(--u))",
+              fontSize: "calc(14.5 * var(--u))",
               fontWeight: 800,
               color: "#fff",
+              textShadow: "0 1px 2px rgba(0,0,0,0.45)",
             }}
           >
             ₹{subtotal.toLocaleString("en-IN")} /{" "}
-            <span style={{ color: "var(--tip)" }}>₹4,999</span>
+            <span className="ml-1" style={{ color: "var(--tip)" }}>
+              ₹4,999
+            </span>
           </span>
         </div>
 
@@ -1693,7 +1586,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
           >
             <div className="flex items-center justify-between border-b border-obsidian/15 pb-3">
               <h3 className="font-display text-lg font-bold uppercase">
-                Sneaker Size Guide
+                Leather Footwear Size Guide
               </h3>
               <button
                 type="button"
