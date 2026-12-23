@@ -1,6 +1,6 @@
-# Zubiya Leather Accessories
+# Fershu Bespoke Shoes
 
-A full-stack Next.js App Router e-commerce storefront and admin console for **Zubiya Leather Accessories**, backed by **Neon Postgres**, **Neon Object Storage**, **Google OAuth 2.0**, and deployed on **Vercel**.
+A full-stack Next.js App Router e-commerce storefront and admin console for **Fershu Bespoke Shoes**, backed by **Neon Postgres**, **Neon Object Storage**, **Google OAuth 2.0**, and deployed on **Vercel**.
 
 ## Tech Stack
 

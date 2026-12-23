@@ -325,7 +325,7 @@ export default function AdminDashboard({
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-cognac mb-2">
-              Zubiya Atelier Control — {adminEmail}
+              Fershu Atelier Control — {adminEmail}
             </p>
             <h1 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight">
               Admin Console

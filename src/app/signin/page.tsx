@@ -59,7 +59,7 @@ function SignInForm() {
           <p className="text-sm text-obsidian/65">
             {mode === "signin"
               ? "Sign in to your account"
-              : "Create your Zubiya Leather Accessories account"}
+              : "Create your Fershu Bespoke Shoes account"}
           </p>
         </div>
 

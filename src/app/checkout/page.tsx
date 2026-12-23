@@ -5,7 +5,7 @@ import CheckoutClient from "@/components/CheckoutClient";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Checkout | ZUBIYA Leather Accessories",
+  title: "Checkout | FERSHU Bespoke Shoes",
 };
 
 export default async function CheckoutPage() {

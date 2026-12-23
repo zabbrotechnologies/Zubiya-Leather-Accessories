@@ -6,7 +6,7 @@ import WishlistClient from "@/components/WishlistClient";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Saved Wishlist | ZUBIYA Leather Accessories",
+  title: "Saved Wishlist | FERSHU Bespoke Shoes",
 };
 
 export default async function WishlistPage() {

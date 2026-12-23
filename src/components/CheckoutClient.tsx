@@ -131,7 +131,7 @@ export default function CheckoutClient({
         <div className="flex items-center justify-between mb-8 pb-6 border-b border-obsidian/15">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-cognac mb-1">
-              Zubiya Atelier
+              Fershu Atelier
             </p>
             <h1 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight">
               Checkout
@@ -159,8 +159,8 @@ export default function CheckoutClient({
                 Thank You, {customerName || "Patron"}
               </h2>
               <p className="text-xs sm:text-sm text-obsidian/70 max-w-md mx-auto leading-relaxed">
-                Your small-batch Zubiya order has been logged for atelier
-                dispatch in Bengaluru. A confirmation has been prepared for{" "}
+                Your small-batch Fershu order has been logged for atelier
+                dispatch. A confirmation has been prepared for{" "}
                 {email}.
               </p>
             </div>
@@ -185,7 +185,7 @@ export default function CheckoutClient({
               Your Shopping Bag is Empty
             </h2>
             <p className="text-xs uppercase tracking-[0.16em] text-obsidian/60">
-              Select leather accessories from our catalogue before checking out.
+              Select bespoke shoes and leather goods from our catalogue before checking out.
             </p>
             <Link
               href="/collections/all"

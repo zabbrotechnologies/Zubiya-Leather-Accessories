@@ -2,7 +2,7 @@ import Link from "next/link";
 import HeritageSection from "@/components/HeritageSection";
 
 export const metadata = {
-  title: "Heritage & Craftsmanship | ZUBIYA Leather Accessories",
+  title: "Heritage & Craftsmanship | FERSHU Bespoke Shoes",
   description:
     "Full-grain vegetable-tanned hides, waxed Irish linen saddle stitching, and lifetime warranty.",
 };
@@ -54,7 +54,7 @@ export default function HeritagePage() {
               Lifetime Stitch
             </h2>
             <p className="text-xs sm:text-sm text-obsidian/70 leading-relaxed">
-              Every Zubiya piece is backed by our Bengaluru atelier. If a waxed
+              Every Fershu piece is backed by our atelier. If a waxed
               linen seam or solid brass rivet ever fails, we repair or replace it
               free of charge.
             </p>

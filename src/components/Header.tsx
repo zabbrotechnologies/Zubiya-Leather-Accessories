@@ -111,10 +111,10 @@ export default function Header({
           {/* Brand Wordmark */}
           <Link href="/" className="flex flex-col items-center lg:items-start leading-none">
             <span className="font-display text-2xl sm:text-[26px] font-bold tracking-[0.2em] text-obsidian">
-              ZUBIYA
+              FERSHU
             </span>
             <span className="text-[8px] sm:text-[9px] tracking-[0.36em] uppercase text-cognac font-semibold mt-1">
-              Leather Accessories
+              Bespoke Shoes
             </span>
           </Link>
 

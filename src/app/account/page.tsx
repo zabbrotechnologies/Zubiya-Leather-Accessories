@@ -11,7 +11,7 @@ import AccountDashboard from "@/components/AccountDashboard";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "My Account | ZUBIYA Leather Accessories",
+  title: "My Account | FERSHU Bespoke Shoes",
 };
 
 export default async function AccountPage() {

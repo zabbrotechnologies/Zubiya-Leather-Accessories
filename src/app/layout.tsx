@@ -5,9 +5,9 @@ import SiteShell from "@/components/SiteShell";
 import { listCategories } from "@/lib/db";
 
 export const metadata: Metadata = {
-  title: "ZUBIYA | Leather Accessories",
+  title: "FERSHU | Bespoke Shoes",
   description:
-    "Architectural leather essentials engineered from vegetable-tanned full-grain hides. Handcrafted in Bengaluru, India.",
+    "Handcrafted full-grain bespoke leather shoes and essentials. Engineered in India.",
 };
 
 const getCachedCategories = unstable_cache(

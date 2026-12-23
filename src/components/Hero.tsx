@@ -178,7 +178,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
 
       curRef.current = nextIdx;
       setCur(nextIdx);
-      document.title = `${nextShoe.model} — ZUBIYA Leather Accessories`;
+      document.title = `${nextShoe.model} — FERSHU Bespoke Shoes`;
 
       if (reducedMotionRef.current) {
         applyTheme(nextShoe, true);
@@ -608,7 +608,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
               letterSpacing: "-0.01em",
             }}
           >
-            Zubiya Atelier
+            Fershu Atelier
           </p>
           <p
             style={{

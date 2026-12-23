@@ -13,7 +13,7 @@ import AdminDashboard from "@/components/AdminDashboard";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Admin Console | ZUBIYA Leather Accessories",
+  title: "Admin Console | FERSHU Bespoke Shoes",
 };
 
 export default async function AdminPage() {

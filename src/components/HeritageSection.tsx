@@ -16,7 +16,7 @@ export default function HeritageSection() {
               <span className="text-cognac">Zero Compromise.</span>
             </h2>
             <p className="text-sm sm:text-base text-white/70 leading-relaxed max-w-lg font-light">
-              Every Zubiya piece is cut from the densest bend of full-grain vegetable-tanned
+              Every Fershu piece is cut from the densest bend of full-grain vegetable-tanned
               leather. No synthetic fillers, no painted edges—only burnished beeswax finishes and
               two-needle saddle stitching designed to age with authority.
             </p>

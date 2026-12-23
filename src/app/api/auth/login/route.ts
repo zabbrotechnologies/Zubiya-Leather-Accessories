@@ -88,7 +88,7 @@ export async function POST(request: Request) {
       const adminUser = {
         id: email,
         email,
-        name: name === email.split("@")[0] ? "Zubiya Admin" : name,
+        name: name === email.split("@")[0] ? "Fershu Admin" : name,
         role: "admin" as const,
         provider: "credentials" as const,
       };

@@ -23,7 +23,7 @@ export default function Footer() {
       if (res.ok) {
         setSubscribed(true);
         setEmail("");
-        showToast("Subscribed to Zubiya Dispatch");
+        showToast("Subscribed to Fershu Dispatch");
       }
     } finally {
       setSubmitting(false);
@@ -68,7 +68,7 @@ export default function Footer() {
             </form>
             {subscribed && (
               <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-cognac">
-                Subscribed to Zubiya Dispatch.
+                Subscribed to Fershu Dispatch.
               </p>
             )}
           </div>
@@ -126,7 +126,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="mailto:atelier@zubiya.in" className="hover:text-cognac transition-colors">
+                <a href="mailto:atelier@fershu.in" className="hover:text-cognac transition-colors">
                   Contact
                 </a>
               </li>
@@ -165,12 +165,12 @@ export default function Footer() {
         {/* Oversized Monolithic Wordmark */}
         <div className="py-10 border-b border-obsidian/15 overflow-hidden select-none">
           <p className="font-display font-bold uppercase tracking-[0.14em] text-obsidian text-center leading-none text-[18vw] lg:text-[160px] xl:text-[190px]">
-            ZUBIYA
+            FERSHU
           </p>
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-[10px] font-medium uppercase tracking-[0.2em] text-obsidian/60 gap-3">
-          <p>&copy; 2026 Zubiya Leather Accessories. All Rights Reserved.</p>
+          <p>&copy; 2026 Fershu Bespoke Shoes. All Rights Reserved.</p>
           <p>Bengaluru, India — Built to Endure</p>
         </div>
       </div>
