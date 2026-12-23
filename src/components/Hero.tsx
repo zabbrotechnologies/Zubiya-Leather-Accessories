@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { X, ShieldCheck, Footprints, Award } from "lucide-react";
+import Link from "next/link";
+import { ShieldCheck, Footprints, Award, ArrowRight } from "lucide-react";
 import { AERO_SHOES, AeroShoe, BOX_AR } from "@/data/heroShoes";
 import { Product } from "@/types/store";
-import { useCart } from "@/context/CartContext";
 
 interface HeroProps {
   featuredProduct?: Product;
@@ -13,12 +13,7 @@ interface HeroProps {
 const START_INDEX = 4; // #05 Cognac Double Monk
 
 export default function Hero({ featuredProduct: _unused }: HeroProps) {
-  const { addToCart, toggleWishlist, isWishlisted } = useCart();
   const [cur, setCur] = useState(START_INDEX);
-  const [bagCount, setBagCount] = useState(0);
-  const [subtotal, setSubtotal] = useState(4200);
-  const [freeShip, setFreeShip] = useState(false);
-  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [introDone, setIntroDone] = useState(false);
   const [displayShoe, setDisplayShoe] = useState<AeroShoe>(
     AERO_SHOES[START_INDEX]
@@ -37,12 +32,9 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const pillRef = useRef<HTMLDivElement>(null);
-  const bKeyRef = useRef<HTMLSpanElement>(null);
-  const badgeRef = useRef<HTMLSpanElement>(null);
   const numMaskRef = useRef<HTMLSpanElement>(null);
   const modelMaskRef = useRef<HTMLSpanElement>(null);
   const cwMaskRef = useRef<HTMLSpanElement>(null);
-  const fillRef = useRef<HTMLDivElement>(null);
 
   const curRef = useRef(START_INDEX);
   const busyRef = useRef(false);
@@ -53,8 +45,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
   const introDoneRef = useRef(false);
   const reducedMotionRef = useRef(false);
   const refEmRef = useRef<number | null>(null);
-  const subtotalRef = useRef(4200);
-  const subtotalAnimRef = useRef<number | null>(null);
 
   const wheelHistRef = useRef<number[]>([]);
   const wheelLastTimeRef = useRef(0);
@@ -351,143 +341,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     [applyTheme, positionRailAndPill, stopAutoplay, updateGiantScale]
   );
 
-  const handleAddToBag = useCallback(() => {
-    stopAutoplay();
-    const activeShoe = AERO_SHOES[curRef.current];
-
-    addToCart(
-      {
-        id: `zub-shoe-${activeShoe.num}`,
-        name: `${activeShoe.model} (${activeShoe.colourway})`,
-        category: "SHOES",
-        price: activeShoe.price,
-        sku: `ZB-${activeShoe.num}`,
-        description:
-          "Handcrafted full-grain leather footwear from Ambur, Tamil Nadu with leather unit sole.",
-        dimensions: "UK 6 – 12 / Hand-Lasted",
-        material: "Full-Grain Hide / Leather Unit Sole / Waxed Linen",
-        swatches: [
-          {
-            name: activeShoe.colourway,
-            hex: activeShoe.theme.bgA,
-            img: activeShoe.imageUrl,
-          },
-        ],
-      },
-      0
-    );
-
-    const shoeWrap = shoeWrapRef.current;
-    const bKey = bKeyRef.current;
-    if (!shoeWrap || !bKey || reducedMotionRef.current) {
-      setBagCount((c) => c + 1);
-      setSubtotal(4999);
-      setFreeShip(true);
-      if (fillRef.current) fillRef.current.style.width = "100%";
-      return;
-    }
-
-    const startRect = shoeWrap.getBoundingClientRect();
-    const endRect = bKey.getBoundingClientRect();
-    const startX = startRect.left;
-    const startY = startRect.top;
-    const endX = endRect.left + endRect.width / 2 - startRect.width / 2;
-    const endY = endRect.top + endRect.height / 2 - startRect.height / 2;
-    const dx = endX - startX;
-    const ctrlX = startX + dx * 0.5 + dx * 0.1;
-    const ctrlY = Math.min(startY, endY) - 160;
-
-    const flyer = document.createElement("div");
-    flyer.style.cssText = `position:fixed;left:${startX}px;top:${startY}px;width:${startRect.width}px;height:${startRect.height}px;z-index:60;pointer-events:none;mix-blend-mode:multiply;`;
-    const img = document.createElement("img");
-    img.src = activeShoe.imageUrl;
-    img.style.cssText = "width:100%;height:100%;object-fit:contain;";
-    flyer.appendChild(img);
-    document.body.appendChild(flyer);
-
-    const frames: Keyframe[] = [];
-    for (let k = 0; k <= 16; k++) {
-      const t = k / 16;
-      const mt = 1 - t;
-      const px = mt * mt * startX + 2 * mt * t * ctrlX + t * t * endX;
-      const py = mt * mt * startY + 2 * mt * t * ctrlY + t * t * endY;
-      frames.push({
-        transform: `translate(${px - startX}px, ${py - startY}px) scale(${1 - 0.9 * t}) rotate(${-18 * t}deg)`,
-        opacity: t > 0.92 ? 0 : 1,
-        offset: t,
-      });
-    }
-
-    const anim = flyer.animate(frames, {
-      duration: 950,
-      easing: "cubic-bezier(.45,0,.35,1)",
-      fill: "forwards",
-    });
-
-    anim.onfinish = () => {
-      flyer.remove();
-      setBagCount((c) => c + 1);
-      badgeRef.current?.animate(
-        [
-          { transform: "scale(0)" },
-          { transform: "scale(1.35)", offset: 0.55 },
-          { transform: "scale(1)" },
-        ],
-        { duration: 480, easing: "ease-out", fill: "forwards" }
-      );
-      bKeyRef.current?.animate(
-        [
-          { transform: "scale(1,1)" },
-          { transform: "scale(1.28,0.8)", offset: 0.3 },
-          { transform: "scale(0.9,1.1)", offset: 0.65 },
-          { transform: "scale(1,1)" },
-        ],
-        { duration: 520, easing: "ease-out" }
-      );
-
-      const fromVal = subtotalRef.current;
-      const toVal = Math.min(4999, fromVal + activeShoe.price);
-      subtotalRef.current = toVal;
-      if (fillRef.current) {
-        fillRef.current.style.transition =
-          "width 1s cubic-bezier(.22,1,.36,1)";
-        fillRef.current.style.width = "100%";
-      }
-      setFreeShip(true);
-      if (subtotalAnimRef.current) cancelAnimationFrame(subtotalAnimRef.current);
-      const t0 = performance.now();
-      const stepCount = (now: number) => {
-        const p = Math.min(1, (now - t0) / 900);
-        const eased = 1 - Math.pow(1 - p, 3);
-        setSubtotal(Math.round(fromVal + (toVal - fromVal) * eased));
-        if (p < 1) subtotalAnimRef.current = requestAnimationFrame(stepCount);
-      };
-      subtotalAnimRef.current = requestAnimationFrame(stepCount);
-    };
-  }, [addToCart, stopAutoplay]);
-
-  const handleToggleWishlist = useCallback(() => {
-    stopAutoplay();
-    const s = AERO_SHOES[curRef.current];
-    toggleWishlist({
-      id: `zub-shoe-${s.num}`,
-      name: `${s.model} (${s.colourway})`,
-      category: "SHOES",
-      price: s.price,
-      sku: `ZB-${s.num}`,
-      description: "Handcrafted Ambur leather footwear",
-      dimensions: "UK 6 – 12",
-      material: "Full-Grain Hide / Leather Unit Sole",
-      swatches: [
-        {
-          name: s.colourway,
-          hex: s.theme.bgA,
-          img: s.imageUrl,
-        },
-      ],
-    });
-  }, [stopAutoplay, toggleWishlist]);
-
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     reducedMotionRef.current = mq.matches;
@@ -584,10 +437,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         fadeUp(r, 800 + k * 90, 12);
       });
       fadeUp(stage.querySelector(".desc"), 1000);
-      fadeUp(stage.querySelector(".ship"), 1080);
-      stage.querySelectorAll(".act").forEach((a, k) => {
-        fadeUp(a, 1120 + k * 70, 10);
-      });
+      fadeUp(stage.querySelector(".ctaLink"), 1080);
 
       [...stage.querySelectorAll(".arr"), ...stage.querySelectorAll(".th")].forEach(
         (el, k) => {
@@ -642,7 +492,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
       clearTimeout(timer40);
       if (autoplayRef.current) clearInterval(autoplayRef.current);
       if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current);
-      if (subtotalAnimRef.current) cancelAnimationFrame(subtotalAnimRef.current);
     };
   }, [applyTheme, go, positionRailAndPill, updateGiantScale]);
 
@@ -657,13 +506,10 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
       }
       if (e.key === "ArrowRight") go(curRef.current + 1);
       else if (e.key === "ArrowLeft") go(curRef.current - 1);
-      else if (e.key.toLowerCase() === "b") handleAddToBag();
-      else if (e.key.toLowerCase() === "y") handleToggleWishlist();
-      else if (e.key.toLowerCase() === "x") setSizeGuideOpen((p) => !p);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, handleAddToBag, handleToggleWishlist]);
+  }, [go]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -813,8 +659,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  const wishlisted = isWishlisted(`zub-shoe-${displayShoe.num}`);
-
   return (
     <section
       ref={stageRef}
@@ -860,7 +704,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         </defs>
       </svg>
 
-      {/* 1) Account / Atelier Block */}
+      {/* 1) Atelier Block */}
       <div
         className="acct tl px flex items-center"
         data-d="8"
@@ -874,13 +718,13 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
             <use href="#hexS" />
           </svg>
           <div
-            className="relative z-10 overflow-hidden flex items-center justify-center"
+            className="relative z-10 flex items-center justify-center"
             style={{ width: "68%", height: "62%" }}
           >
             <img
               src={displayShoe.imageUrl}
               alt={displayShoe.model}
-              className="w-full h-full object-contain mix-blend-multiply"
+              className="w-full h-full object-contain"
             />
           </div>
         </div>
@@ -925,7 +769,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         </span>
       </div>
 
-      {/* 2) Product Panel */}
+      {/* 2) Showcase Panel */}
       <div
         className="prod tr px flex flex-col items-end"
         data-d="8"
@@ -1084,7 +928,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         </div>
       </div>
 
-      {/* 3, 4, 5) Center Stage (Giant Name + Shadow + Leather Shoe) */}
+      {/* 3, 4, 5) Center Stage (Giant Name + Shadow + Floating Transparent Leather Shoe) */}
       <div className="heroMobileBox">
         <div
           ref={giantRef}
@@ -1136,7 +980,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
           style={
             {
               "--x": 700,
-              "--y": 556,
+              "--y": 546,
               width: "calc(430 * var(--u))",
               height: "calc(34 * var(--u))",
               borderRadius: "50%",
@@ -1154,7 +998,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
           style={
             {
               "--x": 695,
-              "--y": 362,
+              "--y": 376,
               width: "var(--sw)",
               height: `calc(var(--sw) / ${BOX_AR.toFixed(4)})`,
               zIndex: 2,
@@ -1173,14 +1017,14 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                 ref={(el) => {
                   shoeLayerRefs.current[idx] = el;
                 }}
-                className="shoe absolute inset-0"
+                className="shoe absolute inset-0 flex items-end justify-center"
                 style={{ opacity: idx === START_INDEX ? 1 : 0 }}
               >
                 <img
                   src={shoe.imageUrl}
                   alt={`${shoe.model} — ${shoe.colourway}`}
                   draggable={false}
-                  className="w-full h-full object-contain mix-blend-multiply"
+                  className="max-w-full max-h-full object-contain drop-shadow-xl"
                 />
               </div>
             ))}
@@ -1188,14 +1032,14 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         </div>
       </div>
 
-      {/* 6) Colourway Selector */}
+      {/* 6) Colourway Selector (7 Showcase Shoes, no dots) */}
       <div
         className="sel c px flex items-center"
         data-d="5"
         style={
           {
             "--x": 720,
-            "--y": 604,
+            "--y": 620,
             gap: "calc(26 * var(--u))",
             zIndex: 3,
           } as React.CSSProperties
@@ -1285,25 +1129,12 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                   className={`th focus:outline-none ${isSelected ? "on" : ""}`}
                   style={{ zIndex: 1 }}
                 >
-                  {shoe.isNew && (
-                    <span
-                      className="dot absolute left-1/2 -translate-x-1/2 rounded-full transition-all duration-300"
-                      style={{
-                        top: "calc(-15 * var(--u))",
-                        width: "calc(9 * var(--u))",
-                        height: "calc(9 * var(--u))",
-                        background: "var(--burnt)",
-                        boxShadow:
-                          "0 0 0 calc(3 * var(--u)) rgba(255,255,255,0.75)",
-                      }}
-                    />
-                  )}
-                  <span className="disc overflow-hidden p-[6%]">
+                  <span className="disc overflow-hidden p-[10%]">
                     <img
                       src={shoe.imageUrl}
                       alt={shoe.model}
                       draggable={false}
-                      className="w-full h-full object-contain mix-blend-multiply"
+                      className="w-full h-full object-contain"
                     />
                   </span>
                 </button>
@@ -1340,7 +1171,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         style={
           {
             "--x": 56,
-            "--y": 750,
+            "--y": 824,
             fontSize: "calc(16.5 * var(--u))",
             lineHeight: 1.36,
           } as React.CSSProperties
@@ -1351,276 +1182,23 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         Built in Tamil Nadu for everyday miles and lasting patina.
       </p>
 
-      {/* 8) Shipping Progress */}
-      <div
-        className="ship bc px flex items-center"
-        data-d="6"
-        style={
-          {
-            "--x": 513,
-            "--y": 836,
-            gap: "calc(14 * var(--u))",
-          } as React.CSSProperties
-        }
-      >
-        <div
-          className="relative flex items-center justify-center flex-shrink-0"
-          style={{ width: "calc(46 * var(--u))", height: "calc(48 * var(--u))" }}
-        >
-          <svg className="hx">
-            <use href="#hexS" />
-          </svg>
-          <svg
-            viewBox="0 0 24 24"
-            className="relative z-10 w-[56%] h-[56%]"
-            aria-hidden="true"
-          >
-            <polygon points="12,3 20,7.5 12,12 4,7.5" fill="var(--esp)" stroke="var(--gold)" strokeWidth="1.5" />
-            <polygon points="4,7.5 12,12 12,21 4,16.5" fill="var(--esp)" stroke="var(--gold)" strokeWidth="1.5" />
-            <polygon points="20,7.5 12,12 12,21 20,16.5" fill="var(--esp)" stroke="var(--gold)" strokeWidth="1.5" />
-          </svg>
-          <span
-            className="absolute right-[-3px] top-1/2 -translate-y-1/2 bg-white"
-            style={{
-              width: "calc(6 * var(--u))",
-              height: "calc(6 * var(--u))",
-              clipPath: "polygon(0 0, 100% 50%, 0 100%)",
-            }}
-          />
-        </div>
-
-        <div
-          className="relative bg-white flex items-center overflow-hidden"
-          style={{
-            width: "calc(264 * var(--u))",
-            height: "calc(38 * var(--u))",
-            borderRadius: "calc(19 * var(--u))",
-            padding: "calc(3 * var(--u))",
-          }}
-        >
-          <div
-            ref={fillRef}
-            className="h-full relative overflow-hidden flex items-center"
-            style={{
-              width: "84%",
-              borderRadius: "calc(16 * var(--u))",
-              background: "var(--esp)",
-            }}
-          >
-            <span
-              className="absolute right-0 top-0 bottom-0"
-              style={{
-                width: "calc(14 * var(--u))",
-                background: "var(--tip)",
-                borderRadius: "0 calc(16 * var(--u)) calc(16 * var(--u)) 0",
-              }}
-            />
-          </div>
-          <span
-            className="absolute inset-0 flex items-center justify-center z-10 whitespace-nowrap pointer-events-none"
-            style={{
-              fontSize: "calc(14.5 * var(--u))",
-              fontWeight: 800,
-              color: "#fff",
-              textShadow: "0 1px 2px rgba(0,0,0,0.45)",
-            }}
-          >
-            ₹{subtotal.toLocaleString("en-IN")} /{" "}
-            <span className="ml-1" style={{ color: "var(--tip)" }}>
-              ₹4,999
-            </span>
-          </span>
-        </div>
-
-        <div
-          className="flex items-center whitespace-nowrap"
-          style={{
-            gap: "calc(7 * var(--u))",
-            fontSize: "calc(16 * var(--u))",
-            fontWeight: 600,
-          }}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.1"
-            style={{ width: "calc(19 * var(--u))", height: "calc(19 * var(--u))" }}
-          >
-            <path d="M10 17h4V5H2v12h3" />
-            <path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5" />
-            <circle cx="7.5" cy="17.5" r="2.5" />
-            <circle cx="17.5" cy="17.5" r="2.5" />
-          </svg>
-          <span>{freeShip ? "free express shipping" : "express shipping"}</span>
-        </div>
-      </div>
-
-      {/* 9) Actions: X Size Guide, Y Wishlist, B Add to Bag */}
-      <button
-        type="button"
-        onClick={() => setSizeGuideOpen(true)}
-        className="act bl px flex items-center cursor-pointer bg-transparent border-0 focus:outline-none"
-        data-d="6"
-        style={
-          {
-            "--x": 56,
-            "--y": 832,
-            gap: "calc(11 * var(--u))",
-            fontSize: "calc(17 * var(--u))",
-            fontWeight: 600,
-          } as React.CSSProperties
-        }
-      >
-        <span
-          className="key rounded-full bg-white flex items-center justify-center transition-transform duration-300"
-          style={{
-            width: "calc(36 * var(--u))",
-            height: "calc(36 * var(--u))",
-            fontSize: "calc(18 * var(--u))",
-            fontWeight: 800,
-            color: "var(--keyInk)",
-            boxShadow:
-              "0 calc(3 * var(--u)) calc(10 * var(--u)) color-mix(in srgb, var(--sh) 14%, transparent)",
-          }}
-        >
-          X
-        </span>
-        <span>Size guide</span>
-      </button>
-
-      <button
-        type="button"
-        onClick={handleToggleWishlist}
-        className="act bc px flex items-center cursor-pointer bg-transparent border-0 focus:outline-none"
-        data-d="6"
-        style={
-          {
-            "--x": 1022,
-            "--y": 832,
-            gap: "calc(11 * var(--u))",
-            fontSize: "calc(17 * var(--u))",
-            fontWeight: 600,
-          } as React.CSSProperties
-        }
-      >
-        <span
-          className="key rounded-full bg-white flex items-center justify-center transition-transform duration-300"
-          style={{
-            width: "calc(36 * var(--u))",
-            height: "calc(36 * var(--u))",
-            fontSize: "calc(18 * var(--u))",
-            fontWeight: 800,
-            color: wishlisted ? "var(--burnt)" : "var(--keyInk)",
-            boxShadow:
-              "0 calc(3 * var(--u)) calc(10 * var(--u)) color-mix(in srgb, var(--sh) 14%, transparent)",
-          }}
-        >
-          Y
-        </span>
-        <span>{wishlisted ? "Wishlisted" : "Wishlist"}</span>
-      </button>
-
-      <button
-        type="button"
-        onClick={handleAddToBag}
-        className="act br px flex items-center cursor-pointer bg-transparent border-0 focus:outline-none"
+      {/* 8) Clean Showcase CTA */}
+      <Link
+        href="/collections/all"
+        className="ctaLink br px inline-flex items-center gap-3 bg-white rounded-full px-6 py-3 font-bold uppercase tracking-[0.18em] shadow-md hover:scale-105 transition-transform"
         data-d="6"
         style={
           {
             "--x": 1388,
-            "--y": 832,
-            gap: "calc(11 * var(--u))",
-            fontSize: "calc(17 * var(--u))",
-            fontWeight: 600,
+            "--y": 828,
+            fontSize: "calc(12.5 * var(--u))",
+            color: "var(--keyInk)",
           } as React.CSSProperties
         }
       >
-        <span
-          ref={bKeyRef}
-          className="key relative rounded-full bg-white flex items-center justify-center transition-transform duration-300"
-          style={{
-            width: "calc(36 * var(--u))",
-            height: "calc(36 * var(--u))",
-            fontSize: "calc(18 * var(--u))",
-            fontWeight: 800,
-            color: "var(--keyInk)",
-            boxShadow:
-              "0 calc(3 * var(--u)) calc(10 * var(--u)) color-mix(in srgb, var(--sh) 14%, transparent)",
-          }}
-        >
-          B
-          <span
-            ref={badgeRef}
-            className="absolute -top-1 -right-1 rounded-full flex items-center justify-center text-white"
-            style={{
-              width: "calc(18 * var(--u))",
-              height: "calc(18 * var(--u))",
-              background: "var(--burnt)",
-              fontSize: "calc(11 * var(--u))",
-              fontWeight: 800,
-              transform: bagCount > 0 ? "scale(1)" : "scale(0)",
-            }}
-          >
-            {bagCount}
-          </span>
-        </span>
-        <span>Add to bag &nbsp;₹{displayShoe.price.toLocaleString("en-IN")}</span>
-      </button>
-
-      {/* Size Guide Modal */}
-      {sizeGuideOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"
-          onClick={() => setSizeGuideOpen(false)}
-        >
-          <div
-            className="bg-white text-obsidian border border-obsidian w-full max-w-md p-6 space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-obsidian/15 pb-3">
-              <h3 className="font-display text-lg font-bold uppercase">
-                Leather Footwear Size Guide
-              </h3>
-              <button
-                type="button"
-                onClick={() => setSizeGuideOpen(false)}
-                aria-label="Close Size Guide"
-                className="p-1 hover:text-cognac"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <table className="w-full text-xs text-left border-collapse">
-              <thead>
-                <tr className="border-b border-obsidian/15 text-[10px] uppercase tracking-wider text-obsidian/60">
-                  <th className="py-2">UK</th>
-                  <th className="py-2">US</th>
-                  <th className="py-2">EU</th>
-                  <th className="py-2">CM</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-obsidian/10">
-                {[
-                  ["6", "7", "40", "25.0"],
-                  ["7", "8", "41", "26.0"],
-                  ["8", "9", "42", "27.0"],
-                  ["9", "10", "43", "28.0"],
-                  ["10", "11", "44", "29.0"],
-                  ["11", "12", "45", "30.0"],
-                ].map(([uk, us, eu, cm]) => (
-                  <tr key={uk}>
-                    <td className="py-2 font-bold">{uk}</td>
-                    <td className="py-2">{us}</td>
-                    <td className="py-2">{eu}</td>
-                    <td className="py-2">{cm}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+        <span>Explore Collection</span>
+        <ArrowRight style={{ width: "calc(16 * var(--u))", height: "calc(16 * var(--u))" }} />
+      </Link>
     </section>
   );
 }
