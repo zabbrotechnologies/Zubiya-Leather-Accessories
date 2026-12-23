@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { ShieldCheck, Footprints, Award, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { AERO_SHOES, AeroShoe, BOX_AR } from "@/data/heroShoes";
 import { Product } from "@/types/store";
 
@@ -32,9 +32,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const pillRef = useRef<HTMLDivElement>(null);
-  const numMaskRef = useRef<HTMLSpanElement>(null);
-  const modelMaskRef = useRef<HTMLSpanElement>(null);
-  const cwMaskRef = useRef<HTMLSpanElement>(null);
 
   const curRef = useRef(START_INDEX);
   const busyRef = useRef(false);
@@ -45,14 +42,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
   const introDoneRef = useRef(false);
   const reducedMotionRef = useRef(false);
   const refEmRef = useRef<number | null>(null);
-
-  const wheelHistRef = useRef<number[]>([]);
-  const wheelLastTimeRef = useRef(0);
-  const wheelLastDirRef = useRef(0);
-  const wheelArmedRef = useRef(true);
-  const wheelLastStepTimeRef = useRef(0);
-  const wheelTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const wheelPendingDirRef = useRef<number | null>(null);
 
   const targetMouseRef = useRef({ x: 0, y: 0 });
   const curMouseRef = useRef({ x: 0, y: 0 });
@@ -252,38 +241,9 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         );
       }
 
-      const textMasks = [
-        numMaskRef.current,
-        modelMaskRef.current,
-        cwMaskRef.current,
-      ];
-      textMasks.forEach((el) => {
-        el?.animate(
-          [
-            { transform: "translateY(0)", opacity: 1 },
-            { transform: "translateY(-100%)", opacity: 0 },
-          ],
-          { duration: 260, easing: "ease-in", fill: "forwards" }
-        );
-      });
       setTimeout(() => {
         if (swapTokenRef.current !== token) return;
         setDisplayShoe(nextShoe);
-        requestAnimationFrame(() => {
-          textMasks.forEach((el) => {
-            el?.animate(
-              [
-                { transform: "translateY(100%)", opacity: 0 },
-                { transform: "translateY(0)", opacity: 1 },
-              ],
-              {
-                duration: 420,
-                easing: "cubic-bezier(.22,1,.36,1)",
-                fill: "forwards",
-              }
-            );
-          });
-        });
       }, 260);
 
       const oldChars = giantRef.current?.querySelectorAll(".ch") ?? [];
@@ -432,10 +392,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
       };
 
       fadeUp(stage.querySelector(".acct"), 650);
-      fadeUp(stage.querySelector(".prod .snk"), 720);
-      stage.querySelectorAll(".prod .row").forEach((r, k) => {
-        fadeUp(r, 800 + k * 90, 12);
-      });
       fadeUp(stage.querySelector(".desc"), 1000);
       fadeUp(stage.querySelector(".ctaLink"), 1080);
 
@@ -491,7 +447,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
       clearTimeout(timer25);
       clearTimeout(timer40);
       if (autoplayRef.current) clearInterval(autoplayRef.current);
-      if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current);
     };
   }, [applyTheme, go, positionRailAndPill, updateGiantScale]);
 
@@ -510,105 +465,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [go]);
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-
-    const requestStep = (dir: number) => {
-      const next = curRef.current + dir;
-      if (next < 0 || next >= AERO_SHOES.length) return;
-      const now = performance.now();
-      const elapsed = now - wheelLastStepTimeRef.current;
-      if (elapsed >= 1200) {
-        wheelLastStepTimeRef.current = now;
-        go(next);
-      } else {
-        wheelPendingDirRef.current = dir;
-        if (!wheelTimerRef.current) {
-          wheelTimerRef.current = setTimeout(() => {
-            wheelTimerRef.current = null;
-            const d = wheelPendingDirRef.current;
-            wheelPendingDirRef.current = null;
-            if (d) {
-              wheelLastStepTimeRef.current = performance.now();
-              go(curRef.current + d);
-            }
-          }, 1200 - elapsed);
-        }
-      }
-    };
-
-    const onWheel = (e: WheelEvent) => {
-      const isSmall =
-        window.matchMedia("(max-width: 820px), (max-aspect-ratio: 1 / 1)")
-          .matches;
-      if (isSmall) return;
-
-      const mult =
-        e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? window.innerHeight : 1;
-      const dy = e.deltaY * mult;
-      const dx = e.deltaX * mult;
-      const primary = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
-      const mag = Math.abs(primary);
-      if (mag < 0.5) return;
-
-      const dir = primary > 0 ? 1 : -1;
-      if (
-        (dir > 0 && curRef.current === AERO_SHOES.length - 1) ||
-        (dir < 0 && curRef.current === 0)
-      ) {
-        return;
-      }
-
-      e.preventDefault();
-      stopAutoplay();
-
-      const now = performance.now();
-      if (
-        now - wheelLastTimeRef.current > 180 ||
-        dir !== wheelLastDirRef.current
-      ) {
-        wheelHistRef.current = [];
-        wheelArmedRef.current = true;
-      }
-      wheelLastTimeRef.current = now;
-      wheelLastDirRef.current = dir;
-
-      const hist = wheelHistRef.current;
-      const prevMag = hist[hist.length - 1];
-      if (prevMag !== undefined && mag < prevMag * 0.97) {
-        wheelArmedRef.current = true;
-      }
-
-      const last4 = hist.slice(-4);
-      const avg =
-        last4.length > 0
-          ? last4.reduce((a, b) => a + b, 0) / last4.length
-          : 0;
-
-      if (
-        wheelArmedRef.current &&
-        (hist.length === 0 || mag > avg * 1.35 + 2)
-      ) {
-        wheelArmedRef.current = false;
-        requestStep(dir);
-      } else if (
-        hist.length >= 2 &&
-        mag >= avg * 0.98 &&
-        mag >= 8 &&
-        now - wheelLastStepTimeRef.current >= 1200
-      ) {
-        requestStep(dir);
-      }
-
-      hist.push(mag);
-      if (hist.length > 10) hist.shift();
-    };
-
-    stage.addEventListener("wheel", onWheel, { passive: false });
-    return () => stage.removeEventListener("wheel", onWheel);
-  }, [go, stopAutoplay]);
 
   useEffect(() => {
     let rafId = 0;
@@ -769,166 +625,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         </span>
       </div>
 
-      {/* 2) Showcase Panel */}
-      <div
-        className="prod tr px flex flex-col items-end"
-        data-d="8"
-        style={{ "--x": 1388, "--y": 26 } as React.CSSProperties}
-      >
-        <p
-          className="snk"
-          style={{
-            fontSize: "calc(38 * var(--u))",
-            fontWeight: 900,
-            letterSpacing: "-0.005em",
-            color: "var(--pale)",
-            lineHeight: 1,
-          }}
-        >
-          ZUBIYA
-        </p>
-
-        <div
-          style={{
-            marginTop: "calc(26 * var(--u))",
-            width: "calc(290 * var(--u))",
-          }}
-        >
-          {/* Head Row */}
-          <div
-            className="row flex items-center"
-            style={{ gap: "calc(14 * var(--u))" }}
-          >
-            <div
-              className="relative flex items-center justify-center flex-shrink-0"
-              style={{
-                width: "calc(64 * var(--u))",
-                height: "calc(71 * var(--u))",
-                color: "var(--keyInk)",
-              }}
-            >
-              <svg className="hx">
-                <use href="#hexS" />
-              </svg>
-              <span className="relative z-10 overflow-hidden inline-block">
-                <span
-                  ref={numMaskRef}
-                  className="inline-block"
-                  style={{
-                    fontSize: "calc(19 * var(--u))",
-                    fontWeight: 800,
-                  }}
-                >
-                  {displayShoe.num}
-                </span>
-              </span>
-            </div>
-
-            <div className="min-w-0">
-              <div className="overflow-hidden">
-                <span
-                  ref={modelMaskRef}
-                  className="inline-block whitespace-nowrap"
-                  style={{
-                    fontSize: "calc(25 * var(--u))",
-                    fontWeight: 700,
-                    letterSpacing: "-0.01em",
-                    lineHeight: 1.1,
-                  }}
-                >
-                  {displayShoe.model}
-                </span>
-              </div>
-              <div
-                className="overflow-hidden"
-                style={{ marginTop: "calc(3 * var(--u))" }}
-              >
-                <span
-                  ref={cwMaskRef}
-                  className="inline-block uppercase whitespace-nowrap"
-                  style={{
-                    fontSize: "calc(12 * var(--u))",
-                    fontWeight: 600,
-                    letterSpacing: "0.16em",
-                    color: "var(--sub)",
-                  }}
-                >
-                  ZUBIYA · {displayShoe.colourway}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* 3 Leather Craftsmanship Feature Rows */}
-          {[
-            {
-              title: "Full-grain hide",
-              sub: "AMBUR TANNERY",
-              icon: <ShieldCheck className="w-[42%] h-[42%]" strokeWidth={2.2} />,
-            },
-            {
-              title: "Leather unit sole",
-              sub: "HAND-LASTED",
-              icon: <Footprints className="w-[42%] h-[42%]" strokeWidth={2.2} />,
-            },
-            {
-              title: "Waxed linen",
-              sub: "HAND-STITCHED",
-              icon: <Award className="w-[42%] h-[42%]" strokeWidth={2.2} />,
-            },
-          ].map((feat) => (
-            <div
-              key={feat.title}
-              className="row flex items-center"
-              style={{
-                paddingLeft: "calc(36 * var(--u))",
-                gap: "calc(14 * var(--u))",
-              }}
-            >
-              <div
-                className="relative flex items-center justify-center flex-shrink-0"
-                style={{
-                  width: "calc(58 * var(--u))",
-                  height: "calc(64 * var(--u))",
-                  color: "var(--keyInk)",
-                }}
-              >
-                <svg className="hx">
-                  <use href="#hexS" />
-                </svg>
-                <span className="relative z-10 w-full h-full flex items-center justify-center">
-                  {feat.icon}
-                </span>
-              </div>
-              <div className="min-w-0">
-                <p
-                  className="whitespace-nowrap"
-                  style={{
-                    fontSize: "calc(17.5 * var(--u))",
-                    fontWeight: 700,
-                    lineHeight: 1.15,
-                  }}
-                >
-                  {feat.title}
-                </p>
-                <p
-                  className="whitespace-nowrap"
-                  style={{
-                    fontSize: "calc(11.5 * var(--u))",
-                    fontWeight: 600,
-                    letterSpacing: "0.14em",
-                    color: "var(--sub)",
-                  }}
-                >
-                  {feat.sub}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* 3, 4, 5) Center Stage (Giant Name + Shadow + Floating Transparent Leather Shoe) */}
+      {/* 2) Center Stage (Giant Name + Shadow + Floating Transparent Leather Shoe) */}
       <div className="heroMobileBox">
         <div
           ref={giantRef}
