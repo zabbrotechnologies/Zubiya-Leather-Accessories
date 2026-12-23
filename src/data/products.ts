@@ -199,6 +199,65 @@ export const products: Product[] = [
       },
     ],
   },
+  {
+    id: "zub-09",
+    name: "Ambur Leather Boots",
+    category: "SHOES",
+    price: 5400,
+    sku: "ZB-09",
+    description:
+      "Handcrafted in Tamil Nadu from full-grain leather with stitched leather unit soles and reinforced heel counters.",
+    dimensions: "UK 6 – 12 / Goodyear Welted",
+    material: "Full-Grain Calfskin / Leather Unit Sole",
+    swatches: [
+      {
+        name: "Espresso",
+        hex: "#3D2314",
+        img: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=900&q=80",
+      },
+      {
+        name: "Obsidian",
+        hex: "#0A0A0A",
+        img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+      },
+    ],
+  },
+  {
+    id: "zub-10",
+    name: "Classic Leather Loafers",
+    category: "SHOES",
+    price: 4200,
+    sku: "ZB-10",
+    description:
+      "Supple slip-on casual loafers crafted with breathable leather lining and cushioned buffed leather bends.",
+    dimensions: "UK 6 – 12 / Hand-Lasted",
+    material: "Vegetable-Tanned Upper / Leather Outsole",
+    swatches: [
+      {
+        name: "Cognac",
+        hex: "#8B5A2B",
+        img: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=900&q=80",
+      },
+    ],
+  },
+  {
+    id: "zub-11",
+    name: "Artisan Leather Sliders",
+    category: "SLIPPERS",
+    price: 2150,
+    sku: "ZB-11",
+    description:
+      "Wide-strap vegetable-tanned leather sliders mounted on contoured Kolhapuri-inspired leather soles.",
+    dimensions: "UK 6 – 11 / Contoured Footbed",
+    material: "Bridle Leather Strap / Buffed Leather Sole",
+    swatches: [
+      {
+        name: "Saddle",
+        hex: "#A46434",
+        img: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=900&q=80",
+      },
+    ],
+  },
 ];
 
 export const categories = [
