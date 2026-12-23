@@ -3,12 +3,12 @@ export default function HeritageSection() {
     <section id="heritage" className="bg-obsidian text-white border-b border-white/10">
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
         {/* Left Dark Editorial Block */}
-        <div className="lg:col-span-6 p-8 sm:p-14 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/15 gap-10">
-          <div className="space-y-6">
+        <div className="lg:col-span-6 p-6 sm:p-14 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/15 gap-8 sm:gap-10">
+          <div className="space-y-4 sm:space-y-6">
             <p className="text-[10px] font-bold tracking-[0.28em] uppercase text-cognac">
               03 / Craftsmanship
             </p>
-            <h2 className="font-display text-4xl sm:text-5xl xl:text-6xl font-bold uppercase leading-[0.98] tracking-[-0.02em]">
+            <h2 className="font-display text-3xl sm:text-5xl xl:text-6xl font-bold uppercase leading-[0.98] tracking-[-0.02em]">
               Raw Hide.
               <br />
               Sharp Form.
@@ -23,22 +23,22 @@ export default function HeritageSection() {
           </div>
 
           {/* Bold Stat Callouts */}
-          <div className="grid grid-cols-3 gap-6 pt-8 border-t border-white/15">
+          <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-6 sm:pt-8 border-t border-white/15">
             <div>
-              <p className="font-display text-3xl sm:text-4xl font-bold text-white">100%</p>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-white/60 mt-1">
+              <p className="font-display text-2xl sm:text-4xl font-bold text-white">100%</p>
+              <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white/60 mt-1">
                 Full-Grain
               </p>
             </div>
             <div>
-              <p className="font-display text-3xl sm:text-4xl font-bold text-cognac">100%</p>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-white/60 mt-1">
+              <p className="font-display text-2xl sm:text-4xl font-bold text-cognac">100%</p>
+              <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white/60 mt-1">
                 Hand-Cut
               </p>
             </div>
             <div>
-              <p className="font-display text-3xl sm:text-4xl font-bold text-white">50</p>
-              <p className="text-[10px] uppercase tracking-[0.18em] text-white/60 mt-1">
+              <p className="font-display text-2xl sm:text-4xl font-bold text-white">50</p>
+              <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white/60 mt-1">
                 Small Batch
               </p>
             </div>
@@ -46,10 +46,12 @@ export default function HeritageSection() {
         </div>
 
         {/* Right High-Contrast Visual Block */}
-        <div className="lg:col-span-6 relative min-h-[380px] lg:min-h-[540px] overflow-hidden">
+        <div className="lg:col-span-6 relative min-h-[260px] sm:min-h-[380px] lg:min-h-[540px] overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1200&q=80"
             alt="Full-Grain Leather"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover opacity-85"
           />
           <div className="absolute bottom-4 left-4 bg-obsidian/90 border border-white/20 px-4 py-2 text-[10px] uppercase tracking-[0.22em]">

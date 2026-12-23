@@ -24,27 +24,27 @@ export default function ProductShowcase({
       : products.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="featured" className="bg-concrete py-16 sm:py-24 border-b border-obsidian/15">
+    <section id="featured" className="bg-concrete py-10 sm:py-24 border-b border-obsidian/15">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
         {/* Header + Sharp Tabs */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 border-b border-obsidian/15 pb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 mb-6 sm:mb-12 border-b border-obsidian/15 pb-5 sm:pb-8">
           <div>
             <p className="text-[10px] font-bold tracking-[0.28em] uppercase text-cognac mb-2">
               02 / Catalogue
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-[-0.02em]">
+            <h2 className="font-display text-2xl sm:text-5xl font-bold uppercase tracking-[-0.02em]">
               Featured Objects
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
             {filterTabs.map((cat) => {
               const isActive = activeCategory === cat;
               return (
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] border transition-colors ${
+                  className={`shrink-0 px-3.5 py-2 sm:px-5 sm:py-2.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] border transition-colors ${
                     isActive
                       ? "border-obsidian bg-obsidian text-white"
                       : "border-obsidian/25 bg-white text-obsidian hover:border-obsidian"
@@ -56,7 +56,7 @@ export default function ProductShowcase({
             })}
             <Link
               href="/collections/all"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-cognac hover:text-obsidian transition-colors"
+              className="shrink-0 inline-flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-cognac hover:text-obsidian transition-colors"
             >
               Full Catalogue
               <ArrowRight className="w-3.5 h-3.5" />

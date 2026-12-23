@@ -264,6 +264,45 @@ body {
   transform: translateX(-50%) scale(0);
 }
 
+.aero-stage .pill {
+  width: calc(82 * var(--u));
+  margin-top: calc(-71 * var(--u));
+  z-index: 0;
+}
+.aero-stage .pill-card {
+  width: 100%;
+  height: calc(126 * var(--u));
+  border-radius: calc(41 * var(--u));
+  padding-bottom: calc(16 * var(--u));
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  box-shadow: 0 calc(8 * var(--u)) calc(22 * var(--u))
+    color-mix(in srgb, var(--sh) 18%, transparent);
+}
+.aero-stage .pill-glyph {
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  background: var(--esp);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.aero-stage .pill-ring {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border: calc(3.4 * var(--u)) solid var(--gold);
+  border-radius: 9999px;
+}
+.aero-stage .pill-label {
+  margin-top: calc(7 * var(--u));
+  font-size: calc(18 * var(--u));
+  font-weight: 700;
+}
+
 .aero-stage .arr {
   width: calc(38 * var(--u));
   height: calc(38 * var(--u));
@@ -295,14 +334,14 @@ body {
 @media (max-width: 820px), (max-aspect-ratio: 1 / 1) {
   .aero-stage {
     --u: min(100vw / 430, 100svh / 860);
-    --sw: calc(330 * var(--u));
+    --sw: calc(320 * var(--u));
     height: auto;
-    min-height: 100svh;
+    min-height: calc(100svh - 72px);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto calc(330 * var(--u)) auto auto auto auto;
-    padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(26 * var(--u));
-    row-gap: calc(10 * var(--u));
+    grid-template-rows: auto calc(270 * var(--u)) auto auto auto;
+    padding: calc(18 * var(--u)) calc(20 * var(--u)) calc(28 * var(--u));
+    row-gap: calc(12 * var(--u));
   }
   .aero-stage .c,
   .aero-stage .tl,
@@ -318,17 +357,16 @@ body {
     transform: none;
   }
   .aero-stage .heroMobileBox {
-    grid-row: 3;
     position: relative;
     width: 100%;
-    height: calc(330 * var(--u));
+    height: calc(270 * var(--u));
   }
   .aero-stage .heroMobileBox .giant {
     position: absolute;
     left: 50%;
     top: 44%;
     transform: translate(-50%, -50%);
-    font-size: calc(74 * var(--u) * var(--gk)) !important;
+    font-size: calc(72 * var(--u) * var(--gk)) !important;
   }
   .aero-stage .heroMobileBox .shoeWrap {
     position: absolute;
@@ -339,14 +377,23 @@ body {
   .aero-stage .heroMobileBox .shadow {
     position: absolute;
     left: 50%;
-    top: 88%;
+    top: 86%;
     transform: translate(-50%, -50%);
-    width: calc(300 * var(--u)) !important;
+    width: calc(280 * var(--u)) !important;
+  }
+  .aero-stage .sel {
+    justify-self: center;
+    margin-top: calc(22 * var(--u));
+    gap: calc(12 * var(--u)) !important;
+  }
+  .aero-stage .arr {
+    width: calc(32 * var(--u));
+    height: calc(32 * var(--u));
   }
   .aero-stage .rail {
     width: calc((5 * 46 + 4 * 8 + 2 * 14) * var(--u));
-    padding: calc(56 * var(--u)) calc(14 * var(--u)) calc(44 * var(--u));
-    margin: calc(-56 * var(--u)) calc(-14 * var(--u)) calc(-44 * var(--u));
+    padding: calc(52 * var(--u)) calc(14 * var(--u)) calc(40 * var(--u));
+    margin: calc(-52 * var(--u)) calc(-14 * var(--u)) calc(-40 * var(--u));
   }
   .aero-stage .track {
     gap: calc(8 * var(--u));
@@ -355,9 +402,47 @@ body {
     width: calc(46 * var(--u));
     height: calc(46 * var(--u));
   }
+  .aero-stage .th .disc {
+    border-width: calc(3 * var(--u));
+  }
   .aero-stage .th.on {
     transform: translateY(calc(-17 * var(--u)));
   }
+  .aero-stage .pill {
+    width: calc(46 * var(--u));
+    margin-top: calc(-42 * var(--u));
+  }
+  .aero-stage .pill-card {
+    height: calc(84 * var(--u));
+    border-radius: calc(23 * var(--u));
+    padding-bottom: calc(8 * var(--u));
+  }
+  .aero-stage .pill-glyph {
+    width: calc(18 * var(--u));
+    height: calc(18 * var(--u));
+  }
+  .aero-stage .pill-ring {
+    width: calc(7 * var(--u));
+    height: calc(7 * var(--u));
+    border-width: calc(2.2 * var(--u));
+  }
+  .aero-stage .pill-label {
+    margin-top: calc(5 * var(--u));
+    font-size: calc(12 * var(--u));
+  }
+  .aero-stage .ctaLink {
+    justify-self: start;
+    width: fit-content;
+    margin-top: calc(4 * var(--u));
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

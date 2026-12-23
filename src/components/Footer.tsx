@@ -31,9 +31,9 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-white text-obsidian pt-16 pb-8">
+    <footer className="bg-white text-obsidian pt-10 sm:pt-16 pb-6 sm:pb-8">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-16 border-b border-obsidian/15">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-16 border-b border-obsidian/15">
           {/* Newsletter */}
           <div className="lg:col-span-5 space-y-4">
             <p className="text-[10px] font-bold tracking-[0.28em] uppercase text-cognac">

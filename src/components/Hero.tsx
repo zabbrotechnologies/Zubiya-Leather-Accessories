@@ -468,11 +468,23 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
 
   useEffect(() => {
     let rafId = 0;
+    let isVisible = true;
     const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const stageEl = stageRef.current;
+
+    const observer = stageEl
+      ? new IntersectionObserver(
+          ([entry]) => {
+            isVisible = entry.isIntersecting;
+          },
+          { threshold: 0.05 }
+        )
+      : null;
+    if (stageEl && observer) observer.observe(stageEl);
 
     const tick = (now: number) => {
       const stage = stageRef.current;
-      if (stage && !reducedMotionRef.current) {
+      if (stage && isVisible && !document.hidden && !reducedMotionRef.current) {
         const isSmall =
           window.matchMedia("(max-width: 820px), (max-aspect-ratio: 1 / 1)")
             .matches;
@@ -512,7 +524,10 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     };
 
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer?.disconnect();
+    };
   }, []);
 
   return (
@@ -721,6 +736,8 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                   src={shoe.imageUrl}
                   alt={`${shoe.model} — ${shoe.colourway}`}
                   draggable={false}
+                  decoding="async"
+                  fetchPriority={idx === START_INDEX ? "high" : "auto"}
                   className="max-w-full max-h-full object-contain drop-shadow-xl"
                 />
               </div>
@@ -767,49 +784,13 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
             <div
               ref={pillRef}
               className="pill absolute top-0 left-0 flex flex-col items-center pointer-events-none"
-              style={{
-                width: "calc(82 * var(--u))",
-                marginTop: "calc(-71 * var(--u))",
-                zIndex: 0,
-              }}
             >
-              <div
-                className="w-full bg-white flex flex-col items-center justify-end"
-                style={{
-                  height: "calc(126 * var(--u))",
-                  borderRadius: "calc(41 * var(--u))",
-                  paddingBottom: "calc(16 * var(--u))",
-                  boxShadow:
-                    "0 calc(8 * var(--u)) calc(22 * var(--u)) color-mix(in srgb, var(--sh) 18%, transparent)",
-                }}
-              >
-                <span
-                  className="flex items-center justify-center rounded-full"
-                  style={{
-                    width: "calc(30 * var(--u))",
-                    height: "calc(30 * var(--u))",
-                    background: "var(--esp)",
-                  }}
-                >
-                  <span
-                    className="rounded-full"
-                    style={{
-                      width: "calc(12 * var(--u))",
-                      height: "calc(12 * var(--u))",
-                      border: "calc(3.4 * var(--u)) solid var(--gold)",
-                    }}
-                  />
+              <div className="pill-card">
+                <span className="pill-glyph">
+                  <span className="pill-ring" />
                 </span>
               </div>
-              <span
-                style={{
-                  marginTop: "calc(7 * var(--u))",
-                  fontSize: "calc(18 * var(--u))",
-                  fontWeight: 700,
-                }}
-              >
-                Select
-              </span>
+              <span className="pill-label">Select</span>
             </div>
 
             {AERO_SHOES.map((shoe, idx) => {
@@ -831,6 +812,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                       src={shoe.imageUrl}
                       alt={shoe.model}
                       draggable={false}
+                      decoding="async"
                       className="w-full h-full object-contain"
                     />
                   </span>
@@ -882,12 +864,13 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
       {/* 8) Clean Showcase CTA */}
       <Link
         href="/collections/all"
-        className="ctaLink br px inline-flex items-center gap-3 bg-white rounded-full px-6 py-3 font-bold uppercase tracking-[0.18em] shadow-md hover:scale-105 transition-transform"
+        className="ctaLink br px inline-flex items-center gap-3 bg-white rounded-full font-bold uppercase tracking-[0.18em] shadow-md hover:scale-105 transition-transform"
         data-d="6"
         style={
           {
             "--x": 1388,
             "--y": 828,
+            padding: "calc(12 * var(--u)) calc(22 * var(--u))",
             fontSize: "calc(12.5 * var(--u))",
             color: "var(--keyInk)",
           } as React.CSSProperties
