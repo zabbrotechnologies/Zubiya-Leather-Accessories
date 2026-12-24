@@ -136,8 +136,9 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
     track.style.transform = `translateX(${-offset}px)`;
 
     const targetX = thumbCenter - pill.offsetWidth / 2;
+    pill.getAnimations().forEach((a) => a.cancel());
     if (animatePill && !reducedMotionRef.current) {
-      pill.animate(
+      const anim = pill.animate(
         [
           { transform: pill.style.transform || `translateX(${targetX}px)` },
           { transform: `translateX(${targetX}px)` },
@@ -145,9 +146,11 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
         {
           duration: 750,
           easing: "cubic-bezier(.22,1,.36,1)",
-          fill: "forwards",
         }
       );
+      anim.onfinish = () => {
+        pill.style.transform = `translateX(${targetX}px)`;
+      };
     }
     pill.style.transform = `translateX(${targetX}px)`;
   }, []);
@@ -692,9 +695,9 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
           style={
             {
               "--x": 700,
-              "--y": 546,
-              width: "calc(430 * var(--u))",
-              height: "calc(34 * var(--u))",
+              "--y": 556,
+              width: "calc(500 * var(--u))",
+              height: "calc(36 * var(--u))",
               borderRadius: "50%",
               zIndex: 1,
               filter: "blur(calc(3 * var(--u)))",
@@ -710,7 +713,7 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
           style={
             {
               "--x": 695,
-              "--y": 376,
+              "--y": 370,
               width: "var(--sw)",
               height: `calc(var(--sw) / ${BOX_AR.toFixed(4)})`,
               zIndex: 2,

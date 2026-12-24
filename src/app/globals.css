@@ -91,7 +91,7 @@ body {
 .aero-stage {
   --u: min(100vw / 1440, (100vh - 72px) / 900);
   --gk: 1;
-  --sw: calc(452 * var(--u));
+  --sw: calc(560 * var(--u));
   position: relative;
   width: 100%;
   height: calc(100vh - 72px);
@@ -334,7 +334,7 @@ body {
 @media (max-width: 820px), (max-aspect-ratio: 1 / 1) {
   .aero-stage {
     --u: min(100vw / 430, 100svh / 860);
-    --sw: calc(320 * var(--u));
+    --sw: calc(365 * var(--u));
     height: auto;
     min-height: calc(100svh - 72px);
     display: grid;
@@ -410,25 +410,24 @@ body {
   }
   .aero-stage .pill {
     width: calc(46 * var(--u));
-    margin-top: calc(-42 * var(--u));
+    margin-top: calc(-20 * var(--u));
   }
   .aero-stage .pill-card {
-    height: calc(84 * var(--u));
+    height: calc(74 * var(--u));
     border-radius: calc(23 * var(--u));
-    padding-bottom: calc(8 * var(--u));
+    padding-bottom: calc(6 * var(--u));
   }
   .aero-stage .pill-glyph {
-    width: calc(18 * var(--u));
-    height: calc(18 * var(--u));
+    width: calc(16 * var(--u));
+    height: calc(16 * var(--u));
   }
   .aero-stage .pill-ring {
-    width: calc(7 * var(--u));
-    height: calc(7 * var(--u));
-    border-width: calc(2.2 * var(--u));
+    width: calc(6 * var(--u));
+    height: calc(6 * var(--u));
+    border-width: calc(2 * var(--u));
   }
   .aero-stage .pill-label {
-    margin-top: calc(5 * var(--u));
-    font-size: calc(12 * var(--u));
+    display: none;
   }
   .aero-stage .ctaLink {
     justify-self: start;
