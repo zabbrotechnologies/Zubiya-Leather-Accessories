@@ -93,8 +93,7 @@ export async function GET(request: NextRequest) {
     await upsertUser(userRecord);
     const sessionToken = signSessionToken(userRecord);
 
-    const destination =
-      nextPath === "/" && role === "admin" ? "/admin" : nextPath;
+    const destination = role === "admin" ? "/admin" : nextPath;
 
     const response = NextResponse.redirect(new URL(destination, origin));
     response.cookies.set(SESSION_COOKIE_NAME, sessionToken, {

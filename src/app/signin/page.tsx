@@ -38,9 +38,8 @@ function SignInForm() {
         return;
       }
 
-      const dest =
-        nextPath === "/" && data.user?.role === "admin" ? "/admin" : nextPath;
-      window.location.href = dest;
+      const dest = data.user?.role === "admin" ? "/admin" : nextPath;
+      window.location.assign(dest);
     } catch {
       setError("Network error while signing in.");
     } finally {
