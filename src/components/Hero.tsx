@@ -793,7 +793,6 @@ export default function Hero({ featuredProduct: _unused }: HeroProps) {
                   <span className="pill-ring" />
                 </span>
               </div>
-              <span className="pill-label">Select</span>
             </div>
 
             {AERO_SHOES.map((shoe, idx) => {
